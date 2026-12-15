@@ -393,6 +393,7 @@
   fetch('data/directory.json', { cache: 'no-cache' })
     .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(list) {
+      list = Array.isArray(list) ? list : (list.items || []);
       document.querySelectorAll('.resource-cards[data-cat]').forEach(function(box) {
         box.innerHTML = list.filter(function(r) { return r.category === box.dataset.cat; }).map(card).join('');
       });

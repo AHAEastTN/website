@@ -328,6 +328,7 @@ document.getElementById('rc-sort').addEventListener('change', function() {
 fetch('data/resources.json', { cache: 'no-cache' })
   .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(d) {
+    d = Array.isArray(d) ? d : (d.items || []);
     PRESENTATIONS = d;
     RC_ITEMS = d.filter(function(p) { return p.type !== 'blog'; });
     renderGrid();

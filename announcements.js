@@ -39,7 +39,7 @@
   function loadAnnouncements() {
     return fetch('data/announcements.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (list) { return list.filter(function (a) { return a && a.text; }); })
+      .then(function (list) { list = Array.isArray(list) ? list : (list.items || []); return list.filter(function (a) { return a && a.text; }); })
       .catch(function () { return []; });
   }
   function loadMeeting() {
@@ -47,6 +47,7 @@
     return fetch('data/events.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (events) {
+        events = Array.isArray(events) ? events : (events.items || []);
         var next = events
           .filter(function (e) { return day(e.date) >= today; })
           .sort(function (a, b) { return day(a.date) - day(b.date); })[0];
