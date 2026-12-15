@@ -1,0 +1,164 @@
+# Pages CMS settings: which files the AHA editor can change, and the form for each.
+# Docs: https://pagescms.org/docs/configuration/
+
+content:
+  - name: events
+    label: Events
+    type: file
+    path: data/events.json
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+        default: "Rogersville SDA Church, Fellowship Hall, 712 Caney Creek Road, Rogersville, TN 37857"
+      - name: time
+        label: Time
+        type: string
+        default: "Doors 6:00 PM · Club announcements 6:45 PM · Presentation 7:00 PM"
+      - name: description
+        label: Description
+        type: text
+      - name: tag
+        label: Tag (shown on the card)
+        type: string
+        default: Free
+      - name: moreUrl
+        label: '"Learn More" link (optional)'
+        type: string
+
+  - name: resources
+    label: Presentations & Blog
+    type: file
+    path: data/resources.json
+    list: true
+    fields:
+      - name: type
+        label: Type
+        type: select
+        required: true
+        default: presentation
+        options:
+          values:
+            - { value: presentation, label: "Presentation (Resource Center)" }
+            - { value: blog, label: "Blog post (Blog page)" }
+      - name: date
+        label: Month
+        type: date
+        required: true
+        options:
+          format: yyyy-MM
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: presenter
+        label: Presenter / author
+        type: string
+        default: AHA
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Food & Preservation
+            - Gardening
+            - Homestead Skills
+            - Land & Livestock
+            - Health & Wellness
+            - General
+      - name: description
+        label: Description
+        type: text
+      - name: files
+        label: Links (slides, videos, articles)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Button text
+            type: string
+          - name: url
+            label: Link (keep ?usp=sharing on Google Drive links)
+            type: string
+
+  - name: directory
+    label: Local Directory
+    type: file
+    path: data/directory.json
+    list: true
+    fields:
+      - name: category
+        label: Section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: community, label: "Community Groups" }
+            - { value: gardening, label: "Gardening & Greenhouses" }
+            - { value: extension, label: "Extension & Education" }
+            - { value: farm-supply, label: "Farm Supply & Co-ops" }
+            - { value: food, label: "Food, Farms & Markets" }
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: badge
+        label: Badge
+        type: select
+        default: Website
+        options:
+          values:
+            - Website
+            - Facebook
+            - University
+      - name: description
+        label: Description
+        type: text
+      - name: url
+        label: Link
+        type: string
+      - name: linkText
+        label: Link text
+        type: string
+        default: Visit their website
+
+  - name: announcements
+    label: Scrolling Announcements
+    type: file
+    path: data/announcements.json
+    list: true
+    fields:
+      - name: text
+        label: Message
+        type: string
+        required: true
+      - name: label
+        label: Button text
+        type: string
+        default: Learn more
+      - name: link
+        label: Button link
+        type: string
+      - name: start
+        label: Show from (optional)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: end
+        label: Show until (optional)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
