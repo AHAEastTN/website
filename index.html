@@ -57,6 +57,22 @@
 .hero-flourish .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
 .home-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:18px;color:var(--white)}
 .home-hero h1 em{font-style:italic;color:var(--accent)}
+.home-hero h1.hero-org{margin-bottom:14px;line-height:1.02;text-shadow:0 2px 18px rgba(0,0,0,0.28)}
+.hero-org-top{display:block;font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--accent);font-size:clamp(2.1rem,5.6vw,3.6rem);letter-spacing:0.01em}
+.hero-org-bottom{display:block;font-family:var(--font-display);font-weight:700;color:var(--white);font-size:clamp(2.3rem,6.4vw,4.3rem);letter-spacing:-0.005em}
+.hero-tagline{font-family:var(--font-display);font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:400;color:rgba(255,255,255,0.9);margin:6px 0 0;letter-spacing:0.02em}
+.hero-tagline em{font-style:italic;color:var(--accent)}
+.meet-box{max-width:880px;margin:0 auto;background:var(--white);border:1px solid rgba(15,110,86,0.18);border-top:5px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:30px 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.meet-box h2{font-family:var(--font-display);font-size:1.7rem;color:var(--primary-dk);margin:0 0 6px}
+.meet-box .meet-when{font-weight:600;color:var(--primary);margin:0 0 12px}
+.meet-box address{font-style:normal;font-size:1.08rem;line-height:1.55;color:var(--text)}
+.meet-box address strong{font-family:var(--font-display);font-size:1.2rem;color:var(--primary-dk)}
+.meet-times{list-style:none;margin:0 0 18px;padding:0}
+.meet-times li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed rgba(15,110,86,0.2);font-size:1rem}
+.meet-times li span:last-child{font-weight:700;color:var(--primary-dk);white-space:nowrap}
+.meet-btns{display:flex;gap:10px;flex-wrap:wrap}
+.meet-btns .btn{font-size:0.82rem;padding:10px 18px}
+@media(max-width:768px){.meet-box{grid-template-columns:1fr;padding:24px 22px;gap:18px}}
 .home-hero p.hero-sub{font-size:1.15rem;max-width:620px;margin:0 auto 30px;color:rgba(255,255,255,0.92);font-weight:300;line-height:1.6}
 .home-hero p.hero-sub em{color:var(--accent);font-style:italic;font-weight:400}
 .hero-ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;display:block;z-index:2;pointer-events:none;line-height:0}
@@ -159,7 +175,8 @@
 <section class="home-hero">
   <div class="hero-inner">
     <img src="aha_banner.jpeg" alt="Appalachian Homesteaders Association community gathering" style="width:100%;display:block;max-height:340px;object-fit:cover;border-radius:4px;margin-bottom:24px;">
-    <h1>Rooted in the Hills,<br><em>Growing Together</em></h1>
+    <h1 class="hero-org"><span class="hero-org-top">Appalachian</span><span class="hero-org-bottom">Homesteaders Association</span></h1>
+    <p class="hero-tagline">Rooted in the Hills, <em>Growing Together</em></p>
     <div class="hero-flourish" aria-hidden="true">
       <svg viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M0,6 L58,6 M72,6 L130,6" stroke="currentColor" stroke-width="1" fill="none"/></svg>
       <span class="dot"></span>
@@ -184,6 +201,33 @@
         <path d="M1140,181 L1143,172 L1146,181 Z"/>
       </g>
     </svg>
+  </div>
+</section>
+
+<section class="section" style="padding-top:48px;padding-bottom:48px;">
+  <div class="container">
+    <div class="meet-box">
+      <div>
+        <h2>Where &amp; When We Meet</h2>
+        <p class="meet-when">Second Tuesday of every month &middot; Free &amp; open to all</p>
+        <address>
+          <strong>Rogersville SDA Church &mdash; Fellowship Hall</strong><br>
+          712 Caney Creek Road<br>
+          Rogersville, TN 37857
+        </address>
+      </div>
+      <div>
+        <ul class="meet-times">
+          <li><span>Doors open</span><span>6:00 PM</span></li>
+          <li><span>Club announcements</span><span>6:45 PM</span></li>
+          <li><span>Presentation</span><span>7:00 PM</span></li>
+        </ul>
+        <div class="meet-btns">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=712+Caney+Creek+Road+Rogersville+TN+37857" target="_blank" rel="noopener">Get Directions</a>
+          <a class="btn btn-secondary" href="events.html">Upcoming Meetings</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -250,7 +294,7 @@
         <li><a href="trading-post.html">Trading Post</a></li>
       </ul>
       <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
-        <p style="font-size:0.78rem;">Monthly homesteading meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+        <p style="font-size:0.78rem;">Meetings are the 2nd Tuesday of each month.<br>Rogersville SDA Church, Fellowship Hall, 712 Caney Creek Road, Rogersville, TN 37857.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
       </div>
     </div>
   </div>
