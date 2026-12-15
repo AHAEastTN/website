@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Homesteading Resources &amp; Local Directory | Appalachian Homesteaders Association | East Tennessee</title>
+  <meta name="description" content="Curated homesteading resources for East Tennessee. Find homesteading community groups, gardening suppliers, educational programs, and local farms serving Hawkins County and Rogersville, Tennessee."/>
+  <meta name="keywords" content="homesteading resources East Tennessee, homesteading community groups, gardening supplies, local farms Hawkins County, Rogersville homesteading">
+  <meta name="robots" content="index, follow"/>
+  <meta name="geo.region" content="US-TN"/>
+  <meta name="geo.placename" content="Rogersville, Hawkins County, Tennessee"/>
+  <link rel="canonical" href="https://ahaeasttn.org/resources.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Appalachian Homesteaders Association"/>
+  <meta property="og:title" content="Homesteading Resources &amp; Local Directory | Appalachian Homesteaders Association"/>
+  <meta property="og:description" content="Curated homesteading resources and community directory for East Tennessee homesteaders in Hawkins County."/>
+  <meta property="og:url" content="https://ahaeasttn.org/resources.html"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .resources-hero{
+      background:linear-gradient(160deg,var(--primary-dk) 0%,var(--primary) 55%,#3d7a6e 100%);
+      color:var(--white);padding:56px 24px 48px;text-align:center;
+    }
+    .resources-hero h1{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3rem);font-weight:700;line-height:1.15;margin-bottom:14px;color:var(--white);}
+    .resources-hero h1 em{font-style:italic;color:var(--accent)}
+    .resources-hero p{font-size:1.05rem;max-width:620px;margin:0 auto;color:rgba(255,255,255,0.88);font-weight:300;line-height:1.7;}
+
+    .cat-nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:70px;z-index:50;padding:14px 24px;}
+    .cat-nav-inner{max-width:1100px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+    .cat-pill{font-family:var(--font-ui);font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:7px 16px;border-radius:30px;border:2px solid var(--border);color:var(--text-light);background:var(--white);cursor:pointer;transition:all 0.18s;text-decoration:none;white-space:nowrap;}
+    .cat-pill:hover{background:var(--primary);border-color:var(--primary);color:var(--white);}
+
+    .resources-body{padding:60px 0 80px}
+    .resource-section{margin-bottom:64px}
+    .resource-section:last-child{margin-bottom:0}
+
+    .resource-section-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:16px;border-bottom:2px solid var(--border);}
+    .resource-section-header .cat-icon{width:48px;height:48px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .resource-section-header .cat-icon svg{width:24px;height:24px;color:var(--white)}
+    .resource-section-header h2{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--primary-dk);line-height:1.2;}
+    .resource-section-header h2 span{display:block;font-family:var(--font-ui);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-dk);margin-bottom:4px;}
+
+    .resource-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+    .resource-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow 0.2s,transform 0.2s;}
+    .resource-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+    .resource-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .resource-card h3{font-family:var(--font-display);font-size:1.08rem;color:var(--primary-dk);line-height:1.3;flex:1;}
+    .resource-badge{font-family:var(--font-ui);font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+    .badge-fb{background:#E7F0FF;color:#1a5ccc}
+    .badge-web{background:#E6F4EC;color:#1a6636}
+    .badge-ext{background:#FFF4E0;color:#8a5500}
+    .resource-card p{font-size:0.88rem;color:var(--text-light);line-height:1.65;flex:1;}
+    .resource-card-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:0.78rem;font-weight:700;color:var(--primary);margin-top:4px;transition:color 0.18s;}
+    .resource-card-link:hover{color:var(--accent-dk)}
+    .resource-card-link svg{width:13px;height:13px;flex-shrink:0}
+
+    .tip-banner{background:linear-gradient(135deg,#FDFAF1 0%,#F3EAD1 100%);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin-bottom:48px;display:flex;align-items:flex-start;gap:14px;}
+    .tip-banner svg{width:22px;height:22px;color:var(--accent-dk);flex-shrink:0;margin-top:2px}
+    .tip-banner p{font-size:0.9rem;color:var(--text-light);line-height:1.65}
+    .tip-banner p strong{color:var(--primary-dk);font-family:var(--font-ui)}
+
+    .suggest-strip{background:var(--bg-alt);border-top:1px solid var(--border);padding:48px 24px;text-align:center;margin-top:20px;}
+    .suggest-strip h3{font-family:var(--font-display);font-size:1.5rem;color:var(--primary-dk);margin-bottom:10px;}
+    .suggest-strip p{font-size:0.95rem;color:var(--text-light);max-width:520px;margin:0 auto 24px;line-height:1.7;}
+
+    @media(max-width:768px){.cat-nav{top:0}.resource-cards{grid-template-columns:1fr}}
+
+    /* Collapsible sections */
+    .resource-section-header{cursor:pointer;user-select:none;}
+    .resource-section-header:hover .cat-icon{background:var(--accent-dk);}
+    .collapse-chevron{margin-left:auto;flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bg-alt);border:1px solid var(--border);transition:transform 0.25s,background 0.18s;}
+    .collapse-chevron svg{width:14px;height:14px;color:var(--text-light);transition:transform 0.25s;}
+    .resource-section-header:hover .collapse-chevron{background:var(--primary);border-color:var(--primary);}
+    .resource-section-header:hover .collapse-chevron svg{color:var(--white);}
+    .resource-section.collapsed .collapse-chevron svg{transform:rotate(-90deg);}
+    .resource-cards{transition:opacity 0.2s;}
+    .resource-section.collapsed .resource-cards{display:none;}
+  </style>
+<style>
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.6rem; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 0 0 var(--radius) var(--radius);
+  min-width: 210px; z-index: 200; box-shadow: var(--shadow-lg);
+  max-width: 260px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+  .nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+}
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .nav-item-dropdown.mobile-open .dropdown-arrow { transform: rotate(180deg); }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo"/>
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+          <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html" class="active">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+    </nav>
+</header>
+
+<section class="resources-hero">
+  <h1>Homesteading <em>Resources &amp; Community</em></h1>
+  <p>Curated homesteading resources and local directory for East Tennessee. Connect with community groups, find gardening suppliers, access educational programs, and discover local farms serving Hawkins County and Rogersville.</p>
+</section>
+
+<div class="cat-nav">
+  <div class="cat-nav-inner">
+    <a href="#community" class="cat-pill">Community Groups</a>
+    <a href="#gardening" class="cat-pill">Gardening &amp; Greenhouses</a>
+    <a href="#extension" class="cat-pill">Extension &amp; Education</a>
+    <a href="#farm-supply" class="cat-pill">Farm Supply &amp; Co-ops</a>
+    <a href="#food" class="cat-pill">Food, Farms &amp; Markets</a>
+  </div>
+</div>
+
+<div class="resources-body">
+  <div class="container">
+
+    <!-- COMMUNITY GROUPS -->
+    <section class="resource-section" id="community">
+      <div class="resource-section-header">
+        <div class="cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h2><span>Connect &amp; Collaborate</span>Homesteading Community Groups</h2>
+        <span class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="resource-cards" data-cat="community">
+      </div>
+    </section>
+
+    <!-- GARDENING & GREENHOUSES -->
+    <section class="resource-section" id="gardening">
+      <div class="resource-section-header">
+        <div class="cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M5 12C5 7 8.5 3 12 2c3.5 1 7 5 7 10"/><path d="M5 12c2.5-1 5-1 7 0"/></svg>
+        </div>
+        <h2><span>Grow Something Beautiful</span>Gardening &amp; Greenhouses</h2>
+        <span class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="resource-cards" data-cat="gardening">
+      </div>
+    </section>
+
+    <!-- EXTENSION & EDUCATION -->
+    <section class="resource-section" id="extension">
+      <div class="resource-section-header">
+        <div class="cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h2><span>Learn &amp; Grow</span>Extension &amp; Education</h2>
+        <span class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="resource-cards" data-cat="extension">
+      </div>
+    </section>
+
+    <!-- FARM SUPPLY -->
+    <section class="resource-section" id="farm-supply">
+      <div class="resource-section-header">
+        <div class="cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h2><span>Stock Up Locally</span>Farm Supply &amp; Co-ops</h2>
+        <span class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="resource-cards" data-cat="farm-supply">
+      </div>
+    </section>
+
+    <!-- FOOD, FARMS & MARKETS -->
+    <section class="resource-section" id="food">
+      <div class="resource-section-header">
+        <div class="cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        </div>
+        <h2><span>Sell, Share &amp; Source</span>Food, Farms &amp; Markets</h2>
+        <span class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="resource-cards" data-cat="food">
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="suggest-strip">
+  <h3>Know a Great Homesteading Resource?</h3>
+  <p>This directory grows with community input. If there's a homesteading club, educational program, supplier, or service that belongs here, we'd love to hear about it.</p>
+  <a href="contact.html" class="btn btn-secondary">Suggest a Resource</a>
+</div>
+
+<section class="cta-strip">
+  <div class="container">
+    <h2>Ready to Connect with Fellow Homesteaders?</h2>
+    <p>Join the Appalachian Homesteaders Association and become part of a growing homesteading community in Hawkins County.</p>
+    <a href="contact.html" class="btn btn-outline">Join AHA — $10/Family/Year</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">Upcoming Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly homesteading meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+  // Collapsible resource sections
+  document.querySelectorAll('.resource-section-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      var section = header.closest('.resource-section');
+      section.classList.toggle('collapsed');
+    });
+  });
+
+(function() {
+  var menu = document.getElementById('nav-menu');
+
+  // Hamburger toggle — only opens/closes the top-level menu
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    // Close any open dropdowns when closing the menu
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+
+  // Dropdown arrow — only fires on mobile; toggles that one dropdown
+  window.toggleDropdown = function(e, id) {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    // Close siblings
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+
+  // Close everything when a real destination link is clicked
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+
+  // Close when tapping outside the header
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+})();
+</script>
+<script>
+// Local Directory entries are edited in data/directory.json (via Pages CMS).
+(function() {
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var BADGE = { 'Website': 'badge-web', 'Facebook': 'badge-fb', 'University': 'badge-ext' };
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  function card(r) {
+    return '<div class="resource-card">' +
+      '<div class="resource-card-top"><h3>' + esc(r.name) + '</h3>' +
+        (r.badge ? '<span class="resource-badge ' + (BADGE[r.badge] || 'badge-web') + '">' + esc(r.badge) + '</span>' : '') +
+      '</div>' +
+      '<p>' + esc(r.description) + '</p>' +
+      (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" class="resource-card-link">' + ARROW + ' ' + esc(r.linkText || 'Visit') + '</a>' : '') +
+    '</div>';
+  }
+  fetch('data/directory.json', { cache: 'no-cache' })
+    .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(list) {
+      document.querySelectorAll('.resource-cards[data-cat]').forEach(function(box) {
+        box.innerHTML = list.filter(function(r) { return r.category === box.dataset.cat; }).map(card).join('');
+      });
+    })
+    .catch(function() {
+      var box = document.querySelector('.resource-cards[data-cat]');
+      if (box) box.innerHTML = '<p>The directory could not load right now. Please try again shortly.</p>';
+    });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

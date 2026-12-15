@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | Appalachian Homesteaders Association</title>
+<meta name="description" content="Privacy Policy for the Appalachian Homesteaders Association (AHA), a 501(c)(3) nonprofit based in Rogersville, Tennessee.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ahaeasttn.org/privacy-policy.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.policy-body{padding:60px 0 80px}
+.policy-body h2{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--primary-dk);margin:44px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.policy-body h2:first-child{margin-top:0}
+.policy-body p{font-size:0.97rem;color:var(--text-light);margin-bottom:14px;line-height:1.75}
+.policy-body ul{margin:0 0 16px 22px}
+.policy-body ul li{font-size:0.97rem;color:var(--text-light);margin-bottom:6px;line-height:1.7}
+.policy-body strong{color:var(--text);font-weight:600}
+.effective-date{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:16px 20px;margin-bottom:40px;font-family:var(--font-ui);font-size:0.82rem;color:var(--text-light)}
+.effective-date strong{color:var(--primary-dk)}
+.contact-box{background:var(--primary-dk);color:#fff;border-radius:var(--radius);padding:28px 32px;margin-top:48px}
+.contact-box h3{font-family:var(--font-display);font-size:1.15rem;color:var(--accent);margin-bottom:10px}
+.contact-box p{font-size:0.9rem;color:rgba(255,255,255,0.80);margin-bottom:6px}
+.contact-box a{color:var(--accent)}
+</style>
+<style>
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.6rem; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 0 0 var(--radius) var(--radius);
+  min-width: 210px; z-index: 200; box-shadow: var(--shadow-lg);
+  max-width: 260px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+  .nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+}
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .nav-item-dropdown.mobile-open .dropdown-arrow { transform: rotate(180deg); }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo">
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Est. Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+          <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1><em>Privacy</em> Policy</h1>
+    <p>Appalachian Homesteaders Association &mdash; ahaeasttn.org</p>
+  </div>
+</section>
+
+<div class="policy-body">
+  <div class="container" style="max-width:800px;">
+
+    <div class="effective-date">
+      <strong>Effective Date:</strong> April 1, 2026 &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Last Updated:</strong> December 15, 2026 &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Organization:</strong> Appalachian Homesteaders Association, Rogersville, Tennessee
+    </div>
+
+    <h2>1. Who We Are</h2>
+    <p>The Appalachian Homesteaders Association (AHA) is a 501(c)(3) nonprofit organization based in Rogersville, Hawkins County, Tennessee. We serve homesteaders, gardeners, and traditional-skills practitioners across East Tennessee. Our website is located at <a href="https://ahaeasttn.org">ahaeasttn.org</a>.</p>
+    <p>We are committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding that information.</p>
+
+    <h2>2. Information We Collect</h2>
+    <p>We collect only the minimum information necessary to serve our community. We may collect the following:</p>
+    <ul>
+      <li><strong>Contact form submissions:</strong> When you use the contact or membership inquiry form on our website, we collect your name, email address, and any message you choose to provide.</li>
+      <li><strong>Email communications:</strong> If you email us directly at <a href="mailto:info@ahaeasttn.org">info@ahaeasttn.org</a>, we receive and store that correspondence.</li>
+      <li><strong>Website usage data:</strong> We may use Google Analytics to collect anonymized, aggregated information about how visitors use our website, such as pages visited and general geographic region. This data does not identify you personally.</li>
+    </ul>
+    <p>We do <strong>not</strong> collect payment information, Social Security numbers, or other sensitive personal data. We do not sell memberships or products through our website.</p>
+
+    <h2>3. How We Use Your Information</h2>
+    <p>Any information you provide is used solely to:</p>
+    <ul>
+      <li>Respond to your inquiries or membership questions</li>
+      <li>Send information about AHA events, meetings, or activities (only if you have requested this)</li>
+      <li>Improve our website and better serve our community</li>
+    </ul>
+    <p>We will never sell, rent, or share your personal information with third parties for marketing purposes.</p>
+
+    <h2>4. Cookies and Tracking</h2>
+    <p>Our website may use cookies &mdash; small text files stored on your device &mdash; to help us understand how visitors use our site. If we use Google Analytics, it places anonymized tracking cookies that collect information such as browser type, pages visited, and time spent on the site. No personally identifiable information is collected through these cookies.</p>
+    <p>You can disable cookies through your browser settings at any time without affecting your ability to use our website.</p>
+
+    <h2>5. Third-Party Services</h2>
+    <p>Our website uses the following third-party services, each with their own privacy practices:</p>
+    <ul>
+      <li><strong>Formspree</strong> &mdash; processes contact form submissions on our behalf. Formspree's privacy policy is available at <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">formspree.io</a>.</li>
+      <li><strong>Google Analytics</strong> &mdash; provides anonymized website usage statistics. Google's privacy policy is available at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+      <li><strong>Google Fonts</strong> &mdash; loads fonts used in our website design. Google may collect basic request data per its privacy policy.</li>
+      <li><strong>Facebook</strong> &mdash; we maintain a Facebook group linked from our website. Facebook's data practices are governed by their own privacy policy.</li>
+    </ul>
+
+    <h2>6. Data Retention</h2>
+    <p>We retain contact form submissions and email correspondence only as long as needed to respond to your inquiry or maintain our membership records. We do not maintain large databases of member personal data. If you would like your information removed, please contact us and we will honor that request promptly.</p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>Our website is not directed at children under the age of 13, and we do not knowingly collect personal information from children. If you believe a child has submitted personal information through our site, please contact us so we can remove it.</p>
+
+    <h2>8. Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Request access to any personal information we hold about you</li>
+      <li>Request correction or deletion of your information</li>
+      <li>Opt out of any communications from us at any time</li>
+    </ul>
+    <p>To exercise any of these rights, simply contact us using the information below.</p>
+
+    <h2>9. Security</h2>
+    <p>Our website is served over HTTPS, which encrypts data in transit between your browser and our server. While no system is completely secure, we take reasonable precautions to protect any information you share with us.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will update the &ldquo;Last Updated&rdquo; date at the top of this page. We encourage you to review this page periodically. Continued use of our website after any changes constitutes your acceptance of the updated policy.</p>
+
+    <div class="contact-box">
+      <h3>Questions About This Policy?</h3>
+      <p>If you have any questions about this Privacy Policy or how we handle your information, please reach out to us:</p>
+      <p style="color:var(--accent);font-weight:700;">Appalachian Homesteaders Association</p>
+      <p>Email: <a href="mailto:info@ahaeasttn.org">info@ahaeasttn.org</a></p>
+      <p>Meetings held at: Rogersville SDA Church, Fellowship Hall, 712 Caney Creek Road, Rogersville, TN 37857</p>
+      <p style="margin-top:12px;font-size:0.82rem;color:rgba(255,255,255,0.55);">We are a small volunteer-run nonprofit. We will respond to all privacy inquiries within a reasonable time.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">Upcoming Events</a></li>
+        <li><a href="blog.html">Blog &amp; Resources</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var menu = document.getElementById('nav-menu');
+
+  // Hamburger toggle — only opens/closes the top-level menu
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    // Close any open dropdowns when closing the menu
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+
+  // Dropdown arrow — only fires on mobile; toggles that one dropdown
+  window.toggleDropdown = function(e, id) {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    // Close siblings
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+
+  // Close everything when a real destination link is clicked
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+
+  // Close when tapping outside the header
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

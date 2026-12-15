@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join &amp; Contact | Appalachian Homesteaders Association | Rogersville, TN</title>
+<meta name="description" content="Join the Appalachian Homesteaders Association or get in touch. Monthly meetings in Rogersville, Hawkins County, Tennessee. Open to all skill levels. Membership just $10 per family per year.">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="US-TN">
+<meta name="geo.placename" content="Rogersville, Hawkins County, Tennessee">
+<link rel="canonical" href="https://ahaeasttn.org/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Appalachian Homesteaders Association">
+<meta property="og:title" content="Join &amp; Contact | Appalachian Homesteaders Association">
+<meta property="og:description" content="Join AHA or get in touch. Monthly meetings in Rogersville, TN. Open to all. Membership $10/family/year.">
+<meta property="og:url" content="https://ahaeasttn.org/contact.html">
+<meta property="og:image" content="https://ahaeasttn.org/aha-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.6rem; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 0 0 var(--radius) var(--radius);
+  min-width: 210px; z-index: 200; box-shadow: var(--shadow-lg);
+  max-width: 260px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+  .nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+}
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .nav-item-dropdown.mobile-open .dropdown-arrow { transform: rotate(180deg); }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo">
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+          <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn active">Join / Contact</a></li>
+    </ul>
+    </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Join &amp; <em>Contact Us</em></h1>
+    <p>AHA welcomes anyone with an interest in homesteading, traditional skills, and community resilience.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-header"><h2 class="section-title">Send a Message</h2></div>
+        <form class="contact-form" id="contact-form" onsubmit="submitContactForm(event)">
+          <input type="hidden" name="submitted_at" id="submitted_at">
+          <input type="hidden" name="subject" value="[AHA Contact] {{ interest }} — {{ name }} — {{ submitted_at }}">
+          <div class="form-group"><label>Full Name</label><input type="text" name="name" placeholder="Your name" required></div>
+          <div class="form-group"><label>Email Address</label><input type="email" name="email" placeholder="your@email.com" required></div>
+          <div class="form-group">
+            <label>I am interested in...</label>
+            <select name="interest">
+              <option>Joining AHA as a member</option>
+              <option>Attending an upcoming event</option>
+              <option>Proposing a workshop or presentation</option>
+              <option>General inquiry</option>
+              <option>Sponsorship or partnership</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea name="message" placeholder="Tell us a bit about yourself or your question..." required></textarea></div>
+          <button type="submit" class="btn btn-secondary" id="contact-submit" style="align-self:flex-start;">Send Message</button>
+          <div id="contact-result" style="font-size:0.85rem;margin-top:4px;"></div>
+          <p style="font-size:0.8rem;color:var(--text-light);">We typically respond within 2-3 business days.</p>
+        </form>
+      </div>
+      <div>
+        <div class="section-header"><h2 class="section-title">Find Us</h2></div>
+        <div class="contact-info-item">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><h4>Email</h4><p><a href="mailto:info@ahaeasttn.org">info@ahaeasttn.org</a></p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div><h4>Facebook Group</h4><p><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">AHA &mdash; Appalachian Homesteaders Association</a></p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><h4>Monthly Meetings</h4><p>Second Tuesday of each month<br>Doors open 6:00 PM &middot; Club announcements 6:45 PM &middot; Presentation 7:00 PM<br>Rogersville SDA Church, Fellowship Hall<br>712 Caney Creek Road, Rogersville, TN 37857</p></div>
+        </div>
+        <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:24px;">
+          <h4 style="font-family:var(--font-display);color:var(--primary-dk);margin-bottom:8px;font-size:1rem;">How to Become a Member</h4>
+          <p style="font-size:0.88rem;color:var(--text-light);">Membership in AHA is open to anyone in the Hawkins County area with an interest in homesteading and community. All monthly meetings and presentations are free to attend &mdash; no membership required. Just show up!</p>
+          <p style="font-size:0.88rem;color:var(--text-light);margin-top:10px;">For families who want to go deeper, a paid membership is just <strong>$10 per family per year</strong> and includes access to the AHA Trading Post app and member-only discounts on our bulk purchasing program.</p>
+          <p style="font-size:0.88rem;color:var(--text-light);margin-top:10px;">To get started, simply attend a monthly meeting or send us a message.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">Upcoming Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+const FORMSPREE_ID = 'xnjwgejv';
+async function submitContactForm(e) {
+  e.preventDefault();
+  var btn=document.getElementById('contact-submit');
+  var result=document.getElementById('contact-result');
+  btn.disabled=true;btn.textContent='Sending\u2026';result.innerHTML='';
+  var form=document.getElementById('contact-form');
+  document.getElementById('submitted_at').value=new Date().toISOString();
+  var data=new FormData(form);
+  try{
+    var res=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+    if(res.ok){result.innerHTML='<span style="color:#27AE60">\u2705 Message sent! We\'ll be in touch within 2-3 business days.</span>';form.reset();}
+    else{result.innerHTML='<span style="color:#C0392B">\u274C Something went wrong. Please email us at <a href="mailto:info@ahaeasttn.org">info@ahaeasttn.org</a></span>';}
+  }catch(err){result.innerHTML='<span style="color:#C0392B">\u274C Could not send. Please email <a href="mailto:info@ahaeasttn.org">info@ahaeasttn.org</a> directly.</span>';}
+  btn.disabled=false;btn.textContent='Send Message';
+}
+</script>
+<script>
+(function() {
+  var menu = document.getElementById('nav-menu');
+
+  // Hamburger toggle — only opens/closes the top-level menu
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    // Close any open dropdowns when closing the menu
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+
+  // Dropdown arrow — only fires on mobile; toggles that one dropdown
+  window.toggleDropdown = function(e, id) {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    // Close siblings
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+
+  // Close everything when a real destination link is clicked
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+
+  // Close when tapping outside the header
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Community Calendar | Appalachian Homesteaders Association | Hawkins County, TN</title>
+  <meta name="description" content="Community events calendar for homesteaders in Hawkins County and East Tennessee. Farmers markets, workshops, local events, and more."/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="geo.region" content="US-TN"/>
+  <meta name="geo.placename" content="Rogersville, Hawkins County, Tennessee"/>
+  <link rel="canonical" href="https://ahaeasttn.org/calendar.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Appalachian Homesteaders Association"/>
+  <meta property="og:title" content="Community Calendar | Appalachian Homesteaders Association"/>
+  <meta property="og:description" content="Community events calendar for homesteaders in Hawkins County and East Tennessee."/>
+  <meta property="og:url" content="https://ahaeasttn.org/calendar.html"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .calendar-wrap{
+      padding:56px 0 72px;
+    }
+    .calendar-intro{
+      max-width:720px;margin-bottom:36px;
+    }
+    .calendar-intro p{
+      font-size:1rem;color:var(--text-light);line-height:1.75;margin-bottom:14px;
+    }
+    .calendar-embed{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      overflow:hidden;box-shadow:var(--shadow);
+    }
+    .calendar-embed iframe{
+      display:block;width:100%;border:none;
+      height:680px;
+    }
+    .calendar-note{
+      margin-top:20px;background:linear-gradient(135deg,#FDFAF1 0%,#F3EAD1 100%);
+      border:1px solid var(--border);border-left:4px solid var(--accent);
+      border-radius:var(--radius);padding:18px 22px;
+      display:flex;align-items:flex-start;gap:12px;
+    }
+    .calendar-note svg{width:20px;height:20px;color:var(--accent-dk);flex-shrink:0;margin-top:2px}
+    .calendar-note p{font-size:0.875rem;color:var(--text-light);line-height:1.65}
+    .calendar-note p strong{color:var(--primary-dk);font-family:var(--font-ui)}
+    .aha-events-note{
+      margin-top:16px;background:var(--bg-alt);border:1px solid var(--border);
+      border-radius:var(--radius);padding:18px 22px;
+      display:flex;align-items:flex-start;gap:12px;
+    }
+    .aha-events-note svg{width:20px;height:20px;color:var(--primary);flex-shrink:0;margin-top:2px}
+    .aha-events-note p{font-size:0.875rem;color:var(--text-light);line-height:1.65}
+    .aha-events-note p strong{color:var(--primary-dk);font-family:var(--font-ui)}
+    @media(max-width:768px){
+      .calendar-embed iframe{height:500px}
+    }
+
+    /* --- This Week at a Glance --- */
+    .week-glance{
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);padding:0;margin-bottom:32px;overflow:hidden;
+    }
+    .week-glance-header{
+      display:flex;align-items:center;gap:12px;padding:20px 32px;
+      background:var(--bg-alt);border-bottom:1px solid var(--border);margin-bottom:0;
+    }
+    .week-glance-header svg{width:22px;height:22px;color:var(--primary);flex-shrink:0}
+    .week-glance-title{
+      font-family:var(--font-head);font-size:1.25rem;font-weight:600;
+      color:var(--primary-dk);margin:0;
+    }
+    .week-glance-range{
+      font-family:var(--font-ui);font-size:0.8rem;color:var(--text-light);margin:2px 0 0;
+    }
+    .week-day-row{
+      display:flex;gap:16px;padding:8px 32px;
+      border-bottom:1px solid var(--border);
+    }
+    .week-day-row:last-child{border-bottom:none}
+    .week-day-label{
+      font-family:var(--font-ui);font-size:0.7rem;font-weight:700;
+      text-transform:uppercase;letter-spacing:0.06em;
+      color:var(--text-light);min-width:32px;padding-top:3px;
+    }
+    .week-day-events{display:flex;flex-direction:column;gap:8px;flex:1}
+    .week-event-item{display:flex;align-items:flex-start;gap:8px}
+    .week-event-dot{
+      width:7px;height:7px;border-radius:50%;
+      background:var(--primary);flex-shrink:0;margin-top:5px;
+    }
+    .week-event-name{
+      font-family:var(--font-body);font-size:0.95rem;
+      color:var(--text-dark);line-height:1.4;
+    }
+    .week-event-time{
+      font-family:var(--font-ui);font-size:0.78rem;
+      color:var(--text-light);margin-top:1px;
+    }
+    .week-no-events{
+      font-family:var(--font-ui);font-size:0.85rem;
+      color:var(--text-light);font-style:italic;padding:2px 0;
+    }
+    .week-glance-loading{
+      font-family:var(--font-ui);font-size:0.9rem;
+      color:var(--text-light);text-align:center;padding:20px 0;
+    }
+    .week-glance-error{
+      font-family:var(--font-ui);font-size:0.85rem;
+      color:var(--text-light);font-style:italic;text-align:center;padding:16px 0;
+    }
+    @media(max-width:600px){
+      .week-glance-header{padding:16px}
+      .week-day-row{padding:8px 16px}
+    }
+  </style>
+<style>
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.6rem; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 0 0 var(--radius) var(--radius);
+  min-width: 210px; z-index: 200; box-shadow: var(--shadow-lg);
+  max-width: 260px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+  .nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+}
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .nav-item-dropdown.mobile-open .dropdown-arrow { transform: rotate(180deg); }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo"/>
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+          <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html" class="active">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+    </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1><em>Community</em> Calendar</h1>
+    <p>Local events, farmers markets, workshops, and happenings across Hawkins County and East Tennessee — all in one place.</p>
+  </div>
+</section>
+
+<section class="calendar-wrap">
+  <div class="container">
+
+    <div class="calendar-intro">
+      <p>This calendar features community events relevant to homesteaders in our region — things like farmers markets, foraging walks, agricultural workshops, county fairs, and more. It's maintained by AHA volunteers and updated as events are submitted.</p>
+    </div>
+
+    <!-- This Week at a Glance -->
+    <div class="week-glance" id="week-glance">
+      <div class="week-glance-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div>
+          <p class="week-glance-title">This Week at a Glance</p>
+          <p class="week-glance-range" id="week-range">Loading...</p>
+        </div>
+      </div>
+      <div id="week-days-container">
+        <p class="week-glance-loading">Fetching this week&#8217;s events&hellip;</p>
+      </div>
+    </div>
+
+    <div class="calendar-embed" id="community-calendar">
+      <iframe
+        src="https://calendar.google.com/calendar/embed?src=05d4923699559ede74fb70f2354c77b8568ef4236c7ce0280fec1559b5a2d27b%40group.calendar.google.com&ctz=America%2FNew_York&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=1&showCalendars=0&mode=MONTH"
+        title="AHA Community Calendar"
+        frameborder="0"
+        scrolling="no"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="calendar-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p><strong>Know about a community event?</strong> This calendar is only as good as the community behind it. If you know of a local farmers market, workshop, or event that homesteaders would enjoy, <a href="contact.html">send it our way</a> and we'll add it.</p>
+    </div>
+
+    <div class="aha-events-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <p><strong>Looking for AHA's own monthly meetings and workshops?</strong> Those are listed on our <a href="events.html">Upcoming Events</a> page.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="container">
+    <h2>Ready to Connect with Fellow Homesteaders?</h2>
+    <p>Join the Appalachian Homesteaders Association and become part of a growing community in Hawkins County.</p>
+    <a href="contact.html" class="btn btn-outline">Join AHA — $10/Family/Year</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">Upcoming Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CALENDAR_ID = '05d4923699559ede74fb70f2354c77b8568ef4236c7ce0280fec1559b5a2d27b@group.calendar.google.com';
+  var API_KEY     = 'AIzaSyD4Udo_dVfK7Qp8BXEY8bz1BXayKSxKchA';
+  var DAYS        = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MONTHS      = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function getWeekBounds(){
+    var now    = new Date();
+    var sunday = new Date(now);
+    sunday.setDate(now.getDate() - now.getDay());
+    sunday.setHours(0,0,0,0);
+    var saturday = new Date(sunday);
+    saturday.setDate(sunday.getDate() + 6);
+    saturday.setHours(23,59,59,999);
+    return { sunday: sunday, saturday: saturday };
+  }
+
+  function formatRangeLabel(sunday, saturday){
+    var s = MONTHS[sunday.getMonth()] + ' ' + sunday.getDate();
+    var e = MONTHS[saturday.getMonth()] + ' ' + saturday.getDate() + ', ' + saturday.getFullYear();
+    return s + ' – ' + e;
+  }
+
+  function formatTime(dateStr){
+    if(!dateStr || dateStr.length === 10) return 'All day';
+    var d = new Date(dateStr);
+    var h = d.getHours(), m = d.getMinutes();
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return h + (m ? ':' + (m < 10 ? '0'+m : m) : '') + ' ' + ampm;
+  }
+
+  function buildWidget(events, sunday){
+    var container = document.getElementById('week-days-container');
+    var html = '';
+    for(var i = 0; i < 7; i++){
+      var day = new Date(sunday);
+      day.setDate(sunday.getDate() + i);
+      var dayStart = day.toISOString().slice(0,10);
+      var dayEvents = events.filter(function(ev){
+        var start = (ev.start.dateTime || ev.start.date || '').slice(0,10);
+        return start === dayStart;
+      });
+      html += '<div class="week-day-row">';
+      html += '<div class="week-day-label">' + DAYS[day.getDay()] + '</div>';
+      html += '<div class="week-day-events">';
+      if(dayEvents.length === 0){
+        html += '<span class="week-no-events">No events</span>';
+      } else {
+        dayEvents.forEach(function(ev){
+          var time = formatTime(ev.start.dateTime || ev.start.date);
+          html += '<div class="week-event-item">';
+          html += '<div class="week-event-dot"></div>';
+          html += '<div><div class="week-event-name">' + ev.summary + '</div>';
+          html += '<div class="week-event-time">' + time + (ev.location ? ' &middot; ' + ev.location : '') + '</div></div>';
+          html += '</div>';
+        });
+      }
+      html += '</div></div>';
+    }
+    container.innerHTML = html;
+  }
+
+  var bounds = getWeekBounds();
+  document.getElementById('week-range').textContent = formatRangeLabel(bounds.sunday, bounds.saturday);
+
+  var url = 'https://www.googleapis.com/calendar/v3/calendars/'
+    + encodeURIComponent(CALENDAR_ID)
+    + '/events?key=' + API_KEY
+    + '&timeMin=' + bounds.sunday.toISOString()
+    + '&timeMax=' + bounds.saturday.toISOString()
+    + '&singleEvents=true&orderBy=startTime&maxResults=50';
+
+  fetch(url)
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data.error){
+        document.getElementById('week-days-container').innerHTML =
+          '<p class="week-glance-error">Calendar error: ' + data.error.message + ' (code ' + data.error.code + '). Check that the Google Calendar is set to public and the API key allows this domain.</p>';
+        return;
+      }
+      var events = data.items || [];
+      buildWidget(events, bounds.sunday);
+    })
+    .catch(function(){
+      document.getElementById('week-days-container').innerHTML =
+        '<p class="week-glance-error">Unable to load events — network error. The calendar embed below still shows all events.</p>';
+    });
+})();
+</script>
+
+<script>
+(function() {
+  var menu = document.getElementById('nav-menu');
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+  window.toggleDropdown = function(e, id) {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) { dd.classList.remove('mobile-open'); });
+      return;
+    }
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) { dd.classList.remove('mobile-open'); });
+    }
+  });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

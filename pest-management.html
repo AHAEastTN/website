@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Garden Pest Management | Appalachian Homesteaders Association</title>
+<meta name="description" content="Common garden pests in Hawkins County and East Tennessee — identification, damage, and natural controls for squash bugs, Japanese beetles, stink bugs, vine borers, cucumber beetles, hornworms, deer, and groundhogs."/>
+<meta name="keywords" content="Hawkins County garden pests, East Tennessee squash bugs, Japanese beetles Tennessee, stink bug garden damage, squash vine borer, organic pest control Appalachia"/>
+<meta name="robots" content="index, follow"/>
+<meta name="geo.region" content="US-TN"/>
+<meta name="geo.placename" content="Rogersville, Hawkins County, Tennessee"/>
+<link rel="canonical" href="https://ahaeasttn.org/pest-management.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Appalachian Homesteaders Association"/>
+<meta property="og:title" content="Garden Pest Management | AHA"/>
+<meta property="og:description" content="Common garden pests in Hawkins County — identification, damage, and natural controls based on local grower experience and Extension research."/>
+<meta property="og:url" content="https://ahaeasttn.org/pest-management.html"/>
+<meta property="og:image" content="https://ahaeasttn.org/aha-logo.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── NAV DROPDOWNS ─────────────────────────────────────────── */
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.65rem; opacity: 0.6; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+.dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.12);
+  border-top: none; border-radius: 0 0 6px 6px; min-width: 230px; max-width: 260px;
+  z-index: 200; padding: 6px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+}
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+.dropdown-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 4px 0; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.guide-hero {
+  background: linear-gradient(160deg, var(--primary-dk) 0%, var(--primary) 55%, #3d7a6e 100%);
+  color: var(--white); padding: 56px 24px 48px; text-align: center;
+}
+.guide-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,4.5vw,3rem); font-weight: 700; line-height: 1.15; margin-bottom: 14px; color: var(--white); }
+.guide-hero h1 em { font-style: italic; color: var(--accent); }
+.guide-hero p { font-size: 1.05rem; max-width: 640px; margin: 0 auto 24px; color: rgba(255,255,255,0.88); font-weight: 300; line-height: 1.7; }
+.guide-hero .hero-meta { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+.guide-hero .meta-item { font-size: 0.8rem; color: rgba(255,255,255,0.65); display: flex; align-items: center; gap: 6px; }
+.guide-hero .meta-item::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ── PAGE NAV (sticky jump links) ──────────────────────────── */
+.page-nav { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 70px; z-index: 50; padding: 12px 24px; }
+.page-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.page-nav-label { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-right: 6px; }
+.page-nav-link { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; padding: 6px 14px; border-radius: 30px; border: 2px solid var(--border); color: var(--text-light); text-decoration: none; white-space: nowrap; transition: all 0.15s; }
+.page-nav-link:hover { background: var(--primary); border-color: var(--primary); color: var(--white); }
+@media (max-width: 768px) { .page-nav { top: 0; } }
+
+/* ── GUIDE BODY ────────────────────────────────────────────── */
+.guide-body { padding: 0 0 80px; }
+
+/* ── HC BLOCKS ─────────────────────────────────────────────── */
+.hc-sections { padding: 0; }
+.hc-section-wrap { padding: 52px 0; border-bottom: 1px solid var(--border); }
+.hc-section-wrap:last-child { border-bottom: none; }
+.hc-section-wrap:nth-child(even) { background: var(--bg-alt); }
+.hc-block-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.hc-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hc-icon svg { width: 22px; height: 22px; color: var(--white); }
+.hc-eyebrow { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: 4px; }
+.hc-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--primary-dk); line-height: 1.2; }
+.hc-intro { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; max-width: 780px; margin-bottom: 24px; }
+.hc-tip { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-top: 20px; padding: 14px 18px; background: var(--white); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+.hc-tip a { color: var(--primary); }
+
+/* ── PEST CARDS ─────────────────────────────────────────────── */
+.pest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 20px; }
+.pest-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; border-top: 3px solid #D85A30; }
+.pest-card.animal { border-top-color: var(--primary); }
+.pest-card-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.pest-card-img-credit { font-family: var(--font-ui); font-size: 0.64rem; color: var(--text-light); background: var(--bg-alt); padding: 3px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+.pest-card-body { padding: 20px 22px; }
+.pest-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--primary-dk); margin-bottom: 4px; }
+.pest-latin { font-family: var(--font-ui); font-size: 0.72rem; font-style: italic; color: var(--text-light); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.pest-section-label { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dk); margin: 12px 0 4px; }
+.pest-text { font-size: 0.84rem; color: var(--text-light); line-height: 1.6; }
+.pest-text + .pest-section-label { margin-top: 14px; }
+
+/* ── CONTROLS REFERENCE TABLE ──────────────────────────────── */
+.controls-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); font-size: 0.84rem; }
+.controls-table th { background: var(--primary-dk); color: var(--white); font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 16px; text-align: left; }
+.controls-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-light); line-height: 1.55; }
+.controls-table tr:last-child td { border-bottom: none; }
+.controls-table tr:nth-child(even) td { background: var(--bg-alt); }
+.controls-table td:first-child { font-family: var(--font-ui); font-weight: 700; color: var(--primary-dk); white-space: nowrap; }
+.effectiveness { display: inline-block; font-size: 0.7rem; font-family: var(--font-ui); font-weight: 700; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+.eff-high { background: #d4edda; color: #1a5c2a; }
+.eff-mod  { background: #fff3cd; color: #7a5000; }
+.eff-low  { background: #f8d7da; color: #721c24; }
+
+/* ── CALENDAR LINK BANNER ──────────────────────────────────── */
+.cal-link-banner { background: var(--primary-dk); padding: 28px 24px; text-align: center; }
+.cal-link-banner p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 12px; }
+
+@media (max-width: 768px) {
+  .pest-grid { grid-template-columns: 1fr; }
+  .controls-table { font-size: 0.8rem; }
+  .controls-table td, .controls-table th { padding: 9px 12px; }
+  .controls-table td:first-child { white-space: normal; }
+}
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo"/>
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html" class="active">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<section class="guide-hero">
+  <h1>Garden Pest Management in <em>Hawkins County</em></h1>
+  <p>Honest identification, realistic expectations, and natural controls that actually work &mdash; based on local grower experience and UT Extension research.</p>
+  <div class="hero-meta">
+    <span class="meta-item">6 common insect pests</span>
+    <span class="meta-item">Deer &amp; groundhogs</span>
+    <span class="meta-item">Natural controls reference</span>
+    <span class="meta-item">East Tennessee specific</span>
+  </div>
+</section>
+
+<!-- ── PAGE NAV ─────────────────────────────────────────────── -->
+<div class="page-nav">
+  <div class="page-nav-inner">
+    <span class="page-nav-label">Jump to:</span>
+    <a href="#insect-pests" class="page-nav-link">Insect Pests</a>
+    <a href="#larger-visitors" class="page-nav-link">Deer &amp; Groundhogs</a>
+    <a href="#natural-controls" class="page-nav-link">Natural Controls</a>
+  </div>
+</div>
+
+<!-- ── GUIDE BODY ───────────────────────────────────────────── -->
+<div class="guide-body">
+<div class="hc-sections">
+
+  <!-- INSECT PESTS -->
+  <div class="hc-section-wrap" id="insect-pests">
+    <div class="container">
+      <div class="hc-block-header">
+        <div class="hc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-1.5 0-3 .5-4 2L6 7H4l-2 3 2 1-1 3 3 1v3l3 1 2-3h2l2 3 3-1v-3l3-1-1-3 2-1-2-3h-2l-2-3c-1-1.5-2.5-2-4-2z"/></svg>
+        </div>
+        <div>
+          <div class="hc-eyebrow">Know Your Enemy</div>
+          <h2 class="hc-title">Common Insect Pests</h2>
+        </div>
+      </div>
+      <p class="hc-intro">These are the insects that cause the most consistent problems for Hawkins County gardeners. Identification is the first step &mdash; knowing what you're dealing with determines what, if anything, will help. Natural controls are addressed in the <a href="#natural-controls" style="color:var(--primary);">Natural Controls Reference</a> section below.</p>
+
+      <div class="pest-grid">
+
+        <!-- SQUASH BUGS -->
+        <div class="pest-card">
+          <img src="pest-squash-bug.jpg" alt="Squash bug adult on leaf" class="pest-card-img">
+          <div class="pest-card-img-credit">Alton N. Sparks Jr., Univ. of Georgia &mdash; Bugwood.org</div>
+          <div class="pest-card-body">
+          <div class="pest-name">Squash Bugs</div>
+          <div class="pest-latin">Anasa tristis</div>
+          <div class="pest-section-label">What They Are</div>
+          <p class="pest-text">Gray-brown, shield-shaped bugs about &frac58;&Prime; long. When flipped over, the abdomen is orange &mdash; the easiest identification tell. Emit an unpleasant odor when disturbed, similar to stink bugs.</p>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">Adults and nymphs suck sap from cucurbit leaves and inject a toxin that causes rapid wilting and blackening. A heavy infestation can kill an entire plant. All cucurbits are targets &mdash; squash, pumpkins, cucumbers, melons.</p>
+          <div class="pest-section-label">What to Look For</div>
+          <p class="pest-text">Check leaf undersides for clusters of bronze-colored eggs (20&ndash;40 at a time). Nymphs are gray-white with black legs, up to &frac12;&Prime; long. Adults overwinter in plant debris &mdash; clear squash beds thoroughly in fall.</p>
+          <div class="pest-section-label">Most Effective Controls</div>
+          <p class="pest-text">Hand-pick egg masses on sight. Row covers before flowering. Neem oil on nymphs (limited effect on adults). Fall debris cleanup is critical &mdash; adults overwinter in it and emerge ready to breed the following spring.</p>
+          </div>
+        </div>
+
+        <!-- SQUASH VINE BORER -->
+        <div class="pest-card">
+          <img src="pest-vine-borer.jpg" alt="Squash vine borer larva inside stem" class="pest-card-img">
+          <div class="pest-card-img-credit">Clemson Univ. &mdash; USDA Cooperative Extension, Bugwood.org</div>
+          <div class="pest-card-body">
+          <div class="pest-name">Squash Vine Borer</div>
+          <div class="pest-latin">Melittia cucurbitae</div>
+          <div class="pest-section-label">What They Are</div>
+          <p class="pest-text">The adult is a day-flying moth with metallic green forewings and a bright orange abdomen with black dots &mdash; it mimics a wasp. You're unlikely to see the larvae, which are cream-colored and live inside the vine. East Tennessee has two generations per season, making this more damaging here than in northern states.</p>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">Larvae bore into stems and destroy the plant's vascular system from the inside. Seemingly healthy plants wilt and collapse almost overnight with no obvious external cause. Sawdust-like frass at the stem base is the telltale sign. Summer squash and zucchini are most vulnerable; butternut squash and Tromboncino have dense solid stems and are largely resistant.</p>
+          <div class="pest-section-label">What to Look For</div>
+          <p class="pest-text">Small, flat, reddish-brown eggs laid singly at the base of stems in early summer. Wilting that doesn't respond to watering. Frass (looks like wet sawdust) along the lower stem.</p>
+          <div class="pest-section-label">Most Effective Controls</div>
+          <p class="pest-text">Row covers from transplant until female flowers form. Crop rotation every season &mdash; borers overwinter as pupae in the soil where squash grew. Plant Tromboncino or butternut instead of zucchini where pressure is severe. A second succession planting in early July will mature after peak adult egg-laying has ended.</p>
+          </div>
+        </div>
+
+        <!-- CUCUMBER BEETLES -->
+        <div class="pest-card">
+          <img src="pest-cucumber-beetle.jpg" alt="Striped cucumber beetle on seedling" class="pest-card-img">
+          <div class="pest-card-img-credit">Gerald Holmes, Cal Poly San Luis Obispo &mdash; Bugwood.org</div>
+          <div class="pest-card-body">
+          <div class="pest-name">Cucumber Beetles</div>
+          <div class="pest-latin">Acalymma vittatum (striped) &amp; Diabrotica undecimpunctata (spotted)</div>
+          <div class="pest-section-label">What They Are</div>
+          <p class="pest-text">Small (&frac14;&Prime;) yellow-green beetles. Striped type has three black stripes; spotted type has 12 black spots. Both appear in large numbers suddenly in early summer on vine and bean crops.</p>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">Adults riddle leaves and feed on flowers and fruit. More critically, striped cucumber beetles transmit bacterial wilt, a devastating disease that kills cucumbers and muskmelons. A plant can look healthy one week and be completely dead the next after bacterial wilt sets in. The Diva cucumber variety (already recommended on the <a href="growing-in-hawkins-county.html" style="color:var(--primary);">Variety Guide</a>) is parthenocarpic, which reduces bacterial wilt risk by limiting open-flower time.</p>
+          <div class="pest-section-label">Most Effective Controls</div>
+          <p class="pest-text">Row covers until flowering. Kaolin clay (Surround WP) applied before beetles appear and reapplied every 7&ndash;10 days. Crop rotation. Remove and destroy any plant showing sudden wilt &mdash; bacterial wilt spreads through beetles, not the soil, so removing the plant reduces pressure.</p>
+          </div>
+        </div>
+
+        <!-- JAPANESE BEETLES -->
+        <div class="pest-card">
+          <img src="pest-japanese-beetle.jpg" alt="Japanese beetle adult" class="pest-card-img">
+          <div class="pest-card-img-credit">Bruce Watt, Univ. of Maine &mdash; Bugwood.org</div>
+          <div class="pest-card-body">
+          <div class="pest-name">Japanese Beetles</div>
+          <div class="pest-latin">Popillia japonica</div>
+          <div class="pest-section-label">What They Are</div>
+          <p class="pest-text">Metallic green beetles with coppery-brown wing covers, about &frac12;&Prime; long. Active June through July. Feed in groups &mdash; where you see one you typically see many.</p>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">Adults skeletonize foliage, leaving only the leaf veins intact. They attack more than 300 plant species but are especially damaging on beans, corn, grapes, fruit trees, and roses. Larvae (grubs) feed on grass roots underground through summer and fall.</p>
+          <div class="pest-section-label">Most Effective Controls</div>
+          <p class="pest-text">Hand-pick in early morning when they're sluggish &mdash; drop into soapy water. Neem oil acts as an antifeedant; apply at first sign of activity and reapply after rain. Kaolin clay (Surround WP) provides a physical deterrent on foliage, particularly for fruit trees and grapes. Beneficial nematodes or milky spore applied to lawn areas in fall targets grubs and reduces next year's adult population. <strong>Avoid Japanese beetle bag traps</strong> &mdash; they attract far more beetles to your property than they catch.</p>
+          </div>
+        </div>
+
+        <!-- TOMATO HORNWORM -->
+        <div class="pest-card">
+          <img src="pest-hornworm.jpg" alt="Tomato hornworm larva on plant" class="pest-card-img">
+          <div class="pest-card-img-credit">Whitney Cranshaw, Colorado State Univ. &mdash; Bugwood.org</div>
+          <div class="pest-card-body">
+          <div class="pest-name">Tomato Hornworm</div>
+          <div class="pest-latin">Manduca quinquemaculata</div>
+          <div class="pest-section-label">What They Are</div>
+          <p class="pest-text">Large green caterpillars with white diagonal stripes and a distinctive black horn on the rear. Exactly the color of tomato foliage &mdash; easy to miss until damage is severe. Adults are large, fast-flying hawk moths active at dusk.</p>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">A small number of hornworms can defoliate a plant quickly. They also feed on peppers, eggplant, and potatoes. Look for dark green or black droppings (frass) on leaves below &mdash; this tells you a hornworm is feeding above.</p>
+          <div class="pest-section-label">Most Effective Controls</div>
+          <p class="pest-text">Hand-pick and drop into soapy water. Bt (Bacillus thuringiensis var. kurstaki) spray is highly effective when applied to foliage &mdash; caterpillars must eat treated leaves, so apply at dusk when hornworms are active. <strong>Important:</strong> if you find a hornworm covered in small white rice-grain-shaped cocoons, leave it alone. Those are braconid wasp pupae &mdash; the wasps have already parasitized the hornworm and will emerge to seek out more. Destroying it wastes the best biological control you have.</p>
+          </div>
+        </div>
+
+        <!-- STINK BUGS (BMSB) -->
+        <div class="pest-card">
+          <img src="pest-stink-bug.jpg" alt="Brown marmorated stink bug adult" class="pest-card-img">
+          <div class="pest-card-img-credit">Gary Bernon, USDA APHIS &mdash; Bugwood.org</div>
+          <div class="pest-card-body">
+          <div class="pest-name">Brown Marmorated Stink Bug</div>
+          <div class="pest-latin">Halyomorpha halys</div>
+          <div class="pest-section-label">What They Are</div>
+          <p class="pest-text">Brown, shield-shaped bugs about &frac34;&Prime; long with distinctive white banding on the antennae and abdomen edges. An invasive species from Asia, first documented in Knox County, Tennessee in 2008 and now firmly established statewide. University of Tennessee research specifically found high BMSB numbers in Tennessee.</p>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">UT Extension identifies BMSB as a severe agricultural pest capable of damaging tomatoes, peppers, beans, okra, sweet corn, apples, and peaches &mdash; most of the crops on the <a href="growing-in-hawkins-county.html" style="color:var(--primary);">Variety Guide</a>. Both adults and nymphs pierce-feed on developing fruit and seeds. Damage appears as pitting, scarring, and cat-facing on fruit, and can provide entry points for fungal disease. Early-season feeding can cause premature fruit drop.</p>
+          <div class="pest-section-label">Most Effective Controls</div>
+          <p class="pest-text">Honest answer: BMSB is difficult to control organically in the open garden. Row covers provide exclusion before flowering. Hand-picking works but they emit a strong odor when handled &mdash; use gloves or a stick to knock them into soapy water. Kaolin clay has some deterrent effect on fruit crops. Seal gaps in your home in late summer &mdash; they overwinter indoors in large numbers and the fall invasion is the aspect most Hawkins County residents notice first.</p>
+          </div>
+        </div>
+
+      </div><!-- end pest-grid -->
+
+      <p class="hc-tip"><strong>A note on pesticide traps:</strong> Japanese beetle bag traps and similar pheromone traps for other pests consistently attract more insects to your property than they remove. Research backs this up consistently. Skip them.</p>
+
+    </div>
+  </div>
+
+  <!-- LARGER VISITORS -->
+  <div class="hc-section-wrap" id="larger-visitors">
+    <div class="container">
+      <div class="hc-block-header">
+        <div class="hc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div class="hc-eyebrow">Four-Legged Frustrations</div>
+          <h2 class="hc-title">Deer &amp; Groundhogs</h2>
+        </div>
+      </div>
+      <p class="hc-intro">Hawkins County's rural landscape means deer and groundhogs are a fact of garden life for most homesteaders. The honest answer on both is the same: spray repellents are unreliable and temporary. Physical exclusion is the only thing that consistently works.</p>
+
+      <div class="pest-grid">
+
+        <div class="pest-card animal">
+          <div class="pest-card-body">
+          <div class="pest-name">White-Tailed Deer</div>
+          <div class="pest-latin">Odocoileus virginianus</div>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">Deer browse selectively and unpredictably. Plants they ignore one season they may devastate the next, especially when natural forage is stressed by drought or heavy population pressure. Young fruit trees, beans, brassicas, and lettuce are frequent targets. Deer also cause significant damage by rubbing antlers on tree trunks in fall.</p>
+          <div class="pest-section-label">What Actually Works</div>
+          <p class="pest-text">Fencing is the only reliable solution. A single-strand electric fence with a peanut-butter attractant bait teaches deer quickly. Conventional woven wire needs to be at least 8 feet tall &mdash; deer can clear lower fences easily. Spray repellents (predator urine, commercial products) provide short-term deterrence but require constant reapplication and lose effectiveness as deer habituate. Motion-activated sprinklers work moderately well for smaller areas.</p>
+          <div class="pest-section-label">Plants That Help Deter</div>
+          <p class="pest-text">Deer generally avoid strongly aromatic plants. Perimeter plantings of lavender, sage, or mint won't stop a hungry deer but may reduce casual browsing. Not a replacement for fencing in high-pressure areas.</p>
+          </div>
+        </div>
+
+        <div class="pest-card animal">
+          <div class="pest-card-body">
+          <div class="pest-name">Groundhog (Woodchuck)</div>
+          <div class="pest-latin">Marmota monax</div>
+          <div class="pest-section-label">Damage</div>
+          <p class="pest-text">A single groundhog can consume several pounds of vegetation daily. Broccoli, beans, peas, lettuce, and squash leaves are favorites. They also burrow extensively, which can undermine raised bed frames, stone walls, and building foundations. Groundhogs are most destructive in spring when emerging hungry from hibernation and again in late summer when building fat reserves.</p>
+          <div class="pest-section-label">What Actually Works</div>
+          <p class="pest-text">A buried fence is the most reliable solution. Use hardware cloth or welded wire at least 3 feet high, buried 12 inches underground with the bottom bent outward at a 90-degree angle to prevent burrowing under. Bending the top 12 inches outward prevents climbing over. Live trapping and relocation is legal in Tennessee with a TWRA nuisance wildlife permit &mdash; contact the <a href="https://hawkins.tennessee.edu" target="_blank" rel="noopener" style="color:var(--primary);">Hawkins County UT Extension office</a> for local guidance. Relocate at least 5 miles away &mdash; they home back shorter distances.</p>
+          <div class="pest-section-label">Raised Beds</div>
+          <p class="pest-text">Raised beds elevated at least 24 inches off the ground provide effective exclusion. Groundhogs can climb but generally won't bother if easier food is available elsewhere. Combined with an apron of hardware cloth around the base, raised beds are among the most reliable long-term solutions for small gardens.</p>
+          </div>
+        </div>
+
+      </div><!-- end pest-grid -->
+
+      <p class="hc-tip"><strong>Local resource:</strong> The <a href="https://hawkins.tennessee.edu" target="_blank" rel="noopener">Hawkins County UT Extension office</a> at 3815 Highway 66-S can advise on nuisance wildlife management specific to your situation, including TWRA permit requirements for live trapping.</p>
+
+    </div>
+  </div>
+
+  <!-- NATURAL CONTROLS REFERENCE -->
+  <div class="hc-section-wrap" id="natural-controls">
+    <div class="container">
+      <div class="hc-block-header">
+        <div class="hc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C12 14 8 10 4 9c2 4 5 7 8 13z"/><path d="M12 22C12 14 16 10 20 9c-2 4-5 7-8 13z"/><path d="M12 22L12 8"/></svg>
+        </div>
+        <div>
+          <div class="hc-eyebrow">Honest Assessments</div>
+          <h2 class="hc-title">Natural Controls Reference</h2>
+        </div>
+      </div>
+      <p class="hc-intro">These are the natural and organic controls with the strongest evidence behind them for East Tennessee conditions. Each has real limitations &mdash; noted honestly below. "Natural" does not mean harmless to beneficial insects; timing and selectivity matter.</p>
+
+      <table class="controls-table">
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>How It Works</th>
+            <th>Best Used For</th>
+            <th>Honest Limitations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hand-picking <span class="effectiveness eff-high">High</span></td>
+            <td>Direct physical removal of insects, egg masses, or larvae.</td>
+            <td>Squash bug eggs, hornworms, Japanese beetles, stink bugs. Most effective when started early in the season before populations build.</td>
+            <td>Labor-intensive. Not practical at scale. Most effective as a preventive habit rather than a rescue measure once populations are large.</td>
+          </tr>
+          <tr>
+            <td>Row Covers <span class="effectiveness eff-high">High</span></td>
+            <td>Physical barrier that prevents adult insects from reaching plants or laying eggs.</td>
+            <td>Squash bugs, squash vine borers, cucumber beetles &mdash; any pest where the adult must access the plant to cause damage. Must be removed at flowering for pollinator access (or hand-pollinate).</td>
+            <td>Ineffective once pest is already present inside the cover. Requires good soil contact at edges. Creates heat buildup in summer &mdash; better for spring and early plantings.</td>
+          </tr>
+          <tr>
+            <td>Neem Oil <span class="effectiveness eff-mod">Moderate</span></td>
+            <td>Azadirachtin disrupts insect feeding, growth, and reproduction when ingested. Also acts as a contact suffocant on soft-bodied nymphs.</td>
+            <td>Squash bug nymphs (good effect), Japanese beetles (antifeedant, not a knockdown), cucumber beetles (early season). Apply at dusk to reduce bee contact and leaf burn. Reapply every 7 days and after rain.</td>
+            <td>Limited effect on adult squash bugs and stink bugs. Minimal effect on squash vine borers (larvae are inside the plant). Loses effectiveness quickly in heat and UV. Must be reapplied consistently to matter.</td>
+          </tr>
+          <tr>
+            <td>Kaolin Clay (Surround WP) <span class="effectiveness eff-mod">Moderate</span></td>
+            <td>Creates a physical film on plant surfaces that deters feeding and egg-laying. Does not kill insects &mdash; moves them elsewhere.</td>
+            <td>Japanese beetles on fruit trees and grapes (well-researched). Cucumber beetles. Apply before pest pressure begins and reapply every 7&ndash;10 days and after rain. Safe for beneficial insects when applied correctly.</td>
+            <td>Efficacy against stink bugs is inconsistent. Requires consistent, thorough coverage to work. Looks white on produce &mdash; washes off at harvest. Not a knockdown solution; a deterrent.</td>
+          </tr>
+          <tr>
+            <td>Bt &mdash; Bacillus thuringiensis <span class="effectiveness eff-high">High</span></td>
+            <td>Naturally occurring soil bacterium. Btk strain (kurstaki) produces proteins toxic to caterpillars when ingested. Does not harm mammals, birds, or bees.</td>
+            <td>Tomato hornworm. Highly effective when applied to foliage at dusk (when hornworms feed). Caterpillars stop feeding quickly after ingesting treated leaves and die within days. Sold under trade names Dipel, Thuricide.</td>
+            <td>Only effective against caterpillars &mdash; not beetles or bugs. Must be ingested to work, so coverage matters. Breaks down quickly in UV light; reapply every 5&ndash;7 days. Will also kill monarch and other butterfly caterpillars &mdash; apply carefully and avoid spraying near milkweed.</td>
+          </tr>
+          <tr>
+            <td>Beneficial Nematodes <span class="effectiveness eff-mod">Moderate</span></td>
+            <td>Microscopic soil-dwelling organisms that parasitize soil-dwelling larvae and grubs.</td>
+            <td>Japanese beetle grubs in lawn areas (fall application). Cucumber beetle larvae in soil. Apply to moist soil in early evening; water in well. Most effective when soil temperature is 55&ndash;90&deg;F.</td>
+            <td>Targets larvae only &mdash; no effect on adults. Requires moist soil conditions; East Tennessee summer drought can reduce effectiveness. Results are gradual and build over seasons, not immediate.</td>
+          </tr>
+          <tr>
+            <td>Milky Spore <span class="effectiveness eff-mod">Moderate</span></td>
+            <td>Bacterial disease (Bacillus popilliae) specific to Japanese beetle grubs. Grubs ingest spores, die, and release billions more spores into the soil.</td>
+            <td>Japanese beetle grub control in lawn areas. Long-term solution &mdash; once established, can persist in the soil for 10+ years.</td>
+            <td>Takes 1&ndash;3 years to establish at effective levels. Works best in warmer soils; Tennessee's climate is favorable. Targets Japanese beetle grubs specifically &mdash; does not affect other pests.</td>
+          </tr>
+          <tr>
+            <td>Crop Rotation <span class="effectiveness eff-high">High</span></td>
+            <td>Moving crops to different garden locations each season prevents pest populations from building in the soil where their host plants grow.</td>
+            <td>Squash vine borers (overwinter as pupae in soil). Cucumber beetles (larvae in soil). Essential practice, not optional, for cucurbit growers.</td>
+            <td>Requires planning and adequate garden space. Does not help when pest pressure comes from surrounding areas outside the garden. Less effective in small gardens with limited rotation options.</td>
+          </tr>
+          <tr>
+            <td>Parasitic Wasps <span class="effectiveness eff-high">High</span></td>
+            <td>Native braconid and other parasitic wasps naturally parasitize hornworms, aphids, and other pests. Already present in most Hawkins County gardens.</td>
+            <td>Tomato hornworm. A hornworm covered in white rice-grain-shaped cocoons has already been parasitized &mdash; leave it and the wasps will emerge to parasitize more. Attract wasps by planting dill, fennel, Queen Anne's lace, and other umbellifers near the vegetable garden.</td>
+            <td>Cannot be purchased or applied &mdash; must be supported by reducing broad-spectrum pesticide use that kills them. Takes time to establish as a meaningful population in the garden.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="hc-tip"><strong>The most important principle:</strong> Broad-spectrum pesticides &mdash; even organic ones like pyrethrin &mdash; kill beneficial insects alongside pests and can make pest problems worse the following season by removing natural predators. Start with physical controls, know your pest's life cycle, and reach for sprays only when damage is severe. The <a href="https://hawkins.tennessee.edu" target="_blank" rel="noopener">Hawkins County UT Extension office</a> at 3815 Highway 66-S offers free pest identification and IPM guidance. UT Extension publication PB595 (<em>You Can Control Garden Insects</em>) covers conventional and organic options in depth.</p>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ── GUIDE CROSS-LINK ───────────────────────────────────── -->
+<div class="cal-link-banner">
+  <div class="container">
+    <p>Looking for variety recommendations suited to Hawkins County conditions?</p>
+    <a href="growing-in-hawkins-county.html" class="btn btn-primary" style="background:var(--accent);border-color:var(--accent);color:#1a0a00;">Hawkins County Variety Guide &rarr;</a>
+  </div>
+</div>
+
+<!-- ── CTA ───────────────────────────────────────────────────── -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Bring Your Pest Questions to an AHA Meeting</h2>
+    <p>Local experience beats any guide. Our monthly presentations cover everything from seed starting to food preservation &mdash; and members share what's actually working in their gardens. Join us on the second Tuesday of every month in Rogersville.</p>
+    <a href="events.html" class="btn btn-primary">See Upcoming Events</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">AHA Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="resource-center.html">AHA Resource Center</a></li>
+        <li><a href="planting-calendar.html">Planting Calendar</a></li>
+        <li><a href="growing-in-hawkins-county.html">Hawkins County Guide</a></li>
+        <li><a href="pest-management.html">Pest Management</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var menu = document.getElementById('nav-menu');
+
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+
+  window.toggleDropdown = function(e, id) {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

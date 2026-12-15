@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Growing in Hawkins County | Appalachian Homesteaders Association</title>
+<meta name="description" content="Local growing guide for Hawkins County and East Tennessee — variety recommendations, what grows well here, what doesn't, elevation effects, and traditional Appalachian planting signs. Based on UT Extension data and local grower experience."/>
+<meta name="keywords" content="Hawkins County gardening, East Tennessee variety recommendations, what grows in Hawkins County, Appalachian planting guide, Zone 7a varieties, East Tennessee fruit trees"/>
+<meta name="robots" content="index, follow"/>
+<meta name="geo.region" content="US-TN"/>
+<meta name="geo.placename" content="Rogersville, Hawkins County, Tennessee"/>
+<link rel="canonical" href="https://ahaeasttn.org/growing-in-hawkins-county.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Appalachian Homesteaders Association"/>
+<meta property="og:title" content="Growing in Hawkins County | AHA"/>
+<meta property="og:description" content="What grows well in Hawkins County, what doesn't, variety recommendations, elevation effects, and Appalachian planting signs — from local growers and UT Extension."/>
+<meta property="og:url" content="https://ahaeasttn.org/growing-in-hawkins-county.html"/>
+<meta property="og:image" content="https://ahaeasttn.org/aha-logo.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── NAV DROPDOWNS ─────────────────────────────────────────── */
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.65rem; opacity: 0.6; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+.dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.12);
+  border-top: none; border-radius: 0 0 6px 6px; min-width: 230px; max-width: 260px;
+  z-index: 200; padding: 6px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+}
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+.dropdown-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 4px 0; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.guide-hero {
+  background: linear-gradient(160deg, var(--primary-dk) 0%, var(--primary) 55%, #3d7a6e 100%);
+  color: var(--white); padding: 56px 24px 48px; text-align: center;
+}
+.guide-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,4.5vw,3rem); font-weight: 700; line-height: 1.15; margin-bottom: 14px; color: var(--white); }
+.guide-hero h1 em { font-style: italic; color: var(--accent); }
+.guide-hero p { font-size: 1.05rem; max-width: 640px; margin: 0 auto 24px; color: rgba(255,255,255,0.88); font-weight: 300; line-height: 1.7; }
+.guide-hero .hero-meta { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+.guide-hero .meta-item { font-size: 0.8rem; color: rgba(255,255,255,0.65); display: flex; align-items: center; gap: 6px; }
+.guide-hero .meta-item::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ── PAGE NAV (sticky jump links) ──────────────────────────── */
+.page-nav { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 70px; z-index: 50; padding: 12px 24px; }
+.page-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.page-nav-label { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-right: 6px; }
+.page-nav-link { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; padding: 6px 14px; border-radius: 30px; border: 2px solid var(--border); color: var(--text-light); text-decoration: none; white-space: nowrap; transition: all 0.15s; }
+.page-nav-link:hover { background: var(--primary); border-color: var(--primary); color: var(--white); }
+@media (max-width: 768px) { .page-nav { top: 0; } }
+
+/* ── GUIDE BODY ────────────────────────────────────────────── */
+.guide-body { padding: 0 0 80px; }
+
+/* ── HC BLOCKS ─────────────────────────────────────────────── */
+.hc-sections { padding: 0; }
+.hc-section-wrap { padding: 52px 0; border-bottom: 1px solid var(--border); }
+.hc-section-wrap:last-child { border-bottom: none; }
+.hc-section-wrap:nth-child(even) { background: var(--bg-alt); }
+.hc-block { }
+.hc-block-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.hc-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.hc-icon svg { width: 22px; height: 22px; color: var(--white); }
+.hc-eyebrow { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: 4px; }
+.hc-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--primary-dk); line-height: 1.2; }
+.hc-intro { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; max-width: 780px; margin-bottom: 24px; }
+.hc-tip { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-top: 20px; padding: 14px 18px; background: var(--white); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; }
+.hc-tip a { color: var(--primary); }
+
+/* ── ELEVATION ─────────────────────────────────────────────── */
+.elev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; }
+.elev-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+.elev-label { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; }
+.elev-range { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--primary-dk); margin-bottom: 8px; }
+.elev-desc { font-size: 0.84rem; color: var(--text-light); line-height: 1.6; }
+.elev-valley { border-top: 3px solid #639922; }
+.elev-mid    { border-top: 3px solid var(--accent); }
+.elev-ridge  { border-top: 3px solid var(--primary); }
+
+/* ── VARIETIES ─────────────────────────────────────────────── */
+.variety-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 16px; }
+.variety-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+.variety-crop { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--primary-dk); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.variety-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.variety-list li { font-size: 0.84rem; color: var(--text-light); line-height: 1.55; padding-left: 14px; position: relative; }
+.variety-list li::before { content: '·'; position: absolute; left: 0; color: var(--accent-dk); font-weight: 700; }
+.variety-list li strong { color: var(--primary-dk); font-family: var(--font-ui); }
+
+/* ── PHENOLOGY ─────────────────────────────────────────────── */
+.pheno-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+.pheno-item { display: grid; grid-template-columns: 1fr 1.6fr; border-bottom: 1px solid var(--border); }
+.pheno-item:last-child { border-bottom: none; }
+.pheno-sign { font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; font-style: italic; color: var(--primary-dk); padding: 16px 20px; background: #f3faf6; border-right: 1px solid var(--border); display: flex; align-items: center; line-height: 1.4; }
+.pheno-action { font-size: 0.85rem; color: var(--text-light); line-height: 1.65; padding: 16px 20px; display: flex; align-items: center; }
+
+/* ── CALENDAR LINK BANNER ──────────────────────────────────── */
+.cal-link-banner { background: var(--primary-dk); padding: 28px 24px; text-align: center; }
+.cal-link-banner p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 12px; }
+
+@media (max-width: 768px) {
+  .pheno-item { grid-template-columns: 1fr; }
+  .pheno-sign { border-right: none; border-bottom: 1px solid var(--border); }
+  .variety-grid { grid-template-columns: 1fr; }
+}
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────── -->
+<!-- preview banner removed -->
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo"/>
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html" class="active">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<section class="guide-hero">
+  <h1>Growing in <em>Hawkins County</em></h1>
+  <p>What actually grows here, what doesn't, and what your neighbors have learned the hard way. Based on UT Extension research and the experience of local growers.</p>
+  <div class="hero-meta">
+    <span class="meta-item">USDA Zone 7a</span>
+    <span class="meta-item">Elevation 1,200&ndash;2,600 ft</span>
+    <span class="meta-item">Clay-heavy soils</span>
+    <span class="meta-item">Variable spring weather</span>
+  </div>
+</section>
+
+<!-- ── PAGE NAV ─────────────────────────────────────────────── -->
+<div class="page-nav">
+  <div class="page-nav-inner">
+    <span class="page-nav-label">Jump to:</span>
+    <a href="#elevation-note" class="page-nav-link">Elevation</a>
+    <a href="#variety-recs" class="page-nav-link">What Grows Well</a>
+    <a href="#what-not-to-grow" class="page-nav-link">What Doesn't</a>
+    <a href="#phenology" class="page-nav-link">Planting Signs</a>
+  </div>
+</div>
+
+<!-- ── GUIDE BODY ───────────────────────────────────────────── -->
+<div class="guide-body">
+<div class="hc-sections">
+
+  <!-- ELEVATION -->
+  <div class="hc-section-wrap" id="elevation-note">
+    <div class="container">
+      <div class="hc-block">
+        <div class="hc-block-header">
+          <div class="hc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 L9 8 L13 14 L17 6 L21 20 Z"/></svg>
+          </div>
+          <div>
+            <div class="hc-eyebrow">Know Your Ground</div>
+            <h2 class="hc-title">Elevation Matters in Hawkins County</h2>
+          </div>
+        </div>
+        <p class="hc-intro">The dates on the planting calendar are based on the valley floor around Rogersville (~1,400 ft elevation). Hawkins County has significant topographic variation &mdash; Clinch Mountain reaches around 2,600 feet along the Hawkins County border, and even within a few miles, frost dates can shift meaningfully.</p>
+        <div class="elev-grid">
+          <div class="elev-card elev-valley">
+            <div class="elev-label">Valley floors &amp; bottoms</div>
+            <div class="elev-range">~1,200&ndash;1,600 ft</div>
+            <div class="elev-desc">Use calendar dates as given. Note: low-lying bottomland along the Holston River and its tributaries is fertile but prone to cold air drainage &mdash; frost pockets can linger later in spring than nearby higher ground.</div>
+          </div>
+          <div class="elev-card elev-mid">
+            <div class="elev-label">Mid-slope &amp; ridge sides</div>
+            <div class="elev-range">~1,600&ndash;2,500 ft</div>
+            <div class="elev-desc">Add 5&ndash;7 days to spring planting dates. Subtract 5&ndash;7 days from fall harvest deadlines. South-facing slopes warm faster and can match valley timing.</div>
+          </div>
+          <div class="elev-card elev-ridge">
+            <div class="elev-label">Ridge tops &amp; upper slopes</div>
+            <div class="elev-range">2,500 ft+</div>
+            <div class="elev-desc">Add 1&ndash;2 weeks to spring dates. Subtract 1&ndash;2 weeks from fall dates. Clinch Mountain gardeners are effectively in a cooler microclimate &mdash; treat as Zone 6b rather than 7a.</div>
+          </div>
+        </div>
+        <p class="hc-tip"><strong>Best practice:</strong> Track your own first and last frost dates for 3&ndash;5 years. Your specific holler, hillside, or bottom will tell you more than any regional average.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT GROWS WELL -->
+  <div class="hc-section-wrap" id="variety-recs">
+    <div class="container">
+      <div class="hc-block">
+        <div class="hc-block-header">
+          <div class="hc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <div>
+            <div class="hc-eyebrow">Tried &amp; Tested in Tennessee</div>
+            <h2 class="hc-title">Varieties That Perform Here</h2>
+          </div>
+        </div>
+        <p class="hc-intro">Generic seed catalogs don't account for East Tennessee's humidity, clay-heavy soils, and variable springs. These varieties are recommended based on the direct experience of local AHA members, UT Extension trial data, and Appalachian growing tradition. Varieties labeled "Recommended by locals" came from real Hawkins County growers.</p>
+        <div class="variety-grid">
+
+          <div class="variety-card">
+            <div class="variety-crop">Asparagus</div>
+            <ul class="variety-list">
+              <li><strong>Jersey Giant</strong> &mdash; Recommended by locals. Excellent yields; all-male hybrid.</li>
+              <li><strong>Mary Washington</strong> &mdash; Appalachian tradition. Proven heirloom; widely grown across East Tennessee.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Beans &mdash; Bush</div>
+            <ul class="variety-list">
+              <li><strong>Maxibel</strong> (French Filet) &mdash; Recommended by locals as the best bush bean for this area. Pick young for best flavor.</li>
+              <li><strong>Provider</strong> &mdash; UT trials. Reliable germination in cool soils; good for early planting.</li>
+              <li><strong>Blue Lake 274</strong> &mdash; Appalachian tradition. Widely grown standard across East Tennessee.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Beans &mdash; Pole</div>
+            <ul class="variety-list">
+              <li><strong>Emerite</strong> (French Filet) &mdash; Recommended by locals. Beetle-resistant and locally seed-saved. Easy to save seed year to year.</li>
+              <li><strong>Kentucky Wonder</strong> &mdash; Recommended by locals. Long-standing Appalachian standard.</li>
+              <li><strong>Red Noodle</strong> &mdash; Recommended by locals. Easy to harvest young; leave pods to dry for seed saving.</li>
+              <li><strong>Scarlet Runner</strong> &mdash; Recommended by locals. Versatile: snap young, shell mature, or dry bean. Showy flowers attract pollinators.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Blackberries</div>
+            <ul class="variety-list">
+              <li><strong>Ouachita</strong> (thornless) &mdash; Recommended by locals and AHA bulk order 2024. Outstanding local performer.</li>
+              <li><strong>Natchez</strong> (thornless) &mdash; Recommended by locals. Large berries; high yields.</li>
+              <li><strong>Triple Crown</strong> (thornless) &mdash; Recommended by locals. Excellent flavor.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Blueberries</div>
+            <ul class="variety-list">
+              <li><strong>Duke</strong> (N. highbush) &mdash; UT trials. Late bloomer reduces frost risk; highbush safer given 0&deg;F lows recorded in Hawkins County.</li>
+              <li><strong>Bluecrop</strong> (N. highbush) &mdash; UT trials. Reliable; recommended for cooler East Tennessee.</li>
+              <li><strong>Patriot</strong> (N. highbush) &mdash; UT trials. Cold-hardy; good pollinator for Duke.</li>
+              <li><strong>Premier</strong> (rabbiteye) &mdash; Regional. <em>Caution: rabbiteye is risky at 0&deg;F recorded lows &mdash; note winter kill experience in comments.</em></li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Cherries</div>
+            <ul class="variety-list">
+              <li><strong>Northern Star</strong> (sour) &mdash; Recommended by locals. Outperforming all other fruit trees on at least one local homestead.</li>
+              <li><strong>Montmorency</strong> (sour) &mdash; Regional standard. Most cold-hardy cherry; far better frost tolerance at bloom than sweet types. Sour cherries are the realistic choice in our climate.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Collards</div>
+            <ul class="variety-list">
+              <li><strong>Vates</strong> &mdash; Appalachian tradition. Compact, cold-hardy, classic fall crop.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Cucumbers</div>
+            <ul class="variety-list">
+              <li><strong>Diva</strong> &mdash; Recommended by locals and UT trials. Parthenocarpic; reduced bacterial wilt risk.</li>
+              <li><strong>Marketmore 76</strong> &mdash; Recommended by locals. Proven Appalachian performer.</li>
+              <li><strong>Homemade Pickles</strong> &mdash; Recommended by locals. Reliable pickling cucumber.</li>
+              <li><strong>Gateway Slicer</strong> &mdash; UT trials: 100% recommendation rate statewide.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Figs</div>
+            <ul class="variety-list">
+              <li><strong>Chicago Hardy</strong> &mdash; Recommended by locals. The most reliably cold-tolerant variety for Zone 6b; best choice if you're planting in the ground.</li>
+              <li><strong>Celeste</strong> &mdash; Recommended by locals. Small, sweet, and known to survive in favorable spots without winter protection.</li>
+              <li><strong>Brown Turkey</strong> &mdash; Recommended by locals. Widely grown here; dies back in hard winters but regrows from the roots. Microclimate matters &mdash; a south-facing wall or a sheltered low spot near water can make the difference between a productive plant and an annual die-back. Don't expect reliable production without one.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Garlic</div>
+            <ul class="variety-list">
+              <li><strong>Music</strong> (hardneck) &mdash; Recommended by locals. Most-recommended for East Tennessee; large bulbs.</li>
+              <li><strong>German Extra Hardy</strong> (hardneck) &mdash; Recommended by locals. Reliable and productive.</li>
+              <li><strong>Inchelium Red</strong> (softneck) &mdash; Regional. Excellent storage variety.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Kale</div>
+            <ul class="variety-list">
+              <li><strong>Winterbor</strong> &mdash; Recommended by locals. Extremely dependable; overwinters well in Hawkins County.</li>
+              <li><strong>Red Russian</strong> &mdash; Recommended by locals. Excellent East Tennessee performer.</li>
+              <li><strong>Lacinato</strong> &mdash; Recommended by locals. Outstanding flavor.</li>
+              <li><strong>Tronchuda Beira</strong> &mdash; Local and regional. Tolerates humid summers better than most European types.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Onions</div>
+            <ul class="variety-list">
+              <li><strong>Candy</strong> &mdash; Recommended by locals. Best all-around sweet onion for this latitude; intermediate-day.</li>
+              <li><strong>Walla Walla</strong> &mdash; Recommended by locals. Grown successfully in Hawkins County.</li>
+              <li><strong>Patterson</strong> &mdash; Regional. Excellent storage onion; intermediate-day.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Perennials &amp; Homestead Crops</div>
+            <ul class="variety-list">
+              <li><strong>Sunchokes (Jerusalem Artichoke)</strong> &mdash; Recommended by locals. Highest caloric yield of any perennial vegetable. <em>Contain carefully &mdash; extremely invasive.</em></li>
+              <li><strong>Muscadine Grapes</strong> &mdash; Regional. Native to this area; far more reliable than bunch grapes.</li>
+              <li><strong>Dunstan Chestnut</strong> &mdash; Recommended by locals. One local member has a 40-ft producing tree on their homestead.</li>
+              <li><strong>Elderberry</strong> &mdash; Recommended by locals. Wild stands along roadsides and creek banks here; easy to establish.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Potatoes</div>
+            <ul class="variety-list">
+              <li><strong>Kennebec</strong> &mdash; Recommended by locals. Long-standing local favorite.</li>
+              <li><strong>Yukon Gold</strong> &mdash; Recommended by locals. Grown successfully by multiple local members.</li>
+              <li><strong>Red Pontiac</strong> &mdash; Appalachian tradition. Good storage variety.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Spinach &amp; Other Greens</div>
+            <ul class="variety-list">
+              <li><strong>Perpetual Spinach / Perpetual Chard</strong> &mdash; Recommended by locals. Frost-tolerant to ~10&deg;F; doesn't bolt in summer heat. Year-round harvest potential.</li>
+              <li><strong>Mache (Corn Salad)</strong> &mdash; Recommended by locals. Grows when almost nothing else does; excellent winter green.</li>
+              <li><strong>Arugula</strong> &mdash; Recommended by locals. Self-seeds; reliable spring and fall performer.</li>
+              <li><strong>Space Spinach</strong> &mdash; UT trials. Reliable germination; true spinach for spring/fall only.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Strawberries</div>
+            <ul class="variety-list">
+              <li><strong>Eversweet</strong> &mdash; Recommended by locals. Everbearing; long harvest season; reliable here.</li>
+              <li><strong>Allstar</strong> &mdash; Recommended by locals. June-bearing; strong local track record.</li>
+              <li><strong>Earliglow</strong> &mdash; Recommended by locals. Excellent early flavor.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Summer Squash / Zucchini</div>
+            <ul class="variety-list">
+              <li><strong>Tromboncino</strong> &mdash; Recommended by locals. Vine-borer resistant. Pick young like zucchini or harden as winter squash &mdash; dual-purpose and underused here.</li>
+              <li><strong>Dunja</strong> &mdash; UT trials. Best disease resistance of tested zucchini types.</li>
+              <li><strong>Success PM</strong> &mdash; UT trials. Strong powdery mildew resistance for our humid summers.</li>
+            </ul>
+            <p style="font-size:0.82rem;color:var(--text-light);line-height:1.6;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);"><strong>Squash bugs</strong> are a persistent pest on all cucurbits here. Check leaf undersides for bronze egg masses and remove them promptly. Clear squash debris in fall &mdash; adults overwinter in it.</p>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Sweet Corn</div>
+            <ul class="variety-list">
+              <li><strong>Golden Queen</strong> &mdash; Recommended by locals. Grown successfully in Hawkins County 2025.</li>
+              <li><strong>Bodacious</strong> &mdash; Local and UT trials. Outstanding East Tennessee performer; SE type needs less isolation from field corn.</li>
+              <li><strong>Silver Queen</strong> &mdash; Recommended by locals. Traditional local favorite.</li>
+              <li><strong>Bloody Butcher</strong> &mdash; Appalachian tradition. Heirloom dent corn grown in this region 150+ years. Excellent for cornmeal and grits.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Sweet Potatoes</div>
+            <ul class="variety-list">
+              <li><strong>Beauregard</strong> &mdash; Recommended by locals and AHA bulk order. East Tennessee standard; developed for Southern conditions.</li>
+              <li><strong>Covington</strong> &mdash; AHA bulk order 2025 (organic NC-grown slips). Excellent flavor and storage.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Tomatoes</div>
+            <ul class="variety-list">
+              <li><strong>Mountain Merit</strong> &mdash; Bred for Appalachian conditions. Best disease package for our wet summers. Local growers and UT trials both confirm it.</li>
+              <li><strong>Celebrity</strong> &mdash; Recommended by locals. Most-cited reliable tomato in the county.</li>
+              <li><strong>Cherokee Purple</strong> &mdash; Recommended by locals. Outstanding flavor; a local favorite heirloom.</li>
+              <li><strong>Juliet</strong> &mdash; Recommended by locals. Prolific saladette type with strong disease resistance.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card">
+            <div class="variety-crop">Winter Squash &amp; Pumpkins</div>
+            <ul class="variety-list">
+              <li><strong>Cushaw</strong> &mdash; Recommended by locals. An Appalachian staple; excellent storage, heat-tolerant vines, and the large seeds are worth roasting separately.</li>
+              <li><strong>Long Island Cheese Pumpkin</strong> &mdash; Confirmed by multiple local growers. Exceptional storage &mdash; still eating the previous season's harvest well into winter.</li>
+              <li><strong>Waltham Butternut</strong> &mdash; Recommended by locals. Extremely dependable; named by multiple members.</li>
+              <li><strong>Local heirloom pumpkin</strong> &mdash; Seed-saved locally for 10+ years. Available through HalleluYah Farms.</li>
+            </ul>
+          </div>
+
+        </div>
+        </div>
+        <p class="hc-tip">UT Extension conducts annual home garden variety trials across Tennessee, including Hawkins County. <a href="https://mastergardener.tennessee.edu/home-garden-vegetable-trial/" target="_blank" rel="noopener">Join the trials</a> to contribute local data and receive free seed -- $2 per trial, free for families with children. For seed sourcing, <strong>Strong's Seeds</strong> is recommended by local growers for reliable open-pollinated and heirloom varieties suited to this region.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT DOESN'T GROW WELL -->
+  <div class="hc-section-wrap" id="what-not-to-grow">
+    <div class="container">
+      <div class="hc-block">
+        <div class="hc-block-header">
+          <div class="hc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <div>
+            <div class="hc-eyebrow">Hard-Won Local Knowledge</div>
+            <h2 class="hc-title">What Doesn't Grow Well Here</h2>
+          </div>
+        </div>
+        <p class="hc-intro">Zone maps don't tell the whole story. These are crops that frequently disappoint Hawkins County gardeners -- not because of bad technique, but because of our specific climate, late spring freezes, humidity, and soil conditions. Save yourself the frustration.</p>
+        <div class="variety-grid">
+
+          <div class="variety-card" style="border-top: 3px solid #D85A30;">
+            <div class="variety-crop">Peaches &amp; Plums</div>
+            <ul class="variety-list">
+              <li><strong>Peaches and plums</strong> -- UT Extension (W895F) says higher-elevation East Tennessee is "difficult for peach and other stone fruits because of winter injury and spring frosts." Commercial growers statewide average only three or four good crops in five years, and they have equipment and site selection on their side. Our variable late-spring freezes kill the bloom reliably in bad years. A south-facing, frost-drained microclimate can change the odds somewhat -- but if you plant peaches expecting a harvest, plan to be disappointed more often than not.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card" style="border-top: 3px solid #D85A30;">
+            <div class="variety-crop">Sweet Cherries</div>
+            <ul class="variety-list">
+              <li><strong>Sweet cherries</strong> -- UT Extension does not recommend sweet cherries for Tennessee. Our late-spring freezes hit at exactly the wrong time for cherry bloom, and even in good years production is unreliable. Sour cherries are a different story &mdash; Montmorency and Northern Star are worth trying. See the What Grows Well section.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card" style="border-top: 3px solid #D85A30;">
+            <div class="variety-crop">Bagged Garden Soil</div>
+            <ul class="variety-list">
+              <li><strong>Big-box store "garden soil"</strong> -- Multiple local growers report complete crop failure using bagged soil from chain stores. Typically shredded wood dyed black with no beneficial microbiology. For raised beds, source compost locally: West Stone Industries (Church Hill) or T&amp;C Landscape Supply (Rogersville). Better yet, build your own.</li>
+              <li><strong>Berger potting mix</strong> (exception) &mdash; Recommended by locals specifically for seed starting. A professional-grade peat-based medium with real structure and consistent results &mdash; not the same category as big-box bagged soil. Available at the Co-op of Grainger County in Rutledge, TN.</li>
+            </ul>
+          </div>
+
+          <div class="variety-card" style="border-top: 3px solid #D85A30;">
+            <div class="variety-crop">Blueberries Without pH Prep</div>
+            <ul class="variety-list">
+              <li><strong>Blueberries in unamended soil</strong> -- Blueberries need pH ~4.5; most Hawkins County soils run 6.0-6.5. Without acidification they survive but barely produce. Amend with elemental sulfur well before planting -- go carefully, a little goes a long way. Always soil test first. The Hawkins County UT Extension office offers soil tests for $10-12.</li>
+            </ul>
+          </div>
+
+        </div>
+        <p class="hc-tip"><strong>The takeaway:</strong> Before planting any fruit tree or perennial crop, talk to a neighbor who has tried it on similar ground. The <a href="https://hawkins.tennessee.edu" target="_blank" rel="noopener">Hawkins County UT Extension office</a> at 3815 Highway 66-S can advise on what performs in your specific location. For local feed and supplies, Dodson Creek Feed Store is the top choice among local Hawkins County homesteaders. For soil amendments and compost, West Stone Industries in Church Hill and T&amp;C Landscape Supply in Rogersville are locally recommended sources. When planting containerized trees or shrubs, loosen any circling roots and treat with a mycorrhizal inoculant (MycoBliss) and IBA rooting hormone -- recommended by local growers for faster establishment. For information on common garden pests &mdash; Japanese beetles, squash bugs, stink bugs, and more &mdash; see our <a href="pest-management.html">Pest Management guide</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHENOLOGICAL MARKERS -->
+  <div class="hc-section-wrap" id="phenology">
+    <div class="container">
+      <div class="hc-block">
+        <div class="hc-block-header">
+          <div class="hc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C12 14 8 10 4 9c2 4 5 7 8 13z"/><path d="M12 22C12 14 16 10 20 9c-2 4-5 7-8 13z"/><path d="M12 22L12 8"/></svg>
+          </div>
+          <div>
+            <div class="hc-eyebrow">Old Ways, Good Reasons</div>
+            <h2 class="hc-title">Reading the Land: Appalachian Planting Signs</h2>
+          </div>
+        </div>
+        <p class="hc-intro">Before frost probability tables, Appalachian gardeners read the land itself. These phenological markers &mdash; planting by what's blooming, leafing out, or singing &mdash; are often more reliable than calendar dates in our variable springs. The natural world responds to the same temperature and moisture cues your garden does.</p>
+        <div class="pheno-list">
+          <div class="pheno-item">
+            <div class="pheno-sign">When redbuds bloom on south-facing slopes</div>
+            <div class="pheno-action">Plant peas, spinach, and other cool-season crops. Redbud (Cercis canadensis) blooms when soil temps at 4&rdquo; consistently clear 45&deg;F &mdash; exactly what cool-season crops need to germinate.</div>
+          </div>
+          <div class="pheno-item">
+            <div class="pheno-sign">When oak leaves are the size of a squirrel's ear</div>
+            <div class="pheno-action">Plant corn. One of the oldest Appalachian planting cues. Oaks leaf out when soil temps reach 60&deg;F+ &mdash; the minimum for reliable corn germination.</div>
+          </div>
+          <div class="pheno-item">
+            <div class="pheno-sign">When dogwood blooms fully open</div>
+            <div class="pheno-action">Safe to transplant tomatoes and peppers. Dogwood (Cornus florida) blooms when nighttime temps consistently stay above 45&deg;F, which coincides closely with our last frost window.</div>
+          </div>
+          <div class="pheno-item">
+            <div class="pheno-sign">When black locust blooms</div>
+            <div class="pheno-action">Plant beans and cucumbers. Black locust (Robinia pseudoacacia) flowers when soil has warmed enough for warm-season seeds to germinate reliably &mdash; typically late May in Hawkins County.</div>
+          </div>
+          <div class="pheno-item">
+            <div class="pheno-sign">When ramps are ready to pull</div>
+            <div class="pheno-action">Spring has truly arrived in the hollows. Ramps (Allium tricoccum) emerge when the forest floor warms after the last hard freezes. Their presence signals it's safe to begin hardening off transplants.</div>
+          </div>
+          <div class="pheno-item">
+            <div class="pheno-sign">When the first hard frost follows persimmon drop</div>
+            <div class="pheno-action">Harvest everything tender immediately. Wild persimmons (Diospyros virginiana) drop after first frost softens them &mdash; if you see them on the ground, your window for tender crops has closed or is closing fast.</div>
+          </div>
+          <div class="pheno-item">
+            <div class="pheno-sign">When whippoorwills call at night</div>
+            <div class="pheno-action">Traditional Appalachian lore that frost danger has passed and it's safe to plant tender crops. Whippoorwills return to East Tennessee when nighttime temperatures consistently moderate in late spring -- making this a plausible seasonal indicator, though not scientifically validated.</div>
+          </div>
+        </div>
+        <p class="hc-tip">These markers vary slightly by elevation and microclimate. Keep a garden journal noting what's blooming or happening when you plant &mdash; after a few seasons, your own observations become the most reliable guide of all.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ── CALENDAR LINK ─────────────────────────────────────────── -->
+<div class="cal-link-banner">
+  <div class="container">
+    <p>Ready to plan your garden? See our month-by-month planting calendar for Hawkins County.</p>
+    <a href="planting-calendar.html" class="btn btn-primary" style="background:var(--accent);border-color:var(--accent);color:#1a0a00;">Hawkins County Planting Calendar &rarr;</a>
+  </div>
+</div>
+
+<!-- ── CTA ───────────────────────────────────────────────────── -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Learn More at an AHA Meeting</h2>
+    <p>Our monthly presentations cover everything from seed starting to food preservation. Join us &mdash; second Tuesday of every month in Rogersville.</p>
+    <a href="events.html" class="btn btn-primary">See Upcoming Events</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">AHA Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="resource-center.html">AHA Resource Center</a></li>
+        <li><a href="planting-calendar.html">Planting Calendar</a></li>
+        <li><a href="growing-in-hawkins-county.html">Hawkins County Guide</a></li>
+        <li><a href="pest-management.html">Pest Management</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var menu = document.getElementById('nav-menu');
+
+  // Hamburger toggle — only opens/closes the top-level menu
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    // Close any open dropdowns when closing the menu
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+
+  // Dropdown arrow — only fires on mobile; toggles that one dropdown
+  window.toggleDropdown = function(e, id) {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    // Close siblings
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+
+  // Close everything when a real destination link is clicked
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+
+  // Close when tapping outside the header
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

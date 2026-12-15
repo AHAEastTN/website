@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hawkins County Planting Calendar | Appalachian Homesteaders Association</title>
+<meta name="description" content="Month-by-month planting calendar for Hawkins County and East Tennessee gardeners. Based on UT Extension data for Zone 7a — when to start seeds, transplant, harvest, and preserve."/>
+<meta name="keywords" content="Hawkins County planting calendar, East Tennessee planting guide, Rogersville TN garden, Zone 7a planting dates, UT Extension planting calendar, East Tennessee frost dates"/>
+<meta name="robots" content="index, follow"/>
+<meta name="geo.region" content="US-TN"/>
+<meta name="geo.placename" content="Rogersville, Hawkins County, Tennessee"/>
+<link rel="canonical" href="https://ahaeasttn.org/planting-calendar.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Appalachian Homesteaders Association"/>
+<meta property="og:title" content="Hawkins County Planting Calendar | AHA"/>
+<meta property="og:description" content="Month-by-month planting guide for Hawkins County and East Tennessee — when to start seeds, transplant, harvest, and preserve."/>
+<meta property="og:url" content="https://ahaeasttn.org/planting-calendar.html"/>
+<meta property="og:image" content="https://ahaeasttn.org/aha-logo.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── NAV DROPDOWNS ─────────────────────────────────────────── */
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.65rem; opacity: 0.6; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--primary-dk);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  min-width: 230px;
+  z-index: 200;
+  padding: 6px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+}
+.dropdown-menu a {
+  display: block;
+  padding: 9px 18px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.75) !important;
+  text-decoration: none;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+.dropdown-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 4px 0; }
+
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.cal-hero {
+  background: linear-gradient(160deg, var(--primary-dk) 0%, var(--primary) 55%, #3d7a6e 100%);
+  color: var(--white);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.cal-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,4.5vw,3rem); font-weight: 700; line-height: 1.15; margin-bottom: 14px; color: var(--white); }
+.cal-hero h1 em { font-style: italic; color: var(--accent); }
+.cal-hero p { font-size: 1.05rem; max-width: 640px; margin: 0 auto; color: rgba(255,255,255,0.88); font-weight: 300; line-height: 1.7; }
+
+/* ── FROST BANNER ──────────────────────────────────────────── */
+.frost-banner {
+  background: #f3faf6;
+  border-bottom: 1px solid #c5e8d8;
+  padding: 18px 24px;
+}
+.frost-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.frost-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.frost-stat .fs-label { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #0F6E56; }
+.frost-stat .fs-value { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--primary-dk); }
+.frost-divider { width: 1px; height: 36px; background: #c5e8d8; }
+.frost-note { font-size: 0.8rem; color: #555; font-style: italic; max-width: 260px; text-align: center; line-height: 1.5; }
+
+/* ── LEGEND ────────────────────────────────────────────────── */
+.cal-legend {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+}
+.legend-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--text-light); }
+.legend-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.dot-indoor  { background: #378ADD; }
+.dot-outdoor { background: #639922; }
+.dot-harvest { background: #BA7517; }
+.dot-preserve{ background: #D85A30; }
+
+/* ── FILTER BAR ────────────────────────────────────────────── */
+.filter-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 70px;
+  z-index: 50;
+  padding: 12px 24px;
+}
+.filter-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.filter-label { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-right: 4px; }
+.season-btn {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 30px;
+  border: 2px solid var(--border);
+  color: var(--text-light);
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.season-btn:hover { border-color: var(--primary); color: var(--primary); }
+.season-btn.active { background: var(--primary); border-color: var(--primary); color: var(--white); }
+
+/* ── CALENDAR BODY ─────────────────────────────────────────── */
+.cal-body { padding: 48px 0 80px; }
+
+.season-block { margin-bottom: 52px; }
+.season-heading {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.season-heading::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+/* ── MONTH CARD ────────────────────────────────────────────── */
+.month-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.month-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+.month-card-header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.month-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--primary-dk); }
+.season-tag {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.tag-winter  { background: #E6F1FB; color: #185FA5; }
+.tag-spring  { background: #EAF3DE; color: #3B6D11; }
+.tag-summer  { background: #FAEEDA; color: #854F0B; }
+.tag-fall    { background: #FAECE7; color: #993C1D; }
+
+.month-card-body { padding: 14px 18px 18px; }
+
+.crop-section { margin-bottom: 10px; }
+.crop-section:last-of-type { margin-bottom: 0; }
+.crop-section-label {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 5px;
+  margin-top: 10px;
+}
+.crop-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.crop-pill {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.pill-indoor  { background: #E6F1FB; border-color: #B5D4F4; color: #185FA5; }
+.pill-outdoor { background: #EAF3DE; border-color: #C0DD97; color: #3B6D11; }
+.pill-harvest { background: #FAEEDA; border-color: #FAC775; color: #854F0B; }
+.pill-preserve{ background: #FAECE7; border-color: #F5C4B3; color: #993C1D; }
+
+.month-note {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.55;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-style: italic;
+}
+
+/* ── SOURCE NOTE ───────────────────────────────────────────── */
+.source-strip {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+}
+.source-strip p { font-size: 0.8rem; color: var(--text-light); line-height: 1.6; max-width: 720px; margin: 0 auto; }
+.source-strip a { color: var(--primary); }
+
+/* ── CROP HINT BAR ─────────────────────────────────────────── */
+.crop-hint-bar { background: #FAEEDA; border-bottom: 1px solid #FAC775; padding: 10px 24px; }
+.crop-hint-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: #633806; }
+.crop-hint-inner svg { width: 16px; height: 16px; flex-shrink: 0; color: #854F0B; }
+
+/* ── CLICKABLE PILLS ───────────────────────────────────────── */
+.crop-pill[data-crop],
+.crop-pill[data-preserve],
+.crop-pill[data-harvest] {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+.crop-pill[data-crop]:hover,
+.crop-pill[data-preserve]:hover,
+.crop-pill[data-harvest]:hover { filter: brightness(0.92); }
+
+/* ── VARIETY POPUP ─────────────────────────────────────────── */
+.variety-popup {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  max-width: 320px;
+  min-width: 260px;
+  padding: 0;
+  overflow: hidden;
+  overflow-y: auto;
+}
+.variety-popup.active { display: block; }
+.popup-header {
+  background: var(--primary-dk);
+  color: var(--white);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.popup-header-text { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.popup-crop-name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--white); }
+.popup-close {
+  background: none; border: none; color: rgba(255,255,255,0.7);
+  font-size: 1.2rem; cursor: pointer; padding: 0; line-height: 1;
+  flex-shrink: 0;
+}
+.popup-close:hover { color: var(--white); }
+.popup-body { padding: 14px 16px; overflow-y: auto; }
+.popup-variety { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.popup-variety:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.popup-variety-name { font-family: var(--font-ui); font-size: 0.82rem; font-weight: 700; color: var(--primary-dk); margin-bottom: 3px; }
+.popup-variety-desc { font-size: 0.78rem; color: var(--text-light); line-height: 1.5; }
+
+.popup-overlay { display: none; position: fixed; inset: 0; z-index: 999; }
+.popup-overlay.active { display: block; }
+
+@media (max-width: 600px) {
+  .variety-popup {
+    max-width: 100% !important;
+    width: 100% !important;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+}
+
+
+</style>
+
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────── -->
+<!-- preview banner removed -->
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo"/>
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html" class="active">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<section class="cal-hero">
+  <h1>Hawkins County <em>Planting Calendar</em></h1>
+  <p>Month-by-month guidance for gardeners in Hawkins County and East Tennessee &mdash; when to start seeds, transplant, harvest, and put up the harvest. Based on UT Extension data for our area.</p>
+</section>
+
+<!-- ── FROST BANNER ────────────────────────────────────────── -->
+<div class="frost-banner">
+  <div class="frost-inner">
+    <div class="frost-stat">
+      <span class="fs-label">Average Last Freeze</span>
+      <span class="fs-value">~Apr 10</span>
+    </div>
+    <div class="frost-divider"></div>
+    <div class="frost-stat">
+      <span class="fs-label">Safe to Plant Tender Crops</span>
+      <span class="fs-value">~May 3</span>
+    </div>
+    <div class="frost-divider"></div>
+    <div class="frost-stat">
+      <span class="fs-label">Average First Frost</span>
+      <span class="fs-value">~Oct 17</span>
+    </div>
+    <div class="frost-divider"></div>
+    <div class="frost-stat">
+      <span class="fs-label">Frost-Safe Season</span>
+      <span class="fs-value">~165 days</span>
+    </div>
+    <div class="frost-divider"></div>
+    <div class="frost-stat">
+      <span class="fs-label">USDA Zone</span>
+      <span class="fs-value">7a</span>
+    </div>
+    <div class="frost-divider"></div>
+    <p class="frost-note">From 30 years of records (1991&ndash;2020) at the Rogersville weather station. Hollows and north-facing slopes may see frost 1&ndash;2 weeks later in spring and earlier in fall.</p>
+  </div>
+</div>
+
+<!-- ── LEGEND ───────────────────────────────────────────────── -->
+<div class="cal-legend">
+  <div class="legend-inner">
+    <div class="legend-item"><div class="legend-dot dot-indoor"></div> Start indoors</div>
+    <div class="legend-item"><div class="legend-dot dot-outdoor"></div> Direct sow / transplant outdoors</div>
+    <div class="legend-item"><div class="legend-dot dot-harvest"></div> Harvest</div>
+    <div class="legend-item"><div class="legend-dot dot-preserve"></div> Preserve &amp; put up</div>
+  </div>
+</div>
+
+<!-- ── CROP HINT ────────────────────────────────────────────── -->
+<div class="crop-hint-bar">
+  <div class="crop-hint-inner" style="flex-direction:column;align-items:flex-start;gap:10px;max-width:860px;margin:0 auto;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;width:20px;height:20px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <strong style="font-size:0.85rem;letter-spacing:0.04em;">How to use this calendar</strong>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:0.82rem;line-height:1.6;padding-left:30px;">
+      <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#C8E6C9;border:1px solid #81C784;margin-right:4px;vertical-align:middle;"></span><strong>Green pills</strong> &mdash; tap for local variety recommendations</span>
+      <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#FAEEDA;border:1px solid #FAC775;margin-right:4px;vertical-align:middle;"></span><strong>Orange pills</strong> &mdash; tap for harvest tips</span>
+      <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#E8EAF6;border:1px solid #9FA8DA;margin-right:4px;vertical-align:middle;"></span><strong>Purple pills</strong> &mdash; tap for preserving &amp; storage instructions</span>
+      <span>Use the <strong>season buttons</strong> above to filter by time of year</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── FILTER BAR ───────────────────────────────────────────── -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-label">Show:</span>
+    <button class="season-btn active" onclick="filterSeason('all',this)">All Months</button>
+    <button class="season-btn" onclick="filterSeason('winter',this)">Winter</button>
+    <button class="season-btn" onclick="filterSeason('spring',this)">Spring</button>
+    <button class="season-btn" onclick="filterSeason('summer',this)">Summer</button>
+    <button class="season-btn" onclick="filterSeason('fall',this)">Fall</button>
+  </div>
+</div>
+
+<!-- ── CALENDAR BODY ─────────────────────────────────────────── -->
+<div class="cal-body">
+  <div class="container">
+
+    <!-- WINTER -->
+    <div class="season-block" data-season="winter" id="block-winter">
+      <div class="season-heading">Winter</div>
+      <div class="month-grid">
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">December</span>
+            <span class="season-tag tag-winter">Winter</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Rest &amp; plan</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-indoor">Review the season</span>
+                <span class="crop-pill pill-indoor">Save seed records</span>
+                <span class="crop-pill pill-indoor">Soil test</span>
+                <span class="crop-pill pill-indoor">Place seed orders early</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Cold-hardy harvest</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="kale">Kale (if mild)</span>
+                <span class="crop-pill pill-harvest" data-harvest="spinach">Spinach (under cover)</span>
+              </div>
+            </div>
+            <p class="month-note">Best varieties sell out in January &mdash; place seed orders now. Amend beds with compost so it breaks down over winter. Rest. The land is resting too.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">January</span>
+            <span class="season-tag tag-winter">Winter</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Plan &amp; order</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-indoor">Order seed catalogs</span>
+                <span class="crop-pill pill-indoor">Test germination</span>
+                <span class="crop-pill pill-indoor">Plan crop rotation</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Start indoors</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-indoor" data-crop="onions">Onions</span>
+                <span class="crop-pill pill-indoor">Leeks</span>
+              </div>
+            </div>
+            <p class="month-note">Order bareroot fruit crops now. Prune dormant fruit trees. Good time to gather transplant supplies and sanitize seed trays.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">February</span>
+            <span class="season-tag tag-winter">Winter</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Start indoors</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-indoor" data-crop="tomatoes">Tomatoes</span>
+                <span class="crop-pill pill-indoor">Peppers</span>
+                <span class="crop-pill pill-indoor">Eggplant</span>
+                <span class="crop-pill pill-indoor">Broccoli</span>
+                <span class="crop-pill pill-indoor">Cabbage</span>
+                <span class="crop-pill pill-indoor">Cauliflower</span>
+              </div>
+            </div>
+            <p class="month-note">Allow 8 weeks for cole crop transplants. Peppers need 10&ndash;12 weeks. Dormant prune fruit trees before bud break. Prepare soil if ground allows.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SPRING -->
+    <div class="season-block" data-season="spring" id="block-spring">
+      <div class="season-heading">Spring</div>
+      <div class="month-grid">
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">March</span>
+            <span class="season-tag tag-spring">Early Spring</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Start indoors</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-indoor" data-crop="cucumbers">Cucumbers</span>
+                <span class="crop-pill pill-indoor" data-crop="squash">Summer squash</span>
+                <span class="crop-pill pill-indoor">Basil</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Direct sow outdoors</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor">Peas</span>
+                <span class="crop-pill pill-outdoor">Spinach</span>
+                <span class="crop-pill pill-outdoor">Lettuce</span>
+                <span class="crop-pill pill-outdoor" data-crop="kale">Kale</span>
+                <span class="crop-pill pill-outdoor">Radishes</span>
+              </div>
+            </div>
+            <p class="month-note">Cool-season crops tolerate light frost. Keep row cover handy &mdash; late freezes through early April are common in Hawkins County.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">April</span>
+            <span class="season-tag tag-spring">Spring</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Direct sow outdoors</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor">Beets</span>
+                <span class="crop-pill pill-outdoor" data-crop="carrots">Carrots</span>
+                <span class="crop-pill pill-outdoor">Swiss chard</span>
+                <span class="crop-pill pill-outdoor">Kohlrabi</span>
+                <span class="crop-pill pill-outdoor" data-crop="collards">Collards</span>
+                <span class="crop-pill pill-outdoor">Potatoes</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Transplant outdoors</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor">Broccoli</span>
+                <span class="crop-pill pill-outdoor">Cabbage</span>
+                <span class="crop-pill pill-outdoor" data-crop="onions">Onion sets</span>
+              </div>
+            </div>
+            <p class="month-note">Frost still possible through May 3. Harden off transplants for 7&ndash;10 days before setting out. Plant potatoes mid-April in Hawkins County tradition.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">May</span>
+            <span class="season-tag tag-spring">Spring</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Transplant after May 3</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor" data-crop="tomatoes">Tomatoes</span>
+                <span class="crop-pill pill-outdoor">Peppers</span>
+                <span class="crop-pill pill-outdoor">Eggplant</span>
+                <span class="crop-pill pill-outdoor" data-crop="cucumbers">Cucumbers</span>
+                <span class="crop-pill pill-outdoor">Squash</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Direct sow</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor" data-crop="beans">Beans</span>
+                <span class="crop-pill pill-outdoor" data-crop="corn">Corn</span>
+                <span class="crop-pill pill-outdoor">Melons</span>
+                <span class="crop-pill pill-outdoor">Okra</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Harvest</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="lettuce">Lettuce</span>
+                <span class="crop-pill pill-harvest" data-harvest="radishes">Radishes</span>
+                <span class="crop-pill pill-harvest" data-harvest="spinach">Spinach</span>
+                <span class="crop-pill pill-harvest" data-harvest="snappeas">Snap peas</span>
+              </div>
+            </div>
+            <p class="month-note">Safe planting date ~May 3. Wait until soil reaches 60&deg;F at 4&rdquo; depth before setting out warm-season crops. Sweet potato slips go out after May 15.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SUMMER -->
+    <div class="season-block" data-season="summer" id="block-summer">
+      <div class="season-heading">Summer</div>
+      <div class="month-grid">
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">June</span>
+            <span class="season-tag tag-summer">Early Summer</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Direct sow</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor" data-crop="beans">Beans (succession)</span>
+                <span class="crop-pill pill-outdoor" data-crop="cucumbers">Cucumbers (2nd sowing)</span>
+                <span class="crop-pill pill-outdoor" data-crop="squash">Summer squash</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Harvest</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="broccoli">Broccoli</span>
+                <span class="crop-pill pill-harvest" data-harvest="cabbage">Cabbage</span>
+                <span class="crop-pill pill-harvest" data-harvest="snappeas">Snap peas</span>
+                <span class="crop-pill pill-harvest" data-harvest="strawberries">Strawberries</span>
+                <span class="crop-pill pill-harvest" data-harvest="blackberries">Blackberries</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Preserve</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-preserve" data-preserve="strawberryjam">Strawberry jam</span>
+                <span class="crop-pill pill-preserve" data-preserve="freezeberries">Freeze berries</span>
+              </div>
+            </div>
+            <p class="month-note">Pull spring crops as they bolt. Succession plant beans every 10 days for continuous harvest through August. Mulch heavily as heat arrives.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">July</span>
+            <span class="season-tag tag-summer">Summer</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Start indoors (for fall)</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-indoor">Broccoli</span>
+                <span class="crop-pill pill-indoor">Cabbage</span>
+                <span class="crop-pill pill-indoor">Cauliflower</span>
+                <span class="crop-pill pill-indoor" data-crop="kale">Kale</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Harvest</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="tomatoes">Tomatoes (early)</span>
+                <span class="crop-pill pill-harvest" data-harvest="beans">Beans</span>
+                <span class="crop-pill pill-harvest" data-harvest="cucumbers">Cucumbers</span>
+                <span class="crop-pill pill-harvest" data-harvest="summersquash">Summer squash</span>
+                <span class="crop-pill pill-harvest" data-harvest="blueberries">Blueberries</span>
+                <span class="crop-pill pill-harvest" data-harvest="peaches">Peaches</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Preserve</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-preserve" data-preserve="picklecucumbers">Pickle cucumbers</span>
+                <span class="crop-pill pill-preserve" data-preserve="canbeans">Can beans</span>
+                <span class="crop-pill pill-preserve" data-preserve="freezeberries">Freeze berries</span>
+              </div>
+            </div>
+            <p class="month-note">Peak heat. Water deeply and less often. Mulch 3&ndash;4 inches to retain moisture. Start fall brassica transplants now &mdash; they need 8 weeks before going out.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">August</span>
+            <span class="season-tag tag-summer">Late Summer</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Direct sow (fall garden)</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor">Turnips</span>
+                <span class="crop-pill pill-outdoor">Beets</span>
+                <span class="crop-pill pill-outdoor" data-crop="carrots">Carrots</span>
+                <span class="crop-pill pill-outdoor">Lettuce</span>
+                <span class="crop-pill pill-outdoor">Spinach</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Harvest</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="tomatoes">Tomatoes (peak)</span>
+                <span class="crop-pill pill-harvest" data-harvest="peppers">Peppers</span>
+                <span class="crop-pill pill-harvest" data-harvest="sweetcorn">Sweet corn</span>
+                <span class="crop-pill pill-harvest" data-harvest="melons">Melons</span>
+                <span class="crop-pill pill-harvest" data-harvest="garlic">Garlic (cured)</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Preserve</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-preserve" data-preserve="cantomatoes">Can tomatoes</span>
+                <span class="crop-pill pill-preserve" data-preserve="salsa">Salsa</span>
+                <span class="crop-pill pill-preserve" data-preserve="hotsauce">Hot sauce</span>
+                <span class="crop-pill pill-preserve" data-preserve="freezecorn">Freeze corn</span>
+              </div>
+            </div>
+            <p class="month-note">Busiest canning month in East Tennessee. Fall garden must go in by mid-August to mature before frost. Transplant fall brassicas out now.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FALL -->
+    <div class="season-block" data-season="fall" id="block-fall">
+      <div class="season-heading">Fall</div>
+      <div class="month-grid">
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">September</span>
+            <span class="season-tag tag-fall">Early Fall</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Plant</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor" data-crop="garlic">Garlic (late Sept)</span>
+                <span class="crop-pill pill-outdoor" data-crop="kale">Kale</span>
+                <span class="crop-pill pill-outdoor">Spinach</span>
+                <span class="crop-pill pill-outdoor">Cover crops</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Harvest</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="wintersquash">Winter squash</span>
+                <span class="crop-pill pill-harvest" data-harvest="wintersquash">Pumpkins</span>
+                <span class="crop-pill pill-harvest" data-harvest="sweetpotatoes">Sweet potatoes</span>
+                <span class="crop-pill pill-harvest" data-harvest="apples">Apples</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Preserve</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-preserve" data-preserve="applebutter">Apple butter</span>
+                <span class="crop-pill pill-preserve" data-preserve="applesauce">Applesauce</span>
+                <span class="crop-pill pill-preserve" data-preserve="drybeans">Dry beans</span>
+                <span class="crop-pill pill-preserve" data-preserve="curesweetpotatoes">Cure sweet potatoes</span>
+              </div>
+            </div>
+            <p class="month-note">Harvest winter squash before first frost. Cure sweet potatoes at 85&deg;F for 10 days before storage. First frost usually arrives mid-October (~Oct 17), but has come as early as late September.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">October</span>
+            <span class="season-tag tag-fall">Fall</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Plant</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-outdoor" data-crop="garlic">Garlic (main planting)</span>
+                <span class="crop-pill pill-outdoor">Cover crops</span>
+                <span class="crop-pill pill-outdoor" data-crop="strawberries">Strawberry beds</span>
+                <span class="crop-pill pill-outdoor">Fruit trees &amp; shrubs</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Harvest before first frost (~Oct 17)</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="peppers">Peppers</span>
+                <span class="crop-pill pill-harvest" data-harvest="tomatoes">Green tomatoes</span>
+                <span class="crop-pill pill-harvest" data-harvest="carrots">Carrots</span>
+                <span class="crop-pill pill-harvest" data-harvest="beets">Beets</span>
+              </div>
+            </div>
+            <p class="month-note">First frost ~Oct 17 &mdash; bring in tender crops before any forecast below 35&deg;F. Garlic planted now harvests next July. Stack firewood under cover.</p>
+          </div>
+        </div>
+
+        <div class="month-card">
+          <div class="month-card-header">
+            <span class="month-name">November</span>
+            <span class="season-tag tag-fall">Late Fall</span>
+          </div>
+          <div class="month-card-body">
+            <div class="crop-section">
+              <div class="crop-section-label">Cold-hardy harvest</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-harvest" data-harvest="kale">Kale (frost-sweetened)</span>
+                <span class="crop-pill pill-harvest" data-harvest="collards">Collards</span>
+                <span class="crop-pill pill-harvest" data-harvest="carrots">Carrots</span>
+                <span class="crop-pill pill-harvest" data-harvest="turnipgreens">Turnip greens</span>
+              </div>
+            </div>
+            <div class="crop-section">
+              <div class="crop-section-label">Preserve &amp; store</div>
+              <div class="crop-pills">
+                <span class="crop-pill pill-preserve" data-preserve="rootcellar">Root cellar</span>
+                <span class="crop-pill pill-preserve" data-preserve="drysquash">Dry squash storage</span>
+              </div>
+            </div>
+            <p class="month-note">Frost improves kale and collard flavor &mdash; sweetens the leaves. Keep harvesting until a hard freeze. Amend beds with compost now for spring.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── SOURCE NOTE ───────────────────────────────────────────── -->
+
+<div style="background:var(--primary-dk);padding:28px 24px;text-align:center;">
+  <div class="container">
+    <p style="color:rgba(255,255,255,0.75);font-size:0.9rem;margin-bottom:12px;">Looking for variety recommendations, what grows well here, and Appalachian planting signs?</p>
+    <a href="growing-in-hawkins-county.html" class="btn btn-primary" style="background:var(--accent);border-color:var(--accent);color:#1a0a00;">Hawkins County Growing Guide &rarr;</a>
+  </div>
+</div>
+
+<div class="source-strip">
+  <p>Dates based on the <strong>UT Extension 2024 Home Fruit and Vegetable Calendar</strong> (Bristol, TN station &mdash; the closest UT Extension reference point to Hawkins County). Frost dates reflect a 10% probability threshold. Your specific hollow, ridge, or valley may vary by 1&ndash;2 weeks. For location-specific guidance, contact the <a href="https://hawkins.tennessee.edu" target="_blank" rel="noopener">Hawkins County UT Extension office</a> at 3815 Highway 66-S, Rogersville.</p>
+</div>
+
+<!-- ── CTA ───────────────────────────────────────────────────── -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Learn More at an AHA Meeting</h2>
+    <p>Our monthly presentations cover everything from seed starting to food preservation. Join us &mdash; second Tuesday of every month in Rogersville.</p>
+    <a href="events.html" class="btn btn-primary">See Upcoming Events</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">AHA Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="resource-center.html">Presentations &amp; Resources</a></li>
+        <li><a href="planting-calendar.html">Planting Calendar</a></li>
+          <li><a href="growing-in-hawkins-county.html">Variety Guide</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+<!-- ── VARIETY POPUP ─────────────────────────────────────────── -->
+<div class="popup-overlay" id="popup-overlay" onclick="closePopup()"></div>
+<div class="variety-popup" id="variety-popup" role="dialog" aria-modal="true" aria-labelledby="popup-crop-name">
+  <div class="popup-header">
+    <div>
+      <div class="popup-header-text">Recommended for Hawkins County</div>
+      <div class="popup-crop-name" id="popup-crop-name"></div>
+    </div>
+    <button class="popup-close" onclick="closePopup()" aria-label="Close">&times;</button>
+  </div>
+  <div class="popup-body" id="popup-body"></div>
+
+</div>
+
+<script>
+var VARIETY_DATA = {
+  tomatoes: {
+    label: 'Tomatoes',
+    varieties: [
+      { name: 'Mountain Merit', desc: 'Bred for Appalachian conditions. Best disease package for our wet summers. Local growers and UT trials both confirm it.' },
+      { name: 'Celebrity', desc: 'Recommended by locals. Most-cited reliable tomato in the county.' },
+      { name: 'Cherokee Purple', desc: 'Recommended by locals. Outstanding flavor; a local favorite heirloom.' },
+      { name: 'Juliet', desc: 'Recommended by locals. Prolific saladette type with strong disease resistance.' }
+    ]
+  },
+  beans: {
+    label: 'Beans',
+    varieties: [
+      { name: 'Emerite (French Filet pole)', desc: 'Recommended by locals. Beetle-resistant and locally seed-saved. Easy to save seed year to year.' },
+      { name: 'Kentucky Wonder (pole)', desc: 'Recommended by locals. Long-standing Appalachian standard.' },
+      { name: 'Scarlet Runner (pole)', desc: 'Recommended by locals. Versatile: snap young, shell mature, or dry bean. Showy flowers attract pollinators.' },
+      { name: 'Maxibel (French Filet bush)', desc: 'Recommended by locals as the best bush bean for this area. Pick young for best flavor.' }
+    ]
+  },
+  cucumbers: {
+    label: 'Cucumbers',
+    varieties: [
+      { name: 'Diva', desc: 'Recommended by locals and UT trials. Parthenocarpic (sets without pollination); reduced bacterial wilt risk.' },
+      { name: 'Marketmore 76', desc: 'Recommended by locals. Proven Appalachian performer.' },
+      { name: 'Homemade Pickles', desc: 'Recommended by locals. Reliable pickling cucumber.' },
+      { name: 'Gateway Slicer', desc: 'UT trials: 100% recommendation rate statewide.' }
+    ]
+  },
+  corn: {
+    label: 'Sweet Corn',
+    varieties: [
+      { name: 'Golden Queen', desc: 'Recommended by locals. Grown successfully in Hawkins County 2025.' },
+      { name: 'Bodacious', desc: 'Local and UT trials. Outstanding East Tennessee performer; SE type needs less isolation from field corn.' },
+      { name: 'Silver Queen', desc: 'Recommended by locals. Traditional local favorite.' },
+      { name: 'Bloody Butcher', desc: 'Appalachian tradition. Heirloom dent corn grown in this region 150+ years. Excellent for cornmeal and grits.' }
+    ]
+  },
+  kale: {
+    label: 'Kale',
+    varieties: [
+      { name: 'Winterbor', desc: 'Recommended by locals. Extremely dependable; overwinters well in Hawkins County.' },
+      { name: 'Red Russian', desc: 'Recommended by locals. Excellent East Tennessee performer.' },
+      { name: 'Lacinato', desc: 'Recommended by locals. Outstanding flavor.' },
+      { name: 'Tronchuda Beira', desc: 'Local and regional. Tolerates humid summers better than most European types.' }
+    ]
+  },
+  collards: {
+    label: 'Collards',
+    varieties: [
+      { name: 'Vates', desc: 'Appalachian tradition. Compact, cold-hardy, classic fall crop for East Tennessee.' }
+    ]
+  },
+  carrots: {
+    label: 'Carrots',
+    varieties: [
+      { name: 'Danvers 126', desc: 'Developed for heavy soils -- outperforms long thin varieties in our clay-heavy Hawkins County ground.' }
+    ]
+  },
+  sweetpotatoes: {
+    label: 'Sweet Potatoes',
+    varieties: [
+      { name: 'Beauregard', desc: 'Recommended by locals and AHA bulk order. East Tennessee standard; developed for Southern conditions.' },
+      { name: 'Covington', desc: 'AHA bulk order 2025 (organic NC-grown slips). Excellent flavor and storage.' }
+    ]
+  },
+  squash: {
+    label: 'Squash & Pumpkins',
+    varieties: [
+      { name: 'Cushaw', desc: 'Recommended by locals. An Appalachian staple; excellent storage, heat-tolerant vines, and the large seeds are worth roasting separately.' },
+      { name: 'Long Island Cheese Pumpkin', desc: 'Confirmed by multiple local growers. Exceptional storage -- still eating the previous season\'s harvest well into winter.' },
+      { name: 'Waltham Butternut', desc: 'Recommended by locals. Extremely dependable; named by multiple members.' },
+      { name: 'Tromboncino', desc: 'Recommended by locals. Vine-borer resistant. Pick young like zucchini or harden for winter storage. Dual-purpose.' }
+    ]
+  },
+  blackberries: {
+    label: 'Blackberries',
+    varieties: [
+      { name: 'Ouachita (thornless)', desc: 'Recommended by locals and AHA bulk order 2024. Outstanding local performer.' },
+      { name: 'Natchez (thornless)', desc: 'Recommended by locals. Large berries; high yields.' },
+      { name: 'Triple Crown (thornless)', desc: 'Recommended by locals. Excellent flavor.' }
+    ]
+  },
+  strawberries: {
+    label: 'Strawberries',
+    varieties: [
+      { name: 'Eversweet', desc: 'Recommended by locals. Everbearing; long harvest season; reliable here.' },
+      { name: 'Allstar', desc: 'Recommended by locals. June-bearing; strong local track record.' },
+      { name: 'Earliglow', desc: 'Recommended by locals. Excellent early flavor.' }
+    ]
+  },
+  blueberries: {
+    label: 'Blueberries',
+    varieties: [
+      { name: 'Duke (N. highbush)', desc: 'UT trials. Late bloomer reduces frost risk; highbush safer given 0°F lows recorded in Hawkins County.' },
+      { name: 'Bluecrop (N. highbush)', desc: 'UT trials. Reliable; recommended for cooler East Tennessee.' },
+      { name: 'Patriot (N. highbush)', desc: 'UT trials. Cold-hardy; good pollinator for Duke.' },
+      { name: 'Premier (rabbiteye)', desc: 'Regional. Caution: rabbiteye is risky at 0°F recorded lows — note winter kill experience in comments.' }
+    ]
+  },
+  drybeans: {
+    label: 'Dry Beans',
+    varieties: [
+      { name: 'Scarlet Runner', desc: 'Recommended by locals. Also excellent as snap or shell bean. Easy to save seed; leave pods to dry on vine.' },
+      { name: 'Red Noodle', desc: 'Recommended by locals. Leave pods on vine to dry for seed saving or dry bean use.' }
+    ]
+  },
+  garlic: {
+    label: 'Garlic',
+    varieties: [
+      { name: 'Music (hardneck)', desc: 'Recommended by locals. Most-recommended for East Tennessee; large bulbs.' },
+      { name: 'German Extra Hardy (hardneck)', desc: 'Recommended by locals. Reliable and productive.' },
+      { name: 'Inchelium Red (softneck)', desc: 'Regional. Excellent storage variety.' }
+    ]
+  },
+  onions: {
+    label: 'Onions',
+    varieties: [
+      { name: 'Candy', desc: 'Recommended by locals. Best all-around sweet onion for this latitude; intermediate-day.' },
+      { name: 'Walla Walla', desc: 'Recommended by locals. Grown successfully in Hawkins County.' },
+      { name: 'Patterson', desc: 'Regional. Excellent storage onion; intermediate-day.' }
+    ]
+  },
+  asparagus: {
+    label: 'Asparagus',
+    varieties: [
+      { name: 'Jersey Giant', desc: 'Recommended by locals. Excellent yields; all-male hybrid means no volunteer seedlings.' },
+      { name: 'Mary Washington', desc: 'Appalachian tradition. Proven heirloom; widely grown across East Tennessee.' }
+    ]
+  }
+};
+
+
+var PRESERVE_DATA = {
+  strawberryjam: {
+    label: 'Strawberry Jam',
+    steps: 'Hull and crush berries. Use 2 cups crushed fruit to 4 cups sugar. Bring to a rolling boil, add liquid pectin, boil 1 minute. Ladle into hot sterilized half-pint jars, leave 1/4" headspace, process in water bath 10 minutes.'
+  },
+  freezeberries: {
+    label: 'Freeze Berries',
+    steps: 'Rinse and dry thoroughly. Spread single layer on a sheet pan and freeze solid (1–2 hours). Transfer to freezer bags, press out air, label with date. Keeps 10–12 months. Freeze dry before bagging to prevent clumping.'
+  },
+  picklecucumbers: {
+    label: 'Pickle Cucumbers',
+    steps: 'For a basic dill: pack sliced cucumbers and dill into hot quart jars. Bring 3 cups water, 1 cup white vinegar, 1 tbsp canning salt to boil. Pour over cucumbers leaving 1/2" headspace. Process in water bath 10 minutes. For crunchier pickles, add a grape leaf or 1/4 tsp Ball Pickle Crisp per jar.'
+  },
+  canbeans: {
+    label: 'Can Beans',
+    steps: 'Green beans are a low-acid vegetable — water bath canning is not safe. Use a pressure canner. Pack raw beans into hot quart jars with 1 tsp canning salt, cover with boiling water, leave 1" headspace. Process at 10 lbs pressure for 25 minutes (quarts). Let pressure drop naturally before opening.'
+  },
+  cantomatoes: {
+    label: 'Can Tomatoes',
+    steps: 'Core, blanch, and peel tomatoes. Pack into hot quart jars, pressing to fill gaps. Add 2 tbsp bottled lemon juice per quart (critical for acidity). Leave 1/2" headspace. Process in water bath 45 minutes for quarts. Use bottled lemon juice — fresh juice acidity varies.'
+  },
+  salsa: {
+    label: 'Salsa',
+    steps: 'Use a tested recipe — salsa acidity must be calibrated for safe water bath canning. A reliable base: 7 cups peeled chopped tomatoes, 2 cups peppers, 1 cup onion, 3/4 cup bottled lime or lemon juice, 3 tsp canning salt. Combine, bring to boil, ladle into hot half-pint jars with 1/2" headspace, process 15 minutes.'
+  },
+  hotsauce: {
+    label: 'Hot Sauce',
+    steps: 'Blend peppers with 1 part bottled white vinegar to 3 parts pepper by weight — the vinegar is what makes it shelf-stable. Simmer 10 minutes, blend smooth, strain if desired. Pour into hot sterilized bottles or jars, leave 1/4" headspace, water bath process 10 minutes. Refrigerate after opening.'
+  },
+  freezecorn: {
+    label: 'Freeze Corn',
+    steps: 'Husk, blanch ears 4 minutes in boiling water, transfer immediately to ice water. Cut kernels off the cob once cooled. Pack into freezer bags, press out air, label. Keeps 12 months. Blanching is not optional — it stops the enzymes that cause off-flavor in frozen corn.'
+  },
+  applebutter: {
+    label: 'Apple Butter',
+    steps: 'Core and quarter apples (no need to peel). Cook down with 1/2 cup apple cider per pound of apples until very soft. Run through a food mill. Return to pot, add sugar to taste (about 1/2 cup per cup of pulp), cinnamon, cloves, allspice. Cook on low, stirring often, until thick and mounds on a spoon. Water bath process half-pints 15 minutes.'
+  },
+  applesauce: {
+    label: 'Applesauce',
+    steps: 'Core and quarter apples, cook in a small amount of water until soft, run through a food mill or strainer. For canning, add 2 tbsp bottled lemon juice per quart, pack hot into hot jars, leave 1/2" headspace, water bath process 20 minutes for quarts. No sugar required — sweeten to taste before serving.'
+  },
+  drybeans: {
+    label: 'Dry Beans',
+    steps: 'Leave pods on the vine until completely papery and dry — you should hear the beans rattle inside. Pull the whole plant if frost threatens and hang upside down in a dry place to finish. Shell by hand or put pods in a pillowcase and beat against a hard surface. Winnow outdoors on a breezy day. Store in glass jars in a cool dark place. Properly dried beans keep for years.'
+  },
+  curesweetpotatoes: {
+    label: 'Cure Sweet Potatoes',
+    steps: 'Do not wash. Cure at 85°F and 90% humidity for 10 days — a closed room with a space heater and a pan of water works. Curing heals skin damage and converts starches to sugar. After curing, store at 55–60°F in a dark place. Never refrigerate — cold damages sweet potatoes. Properly cured, they keep 6–12 months.'
+  },
+  rootcellar: {
+    label: 'Root Cellar Storage',
+    steps: 'Best candidates: potatoes, carrots, beets, turnips, cabbage, winter squash. Keep at 32–40°F with high humidity (90%+) for root vegetables. Potatoes need darkness — light causes greening. Do not store apples with other vegetables; apple ethylene gas causes sprouting. A north-facing basement corner or unheated crawl space often works without a dedicated root cellar.'
+  },
+  drysquash: {
+    label: 'Dry Squash Storage',
+    steps: 'Cure winter squash and pumpkins at room temperature (70–80°F) for 10–14 days to harden the skin. Wipe with a weak bleach solution (1 tbsp per gallon water) to prevent mold. Store in a cool, dry, well-ventilated spot at 50–55°F — not the refrigerator, not a cold damp basement. Check monthly and use any that show soft spots first. Properly stored Cushaws and Cheese Pumpkins keep well into spring.'
+  }
+};
+
+
+var HARVEST_DATA = {
+  kale: {
+    label: 'Kale',
+    steps: 'Cut outer leaves first, leaving the central growing tip intact — the plant keeps producing all season. Snap or cut at the base of the leaf stem. Leaves should be dark, firm, and 8–12" long for best flavor. After a frost, wait a day or two before harvesting — the cold converts starches to sugar and noticeably improves flavor.'
+  },
+  spinach: {
+    label: 'Spinach',
+    steps: 'Harvest outer leaves or cut the whole plant at soil level. In spring, watch carefully — spinach bolts fast once temperatures climb above 75°F and daytime length increases. Harvest the whole row if you see a central flower stalk beginning to form. Under row cover in winter, harvest lightly and leave the crown to regrow.'
+  },
+  lettuce: {
+    label: 'Lettuce',
+    steps: 'Cut-and-come-again: harvest outer leaves only, leaving the center to regrow for multiple cuts. For head lettuce, harvest when the head feels firm when squeezed. Always harvest in the morning when leaves are crisp and full of moisture. Like spinach, bolt is triggered by heat and long days — harvest whole plants if you see the center beginning to elongate.'
+  },
+  radishes: {
+    label: 'Radishes',
+    steps: 'Pull when shoulders are visible at the soil surface and roots are 3/4–1" in diameter. Don\'t wait — radishes become pithy and hot within days of reaching size. Spring radishes mature in 25–30 days. Twist off tops immediately after pulling if storing in the refrigerator, which keeps them crisp for 1–2 weeks.'
+  },
+  snappeas: {
+    label: 'Snap Peas',
+    steps: 'Harvest when pods are plump and fully filled out but still bright green and glossy. The pod should snap cleanly when bent. Pick every 2–3 days — leaving mature pods on the vine signals the plant to stop producing. Harvest in the morning. Eat or refrigerate same day for best sweetness; sugar converts to starch quickly after picking.'
+  },
+  broccoli: {
+    label: 'Broccoli',
+    steps: 'Cut the main head when buds are tight, dark green, and the head is firm — before any yellow shows. Cut at an angle 5–6" below the head to allow side shoot development. Side shoots will continue producing for several weeks after the main head is harvested. If you see the buds beginning to open into yellow flowers, harvest immediately regardless of size.'
+  },
+  cabbage: {
+    label: 'Cabbage',
+    steps: 'Squeeze the head — harvest when it feels solid and firm throughout. Cut at the base with a sharp knife. Leave the outer wrapper leaves on for storage. After harvest, leave the root in the ground and score the top of the stem with an X cut — small secondary heads will form. Heads left too long after maturing will split, especially after rain.'
+  },
+  strawberries: {
+    label: 'Strawberries',
+    steps: 'Pick when fully red all the way to the stem — partially white strawberries will not ripen further off the vine. Snap or cut with a short stem attached; pulling the berry off without a stem bruises the fruit and shortens shelf life. Pick every 1–2 days at peak. Do not wash until ready to eat. Refrigerate and use within 2–3 days.'
+  },
+  blackberries: {
+    label: 'Blackberries',
+    steps: 'A ripe blackberry releases from the stem with almost no resistance — if you have to tug, it\'s not ready. Color alone is not enough; a fully ripe berry is also slightly soft and dull rather than shiny. Pick every 2–3 days. Refrigerate immediately and use within 3–4 days. Handle gently — blackberries bruise easily and mold fast in our humid summers.'
+  },
+  tomatoes: {
+    label: 'Tomatoes',
+    steps: 'Pick when fully colored and slightly soft to gentle pressure. Tomatoes continue to ripen off the vine — if disease pressure or a frost is coming, pick at "breaker stage" (first blush of color) and ripen indoors at room temperature. Never refrigerate unripe tomatoes; cold destroys flavor and texture. At season\'s end, pull the whole plant and hang upside down in a cool place — remaining fruit will ripen slowly on the vine.'
+  },
+  beans: {
+    label: 'Beans',
+    steps: 'Harvest green beans when pods are firm and pencil-thin — before the seed inside bulges the pod. Snap one; it should break cleanly and audibly. Pick every 2–3 days without fail; leaving mature pods on the vine sends a signal to stop producing. For dry beans, leave pods until completely papery — you should hear the beans rattle. Harvest before heavy rains to prevent mold.'
+  },
+  cucumbers: {
+    label: 'Cucumbers',
+    steps: 'Pick slicers at 6–8" and picklers at 2–4". Dark green and firm is ideal — yellow at the blossom end means overripe and bitter. Like beans, leaving overripe cucumbers on the vine dramatically slows production. Check daily at peak season. Twist gently to harvest; cucumbers snap off easily when ripe. Refrigerate and use within a week.'
+  },
+  summersquash: {
+    label: 'Summer Squash / Zucchini',
+    steps: 'Harvest zucchini at 6–8" — the flavor and texture are best young. Tromboncino is best harvested at 10–12" for fresh eating. Check plants daily at peak; zucchini can grow from ideal to oversized in 24 hours. A large, seedy zucchini diverts the plant\'s energy — remove it even if you don\'t want to eat it. Wear gloves; squash stems and leaves are prickly.'
+  },
+  blueberries: {
+    label: 'Blueberries',
+    steps: 'Wait 3–5 days after berries turn blue before picking — full flavor and sweetness develop after the color change. Ripe berries release with a light roll of your fingers; unripe berries resist. Harvest by "tickling" clusters gently over a container. Different varieties ripen over several weeks — taste-test rather than harvesting all at once. Refrigerate immediately; use within a week or freeze for longer storage.'
+  },
+  peaches: {
+    label: 'Peaches',
+    steps: 'Ground color (the background behind the blush) should be fully yellow or cream with no green remaining. A ripe peach gives slightly to thumb pressure near the stem end. Pick with a gentle twist-and-lift; they should release easily. Handle carefully — tree-ripe peaches bruise within hours. Ripen at room temperature if slightly firm; refrigerate once ripe and use within 3–5 days.'
+  },
+  peppers: {
+    label: 'Peppers',
+    steps: 'Green peppers can be harvested at full size any time. Left on the plant, they turn red, yellow, or orange depending on variety — fully ripe peppers are sweeter and higher in vitamins but the plant produces fewer total peppers. Cut with scissors or a knife; pulling can damage the plant. Hot peppers: wear gloves for anything hotter than a jalapeño. At frost, harvest all remaining peppers and hang the whole plant upside down indoors — they\'ll continue to ripen and dry.'
+  },
+  sweetcorn: {
+    label: 'Sweet Corn',
+    steps: 'Harvest when silks are brown and dry but husks are still green and tight. Peel back an inch of husk to check — kernels should be plump and milky white when punctured with a fingernail. Peak window is just 1–3 days. Pull ears with a sharp downward twist. Cook or refrigerate within hours — sugar converts to starch quickly. SE varieties like Bodacious hold sweetness longer than standard sweet corn.'
+  },
+  melons: {
+    label: 'Melons',
+    steps: 'Muskmelons/cantaloupes: ripe when the stem slips free with almost no pressure (called "full slip"). The skin between the netting turns from green to yellow-tan. Smell the blossom end — it should be fragrant. Watermelons: thump the melon; a ripe one sounds hollow. The tendril nearest the fruit dries and turns brown at full ripeness. The ground spot changes from white to yellow. Never use the thump test alone — combine all three cues.'
+  },
+  garlic: {
+    label: 'Garlic',
+    steps: 'Harvest when 5–6 lower leaves have yellowed and died back but 5–6 green leaves remain — each living leaf corresponds to a wrapper layer on the bulb. Don\'t wait until all leaves are dead or bulbs will be unprotected and won\'t store well. Loosen soil with a fork rather than pulling by the tops. Brush off loose dirt; do not wash. Cure in a shaded, well-ventilated spot for 3–6 weeks before trimming. Hardneck varieties store 4–6 months; softneck 8–12 months.'
+  },
+  wintersquash: {
+    label: 'Winter Squash & Pumpkins',
+    steps: 'Harvest before hard frost. The skin should resist a thumbnail scratch — if your nail dents it easily, it needs more time. The stem should be dry and corky. Cut with 2–3" of stem attached; never carry by the stem alone. Cure at 70–80°F for 10–14 days before storage. Cushaws and Cheese Pumpkins are among the best keepers — properly cured, they store well into spring.'
+  },
+  sweetpotatoes: {
+    label: 'Sweet Potatoes',
+    steps: 'Harvest before soil temperature drops below 55°F — cold soil damages the roots. Dig carefully with a fork 12–18" from the plant; sweet potato roots extend far and bruise easily. Any nick or cut dramatically shortens storage life. Do not wash. Cure immediately at 85°F and 90% humidity for 10 days before storage. Handle as little as possible — a bruised sweet potato rots and spreads to its neighbors in storage.'
+  },
+  apples: {
+    label: 'Apples',
+    steps: 'Lift and twist gently — a ripe apple releases with minimal effort. Seeds should be brown (not white). Taste-test; ground color (background behind the red) should have shifted from green to yellow or cream. Different varieties ripen weeks apart — know your variety\'s expected window. Store in the coldest part of your refrigerator or a root cellar near 32°F. Keep separate from other vegetables; apples release ethylene gas that causes premature ripening and sprouting.'
+  },
+  carrots: {
+    label: 'Carrots',
+    steps: 'In Hawkins County\'s clay-heavy soils, loosen with a fork before pulling to avoid snapping roots. Shoulders visible at the soil surface and 3/4" diameter indicate readiness. Carrots can stay in the ground well past first frost — flavor improves with cold. In October and November, mulch heavily with straw and harvest through winter as needed. Twist off tops immediately after harvest to prevent moisture loss from the root.'
+  },
+  beets: {
+    label: 'Beets',
+    steps: 'Harvest at 1.5–3" diameter — larger beets become woody and fibrous. Shoulders showing above soil is a good sign. Loosen with a fork in clay soil. Leave 1" of stem attached to prevent "bleeding" during cooking. Beet greens are edible and best when young and tender — harvest them separately as a bonus crop before pulling roots.'
+  },
+  collards: {
+    label: 'Collards',
+    steps: 'Same as kale: harvest outer leaves first, working from the bottom up, leaving the growing tip intact. Collards are more heat and cold tolerant than kale — they can be harvested nearly year-round in Hawkins County. Flavor peaks after frost. Leaves should be deep green and firm; yellowing or wilted leaves are past their best. Stems are tough — strip the leaf from the stem for cooking.'
+  },
+  turnipgreens: {
+    label: 'Turnip Greens',
+    steps: 'Harvest greens when leaves are 4–6" long and before they become tough. You can harvest both greens and roots from the same plant — just don\'t take more than 1/3 of the leaves at once if you want the root to size up. Roots are ready at 2–3" diameter. Flavor of both greens and roots improves significantly after frost. Turnips left in the ground after hard frost will eventually go woody.'
+  }
+};
+
+function positionPopup(popup, el) {
+  var rect = el.getBoundingClientRect();
+  var popupW = 320;
+  var margin = 10;
+  var popupH = popup.offsetHeight;
+  var spaceBelow = window.innerHeight - rect.bottom - margin;
+  var spaceAbove = rect.top - margin;
+  var left = rect.left;
+  if (left + popupW > window.innerWidth - 16) left = window.innerWidth - popupW - 16;
+  if (left < 8) left = 8;
+  popup.style.left = left + 'px';
+  popup.style.transform = '';
+  if (spaceBelow >= spaceAbove || spaceBelow >= popupH) {
+    var availH = spaceBelow;
+    if (popupH > availH && availH > 80) {
+      popup.style.maxHeight = availH + 'px';
+      popup.style.overflowY = 'auto';
+    }
+    popup.style.top = (rect.bottom + margin) + 'px';
+    popup.style.bottom = 'auto';
+  } else {
+    var availH = spaceAbove;
+    if (popupH > availH && availH > 80) {
+      popup.style.maxHeight = availH + 'px';
+      popup.style.overflowY = 'auto';
+    }
+    popup.style.bottom = (window.innerHeight - rect.top + margin) + 'px';
+    popup.style.top = 'auto';
+  }
+}
+
+function openPopup(cropKey, el) {
+  var data = VARIETY_DATA[cropKey];
+  if (!data) return;
+  document.querySelector('.popup-header-text').textContent = 'Recommended for Hawkins County';
+  document.getElementById('popup-crop-name').textContent = data.label;
+  var body = '';
+  data.varieties.forEach(function(v) {
+    body += '<div class="popup-variety"><div class="popup-variety-name">' + v.name + '</div><div class="popup-variety-desc">' + v.desc + '</div></div>';
+  });
+  document.getElementById('popup-body').innerHTML = body;
+  var popup = document.getElementById('variety-popup');
+  var overlay = document.getElementById('popup-overlay');
+  if (window.innerWidth <= 600) {
+    popup.style.top = 'auto';
+    popup.style.left = '0';
+    popup.style.bottom = '0';
+    popup.style.maxHeight = (window.innerHeight * 0.6) + 'px';
+    popup.style.overflowY = 'auto';
+    popup.classList.add('active');
+    overlay.classList.add('active');
+  } else {
+    popup.style.visibility = 'hidden';
+    popup.style.top = '-9999px';
+    popup.style.left = '-9999px';
+    popup.style.maxHeight = '';
+    popup.style.overflowY = '';
+    popup.classList.add('active');
+    overlay.classList.add('active');
+    requestAnimationFrame(function() {
+      positionPopup(popup, el);
+      popup.style.visibility = '';
+    });
+  }
+}
+
+function closePopup() {
+  document.getElementById('variety-popup').classList.remove('active');
+  document.getElementById('popup-overlay').classList.remove('active');
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closePopup();
+});
+
+function toggleMobileNav() {
+  var menu = document.getElementById('nav-menu');
+  menu.classList.toggle('open');
+  if (!menu.classList.contains('open')) {
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      dd.classList.remove('mobile-open');
+    });
+  }
+}
+
+function toggleDropdown(e, id) {
+  if (window.innerWidth > 768) return;
+  e.preventDefault();
+  e.stopPropagation();
+  var menu = document.getElementById('nav-menu');
+  var target = document.getElementById(id);
+  menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+    if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+  });
+  target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+}
+
+// Close on real link click or outside tap
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('nav-menu');
+  var link = e.target.closest('a[href]');
+  if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+    menu.classList.remove('open');
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) { dd.classList.remove('mobile-open'); });
+    return;
+  }
+  var header = document.querySelector('.site-header');
+  if (header && !header.contains(e.target)) {
+    menu.classList.remove('open');
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) { dd.classList.remove('mobile-open'); });
+  }
+});
+
+function filterSeason(season, btn) {
+  document.querySelectorAll('.season-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var blocks = document.querySelectorAll('.season-block');
+  blocks.forEach(function(block) {
+    if (season === 'all' || block.dataset.season === season) {
+      block.style.display = '';
+    } else {
+      block.style.display = 'none';
+    }
+  });
+}
+
+document.querySelectorAll('.crop-pill[data-crop]').forEach(function(pill) {
+  pill.addEventListener('click', function(e) {
+    e.stopPropagation();
+    openPopup(pill.dataset.crop, pill);
+  });
+});
+
+function openPreservePopup(preserveKey, el) {
+  var data = PRESERVE_DATA[preserveKey];
+  if (!data) return;
+  document.getElementById('popup-crop-name').textContent = data.label;
+  document.getElementById('popup-body').innerHTML =
+    '<div class="popup-variety"><div class="popup-variety-desc">' + data.steps + '</div></div>';
+  var popup = document.getElementById('variety-popup');
+  var overlay = document.getElementById('popup-overlay');
+  // Swap header label
+  document.querySelector('.popup-header-text').textContent = 'How to preserve';
+  if (window.innerWidth <= 600) {
+    popup.style.top = 'auto';
+    popup.style.left = '0';
+    popup.style.bottom = '0';
+    popup.style.maxHeight = (window.innerHeight * 0.6) + 'px';
+    popup.style.overflowY = 'auto';
+    popup.classList.add('active');
+    overlay.classList.add('active');
+  } else {
+    popup.style.visibility = 'hidden';
+    popup.style.top = '-9999px';
+    popup.style.left = '-9999px';
+    popup.style.maxHeight = '';
+    popup.style.overflowY = '';
+    popup.classList.add('active');
+    overlay.classList.add('active');
+    requestAnimationFrame(function() {
+      positionPopup(popup, el);
+      popup.style.visibility = '';
+    });
+  }
+}
+
+// Restore header label when variety popup opens
+// Header text reset is handled inside each openXxxPopup call
+
+document.querySelectorAll('.crop-pill[data-preserve]').forEach(function(pill) {
+  pill.addEventListener('click', function(e) {
+    e.stopPropagation();
+    openPreservePopup(pill.dataset.preserve, pill);
+  });
+});
+
+function openHarvestPopup(harvestKey, el) {
+  var data = HARVEST_DATA[harvestKey];
+  if (!data) return;
+  document.getElementById('popup-crop-name').textContent = data.label;
+  document.getElementById('popup-body').innerHTML =
+    '<div class="popup-variety"><div class="popup-variety-desc">' + data.steps + '</div></div>';
+  var popup = document.getElementById('variety-popup');
+  var overlay = document.getElementById('popup-overlay');
+  document.querySelector('.popup-header-text').textContent = 'How to harvest';
+  if (window.innerWidth <= 600) {
+    popup.style.top = 'auto';
+    popup.style.left = '0';
+    popup.style.bottom = '0';
+    popup.style.maxHeight = (window.innerHeight * 0.6) + 'px';
+    popup.style.overflowY = 'auto';
+    popup.classList.add('active');
+    overlay.classList.add('active');
+  } else {
+    popup.style.visibility = 'hidden';
+    popup.style.top = '-9999px';
+    popup.style.left = '-9999px';
+    popup.style.maxHeight = '';
+    popup.style.overflowY = '';
+    popup.classList.add('active');
+    overlay.classList.add('active');
+    requestAnimationFrame(function() {
+      positionPopup(popup, el);
+      popup.style.visibility = '';
+    });
+  }
+}
+
+document.querySelectorAll('.crop-pill[data-harvest]').forEach(function(pill) {
+  pill.addEventListener('click', function(e) {
+    e.stopPropagation();
+    openHarvestPopup(pill.dataset.harvest, pill);
+  });
+});
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

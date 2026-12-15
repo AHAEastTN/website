@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHA Trading Post | Appalachian Homesteaders Association</title>
+<meta name="description" content="The AHA Trading Post — buy, sell, trade, and connect with fellow AHA members in Hawkins County, Tennessee.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+    :root {
+      --navy:    #1e3558;
+      --blue:    #2c5282;
+      --orange:  #c8621a;
+      --forest:  #2d5a3d;
+      --forest2: #1f3d2a;
+      --gold:    #c8972a;
+      --cream:   #f5f1eb;
+      --text:    #1a1a1a;
+      --muted:   #6b6055;
+      --card:    #fffdf7;
+      --border:  #d4c9b0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, 'Times New Roman', serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+    /* ── AUTH SCREEN ── */
+    #auth-screen {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 2rem; text-align: center;
+      background: linear-gradient(180deg, #1e3558 0%, #2c4f82 45%, #b06218 78%, #d4872a 100%);
+    }
+    .auth-banner {
+      width: 100%; max-width: 560px; border-radius: 10px;
+      margin-bottom: 1.5rem; box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    }
+    .auth-logo-block { margin-bottom: 1.5rem; }
+    .auth-logo-aha  { font-size: 3.5rem; font-weight: 900; letter-spacing: 0.15em; color: #fff; line-height: 1; }
+    .auth-logo-sub  { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 0.2rem; font-family: sans-serif; }
+    .auth-tagline   { color: rgba(255,255,255,0.82); max-width: 360px; line-height: 1.6; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .auth-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 12px;
+      padding: 2rem 2.5rem; max-width: 420px; width: 100%;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    .auth-card h2  { color: var(--navy); margin-bottom: 0.6rem; font-size: 1.15rem; }
+    .auth-card > p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+    .login-field   { margin-bottom: 0.85rem; text-align: left; }
+    .login-field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.28rem; font-family: sans-serif; }
+    .login-field input {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 7px;
+      padding: 0.6rem 0.85rem; font-size: 1rem; font-family: Georgia, serif;
+      background: #fff; color: var(--text); letter-spacing: 0.04em;
+    }
+    .login-field input:focus { outline: none; border-color: var(--navy); }
+    .login-btn {
+      width: 100%; background: var(--navy); color: #fff; border: none;
+      border-radius: 8px; padding: 0.72rem; cursor: pointer;
+      font-size: 1rem; font-family: Georgia, serif; margin-top: 0.2rem;
+    }
+    .login-btn:hover { background: var(--blue); }
+    .login-error { color: #b33; font-size: 0.8rem; margin-top: 0.55rem; font-family: sans-serif; min-height: 1rem; }
+    .login-help  { font-size: 0.76rem; color: var(--muted); margin-top: 0.8rem; font-family: sans-serif; line-height: 1.55; }
+    .preview-btn  { margin-top: 1rem; background: var(--forest); color: #fff; border: none; border-radius: 7px; padding: 0.6rem; cursor: pointer; font-size: 0.88rem; font-family: inherit; width: 100%; }
+    .preview-btn:hover { background: var(--forest2); }
+    .preview-note { font-size: 0.7rem; color: var(--muted); margin-top: 0.35rem; font-family: sans-serif; }
+
+    /* ── MAIN APP ── */
+    #app-screen { display: none; }
+    .site-banner { width: 100%; display: block; max-height: 160px; object-fit: cover; object-position: center 40%; }
+
+    header {
+      background: var(--navy); color: #fff; padding: 0.75rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+      border-bottom: none;
+    }
+    .header-brand { line-height: 1.1; }
+    .brand-aha { font-size: 1.35rem; font-weight: 900; letter-spacing: 0.08em; color: #fff; }
+    .brand-sub { font-size: 0.57rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.62); font-family: sans-serif; margin-top: 0.1rem; }
+    .header-right { font-size: 0.82rem; color: rgba(255,255,255,0.75); text-align: right; }
+    .header-right strong { color: #fff; }
+    .sign-out-btn {
+      background: none; border: 1px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.75);
+      padding: 0.2rem 0.6rem; border-radius: 5px; cursor: pointer; font-size: 0.72rem;
+      margin-top: 0.25rem; display: inline-block; font-family: sans-serif;
+    }
+    .sign-out-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    #trading-post-container nav { background: var(--blue); padding: 0 1.25rem; display: flex; gap: 0; overflow-x: auto; }
+    #trading-post-container nav button {
+      background: none; border: none; color: rgba(255,255,255,0.78);
+      padding: 0.65rem 1rem; cursor: pointer; font-size: 0.87rem; font-family: inherit;
+      border-bottom: 3px solid transparent; white-space: nowrap;
+    }
+    #trading-post-container nav button:hover { color: #fff; }
+    #trading-post-container nav button.active { color: #fff; border-bottom-color: var(--orange); font-weight: bold; }
+
+    main { max-width: 940px; margin: 0 auto; padding: 1.5rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── SECTION HEADER + SEARCH ── */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .section-header h2 { font-size: 1.25rem; color: var(--navy); }
+    .post-btn {
+      background: var(--forest); color: #fff; border: none; border-radius: 7px;
+      padding: 0.48rem 1rem; cursor: pointer; font-size: 0.86rem; font-family: inherit;
+      margin-left: auto;
+    }
+    .post-btn:hover { background: var(--forest2); }
+
+    .search-bar {
+      display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1.1rem; flex-wrap: wrap;
+    }
+    .search-input-wrap { position: relative; flex: 1; min-width: 180px; }
+    .search-bar input {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 7px;
+      padding: 0.48rem 1.9rem 0.48rem 0.8rem; font-size: 0.9rem; font-family: Georgia, serif; background: #fff;
+    }
+    .search-bar input:focus { outline: none; border-color: var(--blue); }
+    .search-clear {
+      display: none; position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--muted); font-size: 1.2rem; line-height: 1;
+      cursor: pointer; padding: 0.15rem 0.35rem; font-family: sans-serif;
+    }
+    .search-clear:hover { color: #b33; }
+    .sort-select {
+      border: 1.5px solid var(--border); border-radius: 7px; padding: 0.48rem 0.7rem;
+      font-size: 0.85rem; background: #fff; cursor: pointer; font-family: sans-serif;
+    }
+    .sort-select:focus { outline: none; border-color: var(--blue); }
+    .type-select {
+      border: 1.5px solid var(--blue); border-radius: 7px; padding: 0.48rem 0.7rem;
+      font-size: 0.85rem; background: #eef3fa; color: var(--navy); cursor: pointer;
+      font-family: sans-serif; font-weight: bold;
+    }
+    .type-select:focus { outline: none; border-color: var(--navy); }
+    .result-count { font-size: 0.78rem; color: var(--muted); font-family: sans-serif; }
+
+    /* ── VIEW TOGGLE (cards / table) ── */
+    .view-toggle { display: flex; border: 1.5px solid var(--border); border-radius: 7px; overflow: hidden; margin-left: auto; }
+    .view-btn {
+      background: #fff; border: none; color: var(--muted); cursor: pointer;
+      padding: 0.42rem 0.7rem; font-size: 0.8rem; font-family: sans-serif;
+    }
+    .view-btn + .view-btn { border-left: 1px solid var(--border); }
+    .view-btn.active { background: var(--navy); color: #fff; }
+
+    /* ── TABLE VIEW (spreadsheet) ── */
+    .table-wrap {
+      grid-column: 1 / -1; overflow-x: auto; border: 1px solid var(--border);
+      border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); background: var(--card);
+    }
+    .listings-table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.85rem; }
+    .listings-table th, .listings-table td {
+      text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .listings-table thead th {
+      background: var(--navy); color: #fff; font-family: sans-serif;
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+      position: sticky; top: 0; z-index: 1; border-bottom: 2px solid var(--gold);
+    }
+    .listings-table tbody tr:nth-child(even) { background: var(--cream); }
+    .listings-table tbody tr:hover { background: #f3ead9; }
+    .listings-table tbody tr:last-child td { border-bottom: none; }
+    .listings-table td:first-child, .listings-table th:first-child { padding-left: 1.1rem; }
+    .listings-table .desc-cell { max-width: 320px; white-space: normal; }
+    .desc-toggle-table {
+      font-size: 0.76rem; color: var(--blue); text-decoration: underline; cursor: pointer;
+      background: none; border: none; padding: 0; font-family: sans-serif; white-space: nowrap;
+    }
+    .desc-toggle-table:hover { color: var(--navy); }
+    .listings-table .table-actions { white-space: nowrap; }
+    .listings-table .table-actions button { margin-right: 0.6rem; }
+    .listings-table .cat-cell .tag { margin-bottom: 0; }
+    .listings-table .group-header { cursor: pointer; background: var(--cream); }
+    .listings-table .group-header:hover { background: #f0e6d2; }
+    .listings-table .group-header td {
+      font-family: sans-serif; font-weight: bold; color: var(--navy);
+      padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--border);
+    }
+    .listings-table .group-arrow {
+      display: inline-block; width: 0.8em; transition: transform 0.15s; color: var(--gold);
+    }
+    .listings-table .group-header.expanded .group-arrow { transform: rotate(90deg); }
+    .listings-table .group-count { color: var(--muted); font-weight: normal; font-size: 0.85em; }
+    .sort-select:disabled { background: var(--cream); color: var(--muted); cursor: not-allowed; opacity: 0.85; }
+    .my-listings-bar { margin-bottom: 1rem; }
+    .my-listings-header-toggle {
+      display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem;
+      color: var(--navy); font-family: sans-serif; font-weight: bold; cursor: pointer;
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 0.4rem 0.85rem;
+      background: #fff; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .my-listings-header-toggle input[type="checkbox"] { width: auto; accent-color: var(--forest); cursor: pointer; }
+    .my-listings-header-toggle:hover { border-color: var(--blue); }
+    .my-listings-header-toggle.active {
+      background: var(--gold); border-color: var(--gold); color: var(--navy);
+    }
+
+    /* ── LISTING CARDS ── */
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .listing-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.1rem 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex; flex-direction: column;
+    }
+    .listing-card .tag {
+      display: inline-block; font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 0.18rem 0.52rem; border-radius: 20px; margin-bottom: 0.5rem; font-family: sans-serif;
+    }
+    .tag-sale     { background: #ddf0e4; color: #1a5c2b; }
+    .tag-wanted   { background: #daeaf5; color: #1a3d5c; }
+    .tag-free     { background: #fef3d0; color: #7d5a00; }
+    .tag-services { background: #ede4f7; color: #4a1c8c; }
+    .tag-type     { background: #fef0d0; color: #7a4500; border: 1px solid #e8a838; }
+    .listing-card h3    { font-size: 0.98rem; margin-bottom: 0.3rem; color: var(--text); }
+    .listing-card .price { font-weight: bold; color: var(--navy); font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .listing-card .desc { font-size: 0.86rem; color: var(--muted); line-height: 1.55; flex: 1; margin-bottom: 0.75rem; }
+    .listing-card .date { font-size: 0.72rem; color: var(--muted); font-family: sans-serif; margin-bottom: 0.5rem; }
+    .listing-card .contact { border-top: 1px solid var(--border); padding-top: 0.6rem; font-family: sans-serif; font-size: 0.81rem; }
+    .contact-name { font-weight: 600; color: var(--navy); margin-bottom: 0.18rem; }
+    .contact-info { color: var(--muted); }
+    .remove-link {
+      display: block; margin-top: 0.55rem; font-size: 0.72rem;
+      color: var(--muted); cursor: pointer; background: none; border: none;
+      padding: 0; font-family: sans-serif; text-align: left;
+      text-decoration: underline; text-decoration-style: dotted;
+    }
+    .remove-link:hover { color: #b33; }
+    .edit-link {
+      display: inline-block; margin-top: 0.55rem; margin-right: 0.9rem; font-size: 0.72rem;
+      color: var(--blue); cursor: pointer; background: none; border: none;
+      padding: 0; font-family: sans-serif; text-align: left;
+      text-decoration: underline; text-decoration-style: dotted;
+    }
+    .edit-link:hover { color: var(--navy); }
+    .card-actions { display: flex; flex-wrap: wrap; }
+    .desc-toggle {
+      display: inline-block; margin-top: 0.2rem; font-size: 0.78rem;
+      color: var(--blue); cursor: pointer; background: none; border: none;
+      padding: 0; font-family: sans-serif; text-decoration: underline;
+    }
+    .desc-toggle:hover { color: var(--navy); }
+    .edited-tag {
+      display: inline-block; font-size: 0.68rem; color: var(--gold);
+      font-family: sans-serif; font-style: italic; font-weight: bold;
+    }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45); z-index: 100;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border-radius: 12px; padding: 1.75rem 2rem;
+      max-width: 400px; width: 100%; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    .modal h3 { color: var(--navy); margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .modal p  { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1rem; }
+    .modal-listing { background: var(--cream); border-radius: 7px; padding: 0.6rem 0.8rem; font-size: 0.85rem; margin-bottom: 1rem; color: var(--text); }
+    .modal-btns { display: flex; gap: 0.6rem; }
+    .modal-btn-confirm {
+      flex: 1; background: #b33; color: #fff; border: none; border-radius: 7px;
+      padding: 0.6rem; cursor: pointer; font-size: 0.9rem; font-family: inherit;
+    }
+    .modal-btn-confirm:hover { background: #922; }
+    .modal-btn-cancel {
+      flex: 1; background: none; border: 1px solid var(--border); color: var(--muted);
+      border-radius: 7px; padding: 0.6rem; cursor: pointer; font-size: 0.9rem; font-family: inherit;
+    }
+    .modal-btn-cancel:hover { background: var(--cream); }
+    .modal-success { text-align: center; padding: 0.5rem 0; }
+    .modal-success .icon { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+    .modal-success p { color: var(--forest); font-size: 0.92rem; }
+
+    /* ── STATE MESSAGES ── */
+    .state-box {
+      text-align: center; padding: 3rem 1.5rem;
+      border: 2px dashed var(--border); border-radius: 10px;
+      color: var(--muted); font-size: 0.92rem; line-height: 1.7;
+    }
+    .state-box .icon { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+    .state-box a { color: var(--blue); }
+
+    /* ── BULLETIN BOARD ── */
+    .bulletin-post {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.1rem 1.25rem; margin-bottom: 0.75rem;
+    }
+    .bulletin-post.pinned { border-left: 4px solid var(--orange); }
+    .bp-meta { font-size: 0.76rem; color: var(--muted); font-family: sans-serif; margin-bottom: 0.4rem; }
+    .bulletin-post p { font-size: 0.93rem; line-height: 1.65; }
+
+    /* ── POST A LISTING FORM ── */
+    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; max-width: 600px; }
+    .form-card h2 { color: var(--navy); margin-bottom: 0.75rem; font-size: 1.05rem; }
+    .form-card .form-intro { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.6; }
+    .form-row { margin-bottom: 0.9rem; }
+    .form-row label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.28rem; font-family: sans-serif; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.52rem 0.75rem; font-size: 0.92rem; font-family: Georgia, serif;
+      background: #fff; color: var(--text);
+    }
+    .form-row textarea { resize: vertical; min-height: 85px; }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: none; border-color: var(--blue); }
+    .form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .checkbox-group {
+      display: flex; flex-wrap: wrap; gap: 0.45rem 1rem;
+    }
+    .checkbox-group label {
+      display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem;
+      color: var(--text); font-family: sans-serif; margin: 0; cursor: pointer;
+    }
+    .checkbox-group input[type="checkbox"] { width: auto; accent-color: var(--forest); cursor: pointer; }
+    .checkbox-group .cb-empty { color: var(--muted); font-size: 0.82rem; font-family: sans-serif; }
+
+    /* ── PRODUCT TYPE DROPDOWN (multi-select checkboxes) ── */
+    .type-dropdown { position: relative; }
+    .type-dropdown-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--text);
+      padding: 0.52rem 0.75rem; font-size: 0.92rem; font-family: Georgia, serif; cursor: pointer;
+      text-align: left;
+    }
+    .type-dropdown-toggle:hover { border-color: var(--blue); }
+    .type-dropdown-toggle:disabled { background: var(--cream); color: var(--muted); cursor: not-allowed; }
+    .type-dropdown-toggle .dropdown-arrow {
+      font-size: 0.7rem; color: var(--muted); margin-left: 0.6rem; transition: transform 0.15s;
+    }
+    .type-dropdown.open .type-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
+    .type-dropdown-panel {
+      display: none; position: absolute; top: calc(100% + 0.3rem); left: 0; right: 0; z-index: 50;
+      background: #fff; border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.7rem 0.85rem; box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+      max-height: 260px; overflow-y: auto;
+    }
+    .type-dropdown.open .type-dropdown-panel { display: block; }
+    .type-dropdown-done {
+      display: block; margin-top: 0.6rem; background: var(--forest); color: #fff; border: none;
+      border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.8rem; cursor: pointer;
+      font-family: sans-serif; margin-left: auto;
+    }
+    .type-dropdown-done:hover { background: var(--forest2); }
+    .submit-btn { background: var(--forest); color: #fff; border: none; border-radius: 8px; padding: 0.65rem 1.5rem; cursor: pointer; font-size: 1rem; font-family: inherit; width: 100%; }
+    .submit-btn:hover { background: var(--forest2); }
+    .form-note { font-size: 0.77rem; color: var(--muted); margin-top: 0.7rem; font-family: sans-serif; line-height: 1.55; }
+
+    /* ── GUIDELINES ── */
+    .rules-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; max-width: 650px; }
+    .rules-card h2 { color: var(--navy); margin-bottom: 1rem; font-size: 1.05rem; }
+    .rule { display: flex; gap: 0.75rem; margin-bottom: 1rem; align-items: flex-start; }
+    .rule .num { background: var(--forest); color: #fff; width: 27px; height: 27px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-family: sans-serif; flex-shrink: 0; margin-top: 0.1rem; }
+    .rule p { font-size: 0.91rem; line-height: 1.65; color: var(--muted); }
+    .rule p strong { color: var(--text); }
+
+    /* ── MEMBER TIER NOTICE ── */
+    #nav-post-btn.member-tier {
+      color: rgba(255,255,255,0.38);
+      cursor: default;
+    }
+    #nav-post-btn.member-tier:hover { color: rgba(255,255,255,0.38); }
+    .member-notice {
+      background: #f5f1eb; border: 1px solid var(--border); border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 1.5rem 1.75rem; max-width: 520px;
+    }
+    .member-notice h3 { color: var(--navy); font-size: 1rem; margin-bottom: 0.5rem; }
+    .member-notice p  { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    @media (max-width: 520px) {
+      header { padding: 0.75rem 1rem; }
+      main   { padding: 1rem; }
+      .listings-grid { grid-template-columns: 1fr; }
+      .form-two { grid-template-columns: 1fr; }
+      .auth-card { padding: 1.5rem; }
+    }
+
+    /* ── SUBMIT SPINNER ── */
+    .submit-btn.processing {
+      position: relative;
+      color: transparent;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .submit-btn.processing::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--forest);
+      border-radius: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='3'/%3E%3Cpath d='M12 2a10 10 0 0 1 10 10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='0.8s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 22px 22px;
+    }
+    .submit-processing-msg {
+      font-size: 0.82rem; color: var(--muted); font-family: sans-serif;
+      margin-top: 0.5rem; text-align: center; min-height: 1.2em;
+    }
+
+    /* ── APP CONTAINER ── */
+    #trading-post-container {
+      max-width: 980px;
+      margin: 2rem auto 3rem;
+      background: #fff;
+      border: 1px solid #c8bfaf;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    #auth-screen { min-height: 520px; }
+    @media (max-width: 1020px) {
+      #trading-post-container { margin: 1rem; border-radius: 10px; }
+    }
+
+  </style>
+<style>
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.6rem; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.dropdown-menu {
+  display: none; position: absolute; top: 100%; left: 0;
+  background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 0 0 var(--radius) var(--radius);
+  min-width: 210px; z-index: 200; box-shadow: var(--shadow-lg);
+  max-width: 260px;
+}
+/* Desktop: show on hover */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+  .nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+}
+/* Desktop: also show on click (mobile-open class) */
+.nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+.nav-item-dropdown.mobile-open .dropdown-arrow { transform: rotate(180deg); }
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo">
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+        <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html" class="active">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════
+     AUTH SCREEN
+══════════════════════════════════════════ -->
+<div id="trading-post-container">
+
+<div id="auth-screen">
+  <div id="auth-logo-fallback" class="auth-logo-block">
+    <div class="auth-logo-aha">AHA</div>
+    <div class="auth-logo-sub">Appalachian Homesteaders Association</div>
+  </div>
+  <p class="auth-tagline">A private trading post for AHA members — buy, sell, trade, and connect with your neighbors.</p>
+  <div class="auth-card" id="auth-card">
+    <h2>🌾 Member Sign In</h2>
+    <p>Enter the email address you have on file with AHA.</p>
+    <div class="login-field">
+      <label>Email Address</label>
+      <input type="email" id="login-username" placeholder="yourname@email.com" autocomplete="email" autocapitalize="none" />
+    </div>
+    <button class="login-btn" onclick="login()">Sign In</button>
+    <div class="login-error" id="login-error"></div>
+    <p class="login-help">The Trading Post is available to active AHA members.<br>To join, come to one of our monthly meetings!<br>Questions? info@ahaeasttn.org</p>
+    <div id="preview-section" style="display:none; margin-top:1rem;">
+      <button class="preview-btn" onclick="previewMode()">👀 Preview as Member</button>
+      <p class="preview-note">Preview mode — only shows when opened locally</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════════ -->
+<div id="app-screen">
+
+  <header>
+    <div class="header-brand">
+      <div class="brand-aha">AHA Trading Post</div>
+      <div class="brand-sub">Member Marketplace</div>
+    </div>
+    <div class="header-right">
+      Welcome, <strong id="member-name"></strong><br>
+      <button class="sign-out-btn" onclick="signOut()">Sign out</button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showSection('for-sale',  this)">🏷️ For Sale</button>
+    <button onclick="showSection('wanted',    this)">🔍 Wanted</button>
+    <button onclick="showSection('services',  this)">🤝 Services</button>
+    <button onclick="showSection('all',       this)" id="nav-all-btn">📊 All Listings</button>
+    <button onclick="showSection('bulletin',  this)">📌 Bulletin Board</button>
+    <button onclick="showSection('post',      this)" id="nav-post-btn">✏️ Post a Listing</button>
+    <button onclick="showSection('rules',     this)">📜 Guidelines</button>
+  </nav>
+
+  <main>
+
+    <div class="my-listings-bar">
+      <label class="my-listings-header-toggle" id="my-listings-header-toggle">
+        <input type="checkbox" id="my-listings-global" onchange="toggleMyListingsOnly()">
+        👤 My listings only
+      </label>
+    </div>
+
+    <!-- FOR SALE -->
+    <div id="section-for-sale" class="section active">
+      <div class="section-header">
+        <h2>For Sale</h2>
+        <button class="post-btn" onclick="showSection('post', document.getElementById('nav-post-btn'))">+ Post Item</button>
+      </div>
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <input type="text" id="search-for-sale" placeholder="🔎  Search for sale..." oninput="renderSection('for-sale'); updateSearchClear('for-sale')" />
+          <button type="button" class="search-clear" id="search-clear-for-sale" onclick="clearSearch('for-sale')" aria-label="Clear search">&times;</button>
+        </div>
+        <select class="type-select" id="type-for-sale" onchange="renderSection('for-sale')">
+          <option value="">All types</option>
+          <option value="Cultures &amp; Starters">Cultures &amp; Starters</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Eggs &amp; Poultry">Eggs &amp; Poultry</option>
+          <option value="Herbs &amp; Medicinals">Herbs &amp; Medicinals</option>
+          <option value="Honey &amp; Bee Products">Honey &amp; Bee Products</option>
+          <option value="Meat &amp; Livestock">Meat &amp; Livestock</option>
+          <option value="Other">Other</option>
+          <option value="Plants &amp; Seedlings">Plants &amp; Seedlings</option>
+          <option value="Preserved Foods">Preserved Foods</option>
+          <option value="Produce">Produce</option>
+          <option value="Seeds">Seeds</option>
+          <option value="Tools &amp; Equipment">Tools &amp; Equipment</option>
+        </select>
+        <select class="sort-select" id="sort-for-sale" onchange="renderSection('for-sale')">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az" selected>A – Z (by type)</option>
+        </select>
+        <span class="result-count" id="count-for-sale"></span>
+        <div class="view-toggle">
+          <button class="view-btn" data-mode="cards" onclick="setViewMode('cards')">🗂 Cards</button>
+          <button class="view-btn" data-mode="table" onclick="setViewMode('table')">📊 Table</button>
+        </div>
+      </div>
+      <div class="listings-grid" id="grid-for-sale"></div>
+    </div>
+
+    <!-- WANTED -->
+    <div id="section-wanted" class="section">
+      <div class="section-header">
+        <h2>Wanted</h2>
+        <button class="post-btn" onclick="showSection('post', document.getElementById('nav-post-btn'))">+ Post Request</button>
+      </div>
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <input type="text" id="search-wanted" placeholder="🔎  Search wanted..." oninput="renderSection('wanted'); updateSearchClear('wanted')" />
+          <button type="button" class="search-clear" id="search-clear-wanted" onclick="clearSearch('wanted')" aria-label="Clear search">&times;</button>
+        </div>
+        <select class="type-select" id="type-wanted" onchange="renderSection('wanted')">
+          <option value="">All types</option>
+          <optgroup label="Products">
+            <option value="Cultures &amp; Starters">Cultures &amp; Starters</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Eggs &amp; Poultry">Eggs &amp; Poultry</option>
+            <option value="Herbs &amp; Medicinals">Herbs &amp; Medicinals</option>
+            <option value="Honey &amp; Bee Products">Honey &amp; Bee Products</option>
+            <option value="Meat &amp; Livestock">Meat &amp; Livestock</option>
+            <option value="Plants &amp; Seedlings">Plants &amp; Seedlings</option>
+            <option value="Preserved Foods">Preserved Foods</option>
+            <option value="Produce">Produce</option>
+            <option value="Seeds">Seeds</option>
+            <option value="Tools &amp; Equipment">Tools &amp; Equipment</option>
+          </optgroup>
+          <optgroup label="Services">
+            <option value="Animal Care">Animal Care</option>
+            <option value="Farm &amp; Garden">Farm &amp; Garden</option>
+            <option value="Trades &amp; Repair">Trades &amp; Repair</option>
+          </optgroup>
+          <optgroup label="">
+            <option value="Other">Other</option>
+          </optgroup>
+        </select>
+        <select class="sort-select" id="sort-wanted" onchange="renderSection('wanted')">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az" selected>A – Z (by type)</option>
+        </select>
+        <span class="result-count" id="count-wanted"></span>
+        <div class="view-toggle">
+          <button class="view-btn" data-mode="cards" onclick="setViewMode('cards')">🗂 Cards</button>
+          <button class="view-btn" data-mode="table" onclick="setViewMode('table')">📊 Table</button>
+        </div>
+      </div>
+      <div class="listings-grid" id="grid-wanted"></div>
+    </div>
+
+    <!-- FREE -->
+    <!-- SERVICES -->
+    <div id="section-services" class="section">
+      <div class="section-header">
+        <h2>Services &amp; Skills</h2>
+        <button class="post-btn" onclick="showSection('post', document.getElementById('nav-post-btn'))">+ Offer a Service</button>
+      </div>
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <input type="text" id="search-services" placeholder="🔎  Search services..." oninput="renderSection('services'); updateSearchClear('services')" />
+          <button type="button" class="search-clear" id="search-clear-services" onclick="clearSearch('services')" aria-label="Clear search">&times;</button>
+        </div>
+        <select class="type-select" id="type-services" onchange="renderSection('services')">
+          <option value="">All types</option>
+          <option value="Animal Care">Animal Care</option>
+          <option value="Farm &amp; Garden">Farm &amp; Garden</option>
+          <option value="Other">Other</option>
+          <option value="Trades &amp; Repair">Trades &amp; Repair</option>
+        </select>
+        <select class="sort-select" id="sort-services" onchange="renderSection('services')">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az" selected>A – Z (by type)</option>
+        </select>
+        <span class="result-count" id="count-services"></span>
+        <div class="view-toggle">
+          <button class="view-btn" data-mode="cards" onclick="setViewMode('cards')">🗂 Cards</button>
+          <button class="view-btn" data-mode="table" onclick="setViewMode('table')">📊 Table</button>
+        </div>
+      </div>
+      <div class="listings-grid" id="grid-services"></div>
+    </div>
+
+    <!-- ALL LISTINGS (SPREADSHEET) -->
+    <div id="section-all" class="section">
+      <div class="section-header">
+        <h2>All Listings</h2>
+        <button class="post-btn" onclick="showSection('post', document.getElementById('nav-post-btn'))">+ Post a Listing</button>
+      </div>
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <input type="text" id="search-all" placeholder="🔎  Search all listings..." oninput="renderAllTable(); updateSearchClear('all')" />
+          <button type="button" class="search-clear" id="search-clear-all" onclick="clearSearch('all')" aria-label="Clear search">&times;</button>
+        </div>
+        <select class="type-select" id="category-all" onchange="renderAllTable()">
+          <option value="">All categories</option>
+          <option value="For Sale">For Sale</option>
+          <option value="Wanted">Wanted</option>
+          <option value="Services">Services</option>
+        </select>
+        <select class="type-select" id="type-all" onchange="renderAllTable()">
+          <option value="">All types</option>
+          <optgroup label="Products">
+            <option value="Cultures &amp; Starters">Cultures &amp; Starters</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Eggs &amp; Poultry">Eggs &amp; Poultry</option>
+            <option value="Herbs &amp; Medicinals">Herbs &amp; Medicinals</option>
+            <option value="Honey &amp; Bee Products">Honey &amp; Bee Products</option>
+            <option value="Meat &amp; Livestock">Meat &amp; Livestock</option>
+            <option value="Plants &amp; Seedlings">Plants &amp; Seedlings</option>
+            <option value="Preserved Foods">Preserved Foods</option>
+            <option value="Produce">Produce</option>
+            <option value="Seeds">Seeds</option>
+            <option value="Tools &amp; Equipment">Tools &amp; Equipment</option>
+          </optgroup>
+          <optgroup label="Services">
+            <option value="Animal Care">Animal Care</option>
+            <option value="Farm &amp; Garden">Farm &amp; Garden</option>
+            <option value="Trades &amp; Repair">Trades &amp; Repair</option>
+          </optgroup>
+          <optgroup label="">
+            <option value="Other">Other</option>
+          </optgroup>
+        </select>
+        <select class="sort-select" id="sort-all" onchange="renderAllTable()" disabled title="Locked to A – Z (by type) while viewing all categories">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az" selected>A – Z (by type)</option>
+        </select>
+        <span class="result-count" id="count-all"></span>
+        <div class="view-toggle">
+          <button class="view-btn" data-mode="cards" onclick="setViewMode('cards')">🗂 Cards</button>
+          <button class="view-btn" data-mode="table" onclick="setViewMode('table')">📊 Table</button>
+        </div>
+      </div>
+      <div id="all-table-container"></div>
+    </div>
+
+    <!-- BULLETIN BOARD -->
+    <div id="section-bulletin" class="section">
+      <div class="section-header"><h2>Bulletin Board</h2></div>
+      <div id="bulletin-container"></div>
+    </div>
+
+    <!-- POST A LISTING -->
+    <div id="section-post" class="section">
+      <div class="section-header"><h2>Post a Listing</h2></div>
+
+      <!-- Shown to non-paying members -->
+      <div id="post-member-notice" class="member-notice" style="display:none;">
+        <h3>✏️ Posting is for Members</h3>
+        <p>As a non-member you can browse all listings and contact sellers freely. The ability to post items for sale, wanted requests, and services is available to Members.<br><br>To become a member, speak with an administrator at the next monthly meeting.</p>
+      </div>
+
+      <!-- Shown to paying members -->
+      <div id="post-form-wrap">
+      <div class="form-card">
+        <h2>Submit Your Listing</h2>
+        <p class="form-intro">Fill out the form below. Your listing will be added to the Trading Post immediately.</p>
+        <form name="trading-post-listing" method="POST" data-netlify="true" onsubmit="handleSubmit(event)">
+          <input type="hidden" name="form-name" value="trading-post-listing" />
+          <input type="hidden" name="submitted-by" id="field-submitter" />
+          <div class="form-row">
+            <label>Category</label>
+            <select name="category" required onchange="updateTypeOptions(this.value)">
+              <option value="">— Select a category —</option>
+              <option value="For Sale">For Sale</option>
+              <option value="Wanted">Wanted</option>
+              <option value="Services">Services</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Product Type(s) <span style="font-weight:400;color:var(--muted)">(optional — check all that apply, e.g. an herb that's also a plant)</span></label>
+            <input type="hidden" name="product-type" id="field-product-type" />
+            <div class="type-dropdown" id="product-type-dropdown">
+              <button type="button" class="type-dropdown-toggle" id="product-type-toggle" onclick="toggleProductTypeDropdown()">
+                <span id="product-type-summary">— Select a category above first —</span>
+                <span class="dropdown-arrow">▾</span>
+              </button>
+              <div class="type-dropdown-panel">
+                <div class="checkbox-group" id="product-type-checkboxes"></div>
+                <button type="button" class="type-dropdown-done" onclick="toggleProductTypeDropdown(false)">Done</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Title / Item Name</label>
+            <input type="text" name="title" placeholder="e.g. Fresh Eggs, Hay Bales, Fence Posts..." required maxlength="80" />
+          </div>
+          <div class="form-two">
+            <div class="form-row">
+              <label>Your Name</label>
+              <input type="text" name="poster-name" id="field-poster-name" placeholder="Jane Smith" required readonly style="background:#f5f1eb;color:#6b6055;cursor:default;" />
+            </div>
+            <div class="form-row">
+              <label>Price (enter price or barter/trade)</label>
+              <input type="text" name="price" placeholder="e.g. $10/dozen, barter, trade" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe the item — condition, quantity, pickup details, etc." required></textarea>
+          </div>
+          <div class="form-row" style="background:#f5f1eb;border:1px solid var(--border);border-radius:8px;padding:0.85rem;">
+            <label style="margin-bottom:0.5rem;">How should members reach you? <span style="font-weight:400;">(fill in at least one)</span></label>
+            <div class="form-two" style="margin-bottom:0.7rem;">
+              <div class="form-row" style="margin-bottom:0;">
+                <label style="margin-bottom:0.15rem;">📞 Phone / Text</label>
+                <input type="tel" id="contact-phone-input" placeholder="e.g. 423-555-0121" style="width:100%;border:1px solid var(--border);border-radius:7px;padding:0.52rem 0.75rem;font-size:0.92rem;font-family:Georgia,serif;background:#fff;color:var(--text);" />
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label style="margin-bottom:0.15rem;">✉️ Email</label>
+                <input type="email" id="contact-email-input" placeholder="e.g. yourname@email.com" style="width:100%;border:1px solid var(--border);border-radius:7px;padding:0.52rem 0.75rem;font-size:0.92rem;font-family:Georgia,serif;background:#fff;color:var(--text);" />
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+              <label style="margin-bottom:0.15rem;">💬 Other <span style="font-weight:400;color:var(--muted)">(optional — e.g. "message me on Facebook")</span></label>
+              <input type="text" id="contact-other-input" placeholder="e.g. Facebook Messenger, bring cash to the meeting" style="width:100%;border:1px solid var(--border);border-radius:7px;padding:0.52rem 0.75rem;font-size:0.92rem;font-family:Georgia,serif;background:#fff;color:var(--text);" />
+            </div>
+            <p id="contact-error" style="font-size:0.78rem;color:#b33;margin-top:0.5rem;font-family:sans-serif;display:none;">Please provide at least one way to reach you.</p>
+          </div>
+          <button type="submit" class="submit-btn" id="post-submit-btn">Send to Administrator</button>
+          <p class="submit-processing-msg" id="submit-processing-msg"></p>
+          <p class="form-note">Your contact info is only visible to logged-in members. To remove a listing, use the "Request removal" link on your listing.</p>
+        </form>
+        <div id="submit-success" style="display:none; text-align:center; padding:1.5rem;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">✅</div>
+          <p style="color:var(--forest); font-size:1rem;">Listing submitted! It has been added to the Trading Post.</p>
+          <button onclick="resetPostForm()" style="margin-top:1rem; background:var(--forest); color:#fff; border:none; border-radius:8px; padding:0.6rem 1.4rem; cursor:pointer; font-size:0.95rem; font-family:inherit;">+ Post Another Listing</button>
+        </div>
+      </div><!-- end .form-card -->
+      </div><!-- end #post-form-wrap -->
+    </div>
+
+    <!-- GUIDELINES -->
+    <div id="section-rules" class="section">
+      <div class="section-header"><h2>Community Guidelines</h2></div>
+      <div class="rules-card">
+        <h2>AHA Trading Post Guidelines</h2>
+        <div class="rule"><div class="num">1</div><p><strong>Members only.</strong> This trading post is a private benefit of AHA membership. Do not share your login with others.</p></div>
+        <div class="rule"><div class="num">2</div><p><strong>Be honest.</strong> Accurately describe condition, quantity, and availability. Contact the administrator when something sells or is no longer available.</p></div>
+        <div class="rule"><div class="num">3</div><p><strong>Fair pricing.</strong> We encourage fair, neighbor-to-neighbor pricing. This is a community resource, not a commercial storefront.</p></div>
+        <div class="rule"><div class="num">4</div><p><strong>Barter is welcome.</strong> Feel free to offer trades in addition to or instead of cash.</p></div>
+        <div class="rule"><div class="num">5</div><p><strong>Arrange transactions directly.</strong> All transactions are between members. AHA is not responsible for the outcome of any trade or sale.</p></div>
+        <div class="rule"><div class="num">6</div><p><strong>To remove a listing</strong>, contact the administrator. Listings may also be removed by the administrator if they are outdated or no longer appropriate.</p></div>
+      </div>
+    </div>
+
+  </main>
+
+
+</div><!-- end #app-screen -->
+
+<!-- REMOVAL REQUEST MODAL -->
+<div class="modal-backdrop" id="removal-modal">
+  <div class="modal">
+    <div id="modal-ask">
+      <h3>🗑️ Request Listing Removal</h3>
+      <p>Ask the administrator to remove this listing. They'll take care of it shortly.</p>
+      <div class="modal-listing" id="modal-listing-info"></div>
+      <div class="modal-btns">
+        <button class="modal-btn-confirm" onclick="submitRemovalRequest()">Yes, Request Removal</button>
+        <button class="modal-btn-cancel"  onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+    <div id="modal-done" style="display:none;">
+      <div class="modal-success">
+        <span class="icon">✅</span>
+        <p>Removal request sent!</p>
+      </div>
+      <div class="modal-btns" style="margin-top:1rem;">
+        <button class="modal-btn-cancel" style="flex:1;" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER WELCOME MODAL -->
+<div class="modal-backdrop" id="member-welcome-modal">
+  <div class="modal">
+    <h3>👋 Welcome, AHA Member!</h3>
+    <p style="margin-bottom:1rem;">You can browse all listings and contact sellers freely.</p>
+    <p>Posting items for sale, wanted requests, and services is available to <strong>Members</strong>. To become a member, speak with an administrator at the next monthly meeting.</p>
+    <div class="modal-btns" style="margin-top:1.25rem;">
+      <button class="modal-btn-confirm" style="background:var(--forest);" onclick="closeMemberWelcomeModal()">OK, got it!</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end #trading-post-container -->
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">Upcoming Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIG — Google Sheet + Apps Script connection
+//  Members are managed directly in the Members tab of the Sheet.
+// ══════════════════════════════════════════════
+const SHEETS_ID  = "1ZtOYxp_EV6oV_qBiJMwkvP9n_BV5FLV581xSRAlB0EI";   // Your Google Sheet ID
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyZ120K-mN_gAmh1yLVeKnZkjpEJsWhs85ettsOznR1bs8O-20QyPoAzXWxA4zc7Ok0A/exec";
+// Members are managed via the Google Sheet "Members" tab — no longer stored in HTML
+
+// ── Google Sheets URLs ──
+const CSV = (sheet) =>
+  SHEETS_ID
+    ? `https://docs.google.com/spreadsheets/d/${SHEETS_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}`
+    : null;
+
+// ── Data ──
+let allListings  = [];
+let viewMode = localStorage.getItem('aha_view_mode') || 'cards';
+// Not persisted on purpose — always starts off on a fresh page load, so it
+// can't be silently left on from a previous session.
+let myListingsOnly = false;
+let allBulletin  = [];
+
+// ── Category → section id map ──
+const CAT_MAP = {
+  'for sale':  'for-sale',
+  'wanted':    'wanted',
+  'services':  'services'
+};
+
+const TAG_CLASS = {
+  'For Sale':  'tag-sale',
+  'Wanted':    'tag-wanted',
+  'Services':  'tag-services'
+};
+
+// ══════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════
+function init() {
+  const saved     = localStorage.getItem('aha_username');
+  const savedName = localStorage.getItem('aha_name');
+  if (saved && savedName) { showApp(savedName); return; }
+  showAuthScreen();
+}
+
+// Login asks the Apps Script backend directly — it checks the Members sheet
+// server-side and hands back only a yes/no for this one email, never the
+// full member list. (Previously this fetched the whole Members sheet as a
+// public CSV and checked it in the browser — anyone with that sheet's URL
+// could read every member's email with no login at all.)
+// Google's script sometimes drops a request or answers with an error page.
+// Give each try 20 seconds, and try up to 3 times before giving up.
+async function getJSON(url, tries = 3) {
+  for (let i = 1; i <= tries; i++) {
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 20000);
+    try {
+      const r = await fetch(url + (url.includes('?') ? '&' : '?') + '_try=' + i, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+      const data = await r.json();          // Google's error page isn't JSON, so it lands in catch
+      clearTimeout(timer);
+      return data;
+    } catch (e) {
+      clearTimeout(timer);
+      if (i === tries) throw e;
+      await new Promise(ok => setTimeout(ok, 1500));
+    }
+  }
+}
+
+async function login() {
+  const username = document.getElementById('login-username').value.trim().toLowerCase();
+  const errEl    = document.getElementById('login-error');
+  const btn      = document.querySelector('.login-btn');
+  errEl.textContent = '';
+  if (!username) { errEl.textContent = 'Please enter your email address.'; return; }
+
+  btn.textContent = 'Verifying…';
+  btn.disabled = true;
+
+  let data = null;
+  try {
+    const url = SCRIPT_URL + '?action=login&username=' + encodeURIComponent(username);
+    data = await getJSON(url);
+  } catch (e) {}
+
+  btn.textContent = 'Sign In';
+  btn.disabled = false;
+
+  if (!data || data.status !== 'ok') {
+    errEl.textContent = 'Could not reach the server. Please try again in a moment.';
+    return;
+  }
+
+  if (data.found) {
+    localStorage.setItem('aha_username', username);
+    localStorage.setItem('aha_name',     data.name || username);
+    localStorage.setItem('aha_tier',     data.tier);
+    if (data.tier === 'Non-Member') {
+      showApp(data.name || username);
+      document.getElementById('member-welcome-modal').classList.add('open');
+    } else {
+      showApp(data.name || username);
+    }
+  } else {
+    errEl.textContent = 'That email is not on our members list. The Trading Post is for active AHA members — attend a monthly meeting to join. Questions? info@ahaeasttn.org';
+  }
+}
+
+function showApp(name) {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display  = 'block';
+  document.getElementById('member-name').textContent   = name;
+  document.getElementById('field-submitter').value     = name;
+  document.getElementById('field-poster-name').value   = name;
+  // Apply tier restrictions for non-members
+  if (localStorage.getItem('aha_tier') !== 'Member') {
+    document.getElementById('nav-post-btn').classList.add('member-tier');
+    document.getElementById('post-member-notice').style.display = 'block';
+    document.getElementById('post-form-wrap').style.display = 'none';
+  } else {
+    document.getElementById('post-member-notice').style.display = 'none';
+    document.getElementById('post-form-wrap').style.display = 'block';
+  }
+  loadData();
+}
+
+function showAuthScreen() {
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('app-screen').style.display  = 'none';
+}
+
+function signOut() {
+  localStorage.removeItem('aha_username');
+  localStorage.removeItem('aha_name');
+  localStorage.removeItem('aha_tier');
+  myListingsOnly = false;
+  const toggle = document.getElementById('my-listings-global');
+  if (toggle) toggle.checked = false;
+  const toggleLabel = document.getElementById('my-listings-header-toggle');
+  if (toggleLabel) toggleLabel.classList.remove('active');
+  showAuthScreen();
+}
+
+function previewMode() { showApp('Preview Member'); }
+
+document.getElementById('login-username').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+
+if (window.location.protocol === 'file:') {
+  document.getElementById('preview-section').style.display = 'block';
+}
+
+// ══════════════════════════════════════════════
+//  DATA LOADING
+// ══════════════════════════════════════════════
+function loadData() {
+  if (!SHEETS_ID) {
+    showSetupMessage();
+    return;
+  }
+  showLoading();
+  // Listings/Bulletin now come from the Apps Script backend instead of the
+  // sheet's public CSV export — the backend re-checks that this email is a
+  // current member on every request, so a stranger who never logged in
+  // can't just call the data URL directly and read everything.
+  const email = localStorage.getItem('aha_username') || '';
+  const dataUrl = SCRIPT_URL + '?action=get_data&email=' + encodeURIComponent(email);
+  getJSON(dataUrl)
+    .then(data => {
+      if (data.status !== 'ok') { showFetchError(); return; }
+
+      allListings = data.listings
+      .map((r, idx) => {
+        // Detect old vs new column layout.
+        // Old: A=Category B=Title C=Name D=Contact E=Price F=Description G=Date
+        // New: A=Category B=Title C=Name D=ContactMethod E=Contact F=Price G=Description H=Date I=ProductType
+        // Col D is "new layout" if it's empty, or a comma-list of known method
+        // keywords (a listing can now carry phone + email + other at once).
+        const colD = (r[3]||'').trim().toLowerCase();
+        const isNewLayout = colD.split(',').every(t => ['phone','email','other',''].includes(t.trim()));
+        if (isNewLayout) {
+          return {
+            _id:            idx,
+            id:             (r[9]||'').trim(),   // Listing ID (col J) — used to update this exact row on edit
+            category:       (r[0]||'').trim(),
+            title:          (r[1]||'').trim(),
+            name:           (r[2]||'').trim(),
+            contact_method: colD || 'phone',
+            contact:        (r[4]||'').trim(),
+            price:          (r[5]||'').trim(),
+            description:    (r[6]||'').trim(),
+            date:           (r[7]||'').trim(),
+            product_type:   (r[8]||'').trim(),
+            hidden:         (r[10]||'').trim().toLowerCase() === 'true',  // Hidden (col K) — set on removal request
+            poster_email:   (r[11]||'').trim().toLowerCase()   // Poster Email (col L) — verified owner, set by the backend
+          };
+        } else {
+          // Old layout — col D is the contact value, no method stored, no id/hidden columns
+          return {
+            _id:            idx,
+            id:             '',
+            category:       (r[0]||'').trim(),
+            title:          (r[1]||'').trim(),
+            name:           (r[2]||'').trim(),
+            contact_method: 'phone',
+            contact:        (r[3]||'').trim(),
+            price:          (r[4]||'').trim(),
+            description:    (r[5]||'').trim(),
+            date:           (r[6]||'').trim(),
+            product_type:   (r[7]||'').trim(),
+            hidden:         false
+          };
+        }
+      })
+      .map(l => {
+        const flagged = extractEditedFlag(l.description);
+        l.edited = flagged.edited;
+        l.description = flagged.text;
+        return l;
+      })
+      .filter(l => l.title && !l.hidden);
+
+      allBulletin = data.bulletin
+      .map(r => ({
+        date:    (r[0]||'').trim(),
+        title:   (r[1]||'').trim(),
+        content: (r[2]||'').trim(),
+        pinned:  (r[3]||'').trim().toLowerCase() === 'true'
+      }))
+      .filter(b => b.title);
+
+      renderAll();
+    })
+    .catch(() => showFetchError());
+}
+
+// ── CSV Parser ──
+// Scans the whole text in one pass so quoted fields containing embedded
+// newlines (e.g. a multi-paragraph description) aren't shredded by a
+// naive split-by-line first.
+function parseCSV(text) {
+  const clean = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  const allRows = [];
+  let row = [], cur = '', inQ = false;
+  for (let i = 0; i < clean.length; i++) {
+    const c = clean[i];
+    if (inQ) {
+      if (c === '"') {
+        if (clean[i+1] === '"') { cur += '"'; i++; }
+        else inQ = false;
+      } else {
+        cur += c;
+      }
+    } else if (c === '"') {
+      inQ = true;
+    } else if (c === ',') {
+      row.push(cur); cur = '';
+    } else if (c === '\n') {
+      row.push(cur); cur = '';
+      allRows.push(row); row = [];
+    } else {
+      cur += c;
+    }
+  }
+  // last field/row (file may or may not end with a trailing newline)
+  if (cur !== '' || row.length) { row.push(cur); allRows.push(row); }
+
+  return allRows.slice(1).filter(r => r.some(v => v.trim() !== ''));  // skip header row + blank rows
+}
+
+// ══════════════════════════════════════════════
+//  RENDERING
+// ══════════════════════════════════════════════
+function renderAll() {
+  syncViewToggleButtons();
+  ['for-sale','wanted','services'].forEach(s => renderSection(s));
+  renderBulletin();
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  localStorage.setItem('aha_view_mode', mode);
+  syncViewToggleButtons();
+  ['for-sale','wanted','services'].forEach(s => renderSection(s));
+  renderAllTable();
+}
+
+// One toggle, always in the same spot in the header, filtering every tab at
+// once — replaces four separate per-tab checkboxes that were easy to leave
+// on and forget about.
+function toggleMyListingsOnly() {
+  myListingsOnly = document.getElementById('my-listings-global').checked;
+  document.getElementById('my-listings-header-toggle').classList.toggle('active', myListingsOnly);
+  ['for-sale','wanted','services'].forEach(s => renderSection(s));
+  renderAllTable();
+}
+
+function syncViewToggleButtons() {
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === viewMode);
+  });
+}
+
+// Shared filter/search/sort logic for a given list of listings — used by
+// both the per-category tabs and the combined "All Listings" table.
+function filterSortListings(listings, opts) {
+  const { query, typeFilter, sort } = opts;
+
+  if (typeFilter) {
+    listings = listings.filter(l => splitTypes(l.product_type).includes(typeFilter));
+  }
+
+  if (query) {
+    const q = query.toLowerCase();
+    listings = listings.filter(l =>
+      l.title.toLowerCase().includes(q) ||
+      l.description.toLowerCase().includes(q) ||
+      l.name.toLowerCase().includes(q) ||
+      l.category.toLowerCase().includes(q) ||
+      l.product_type.toLowerCase().includes(q)
+    );
+  }
+
+  listings = [...listings];
+  if (sort === 'newest') {
+    listings.reverse();
+  } else if (sort === 'oldest') {
+    // sheet order is oldest-first already — no change needed
+  } else {
+    // az (default): alphabetical by type, then title. Wanted listings are
+    // grouped to the end regardless of type — a no-op when the list is
+    // already a single category (per-tab views), but keeps the combined
+    // "All Listings" table from interleaving requests among items for sale.
+    listings.sort((a, b) => {
+      const aWanted = a.category === 'Wanted' ? 1 : 0;
+      const bWanted = b.category === 'Wanted' ? 1 : 0;
+      if (aWanted !== bWanted) return aWanted - bWanted;
+      const aType = splitTypes(a.product_type).join(', ');
+      const bType = splitTypes(b.product_type).join(', ');
+      const typeCmp = aType.localeCompare(bType);
+      if (typeCmp !== 0) return typeCmp;
+      return a.title.localeCompare(b.title);
+    });
+  }
+
+  return listings;
+}
+
+function getFiltered(sectionId) {
+  const query    = document.getElementById('search-' + sectionId)?.value || '';
+  const sort     = document.getElementById('sort-' + sectionId)?.value || 'newest';
+  const typeFilter = document.getElementById('type-' + sectionId)?.value || '';
+
+  let listings = allListings;
+
+  // Category filter — find matching CAT_MAP entry for this section
+  const cat = Object.keys(CAT_MAP).find(k => CAT_MAP[k] === sectionId);
+  if (cat) {
+    listings = listings.filter(l => l.category.toLowerCase() === cat);
+  }
+
+  if (myListingsOnly) {
+    const loggedInName = (localStorage.getItem('aha_name') || '').trim().toLowerCase();
+    listings = listings.filter(l => l.name.trim().toLowerCase() === loggedInName);
+  }
+
+  return filterSortListings(listings, { query, typeFilter, sort });
+}
+
+function getFilteredAll() {
+  const query    = document.getElementById('search-all')?.value || '';
+  const typeFilter = document.getElementById('type-all')?.value || '';
+  const categoryFilter = document.getElementById('category-all')?.value || '';
+  // Viewing "All categories" always presents results alphabetized by type
+  // then title, with Wanted grouped at the end — the sort dropdown only
+  // takes effect once a single category is chosen (see renderAllTable).
+  const sort = categoryFilter
+    ? (document.getElementById('sort-all')?.value || 'newest')
+    : 'az';
+
+  let listings = allListings;
+  if (categoryFilter) {
+    listings = listings.filter(l => l.category === categoryFilter);
+  }
+
+  if (myListingsOnly) {
+    const loggedInName = (localStorage.getItem('aha_name') || '').trim().toLowerCase();
+    listings = listings.filter(l => l.name.trim().toLowerCase() === loggedInName);
+  }
+
+  return filterSortListings(listings, { query, typeFilter, sort });
+}
+
+function renderSection(sectionId) {
+  const grid     = document.getElementById('grid-' + sectionId);
+  const countEl  = document.getElementById('count-' + sectionId);
+  if (!grid) return;
+
+  const listings = getFiltered(sectionId);
+  countEl.textContent = listings.length ? `${listings.length} listing${listings.length !== 1 ? 's' : ''}` : '';
+
+  if (!allListings.length && SHEETS_ID) {
+    grid.innerHTML = loadingHTML();
+    return;
+  }
+
+  if (!listings.length) {
+    const hasSearch = (document.getElementById('search-' + sectionId)?.value || '').trim();
+    let message;
+    if (hasSearch) message = 'No listings match your search.';
+    else if (myListingsOnly) message = "You haven't posted anything here yet.";
+    else message = 'No listings in this category yet. Check back soon!';
+    grid.innerHTML = `<div class="state-box" style="grid-column:1/-1;">
+      <span class="icon">${hasSearch ? '🔎' : '🌾'}</span>
+      ${message}
+    </div>`;
+    return;
+  }
+
+  const sortMode = document.getElementById('sort-' + sectionId)?.value || 'newest';
+  grid.innerHTML = viewMode === 'table'
+    ? tableHTML(listings, { idPrefix: sectionId, sortMode })
+    : listings.map(l => cardHTML(l)).join('');
+}
+
+function renderAllTable() {
+  const container = document.getElementById('all-table-container');
+  const countEl   = document.getElementById('count-all');
+  if (!container) return;
+
+  // The sort dropdown is locked to alphabetical (by type, then title) while
+  // "All categories" is selected — it only takes effect for a single category.
+  const categoryFilter = document.getElementById('category-all')?.value || '';
+  const sortEl = document.getElementById('sort-all');
+  if (sortEl) {
+    sortEl.disabled = !categoryFilter;
+    if (!categoryFilter) sortEl.value = 'az';
+  }
+
+  const listings = getFilteredAll();
+  countEl.textContent = listings.length ? `${listings.length} listing${listings.length !== 1 ? 's' : ''}` : '';
+
+  if (!allListings.length && SHEETS_ID) {
+    container.innerHTML = loadingHTML();
+    return;
+  }
+
+  if (!listings.length) {
+    const hasSearch = (document.getElementById('search-all')?.value || '').trim();
+    let message;
+    if (hasSearch) message = 'No listings match your search.';
+    else if (myListingsOnly) message = "You haven't posted anything yet.";
+    else message = 'No listings yet. Check back soon!';
+    container.innerHTML = `<div class="state-box">
+      <span class="icon">${hasSearch ? '🔎' : '🌾'}</span>
+      ${message}
+    </div>`;
+    return;
+  }
+
+  const effectiveSort = categoryFilter ? (sortEl?.value || 'newest') : 'az';
+  container.innerHTML = viewMode === 'table'
+    ? tableHTML(listings, { showCategory: true, idPrefix: 'all', sortMode: effectiveSort })
+    : listings.map(l => cardHTML(l)).join('');
+}
+
+const DESC_TRUNCATE_LEN = 220;
+
+function cardHTML(l) {
+  const tagClass = TAG_CLASS[l.category] || 'tag-sale';
+  const price    = l.price ? `<div class="price">${esc(l.price)}</div>` : '';
+  const typeBadge = splitTypes(l.product_type)
+    .map(t => `<span class="tag tag-type">${esc(t)}</span>`)
+    .join('');
+  const editedTag = l.edited ? ' <span class="edited-tag">✏️ UPDATED</span>' : '';
+  const date = (l.date || l.edited)
+    ? `<div class="date">${l.date ? 'Posted: ' + esc(l.date) : ''}${editedTag}</div>`
+    : '';
+
+  // Contact display — a listing may list phone, email, and/or other, in
+  // parallel comma/pipe-delimited lists.
+  const methods = String(l.contact_method || 'phone').split(',').map(s => s.trim()).filter(Boolean);
+  const values  = String(l.contact || '').split('|').map(s => s.trim());
+  const contactLines = (methods.length ? methods : ['phone']).map((method, i) => {
+    const raw = values[i] || '';
+    if (method === 'email')      return `<div class="contact-info">✉️ ${esc(raw)}</div>`;
+    if (method === 'other')      return `<div class="contact-info">💬 ${esc(raw)}</div>`;
+    return `<div class="contact-info">📞 ${esc(formatPhone(raw))}</div>`;
+  }).join('');
+
+  // Description — collapse long posts behind a "Read more" toggle
+  const descText = l.description || '';
+  const descId = 'desc-' + l._id;
+  let descHTML;
+  if (descText.length > DESC_TRUNCATE_LEN) {
+    const shortText = descText.slice(0, DESC_TRUNCATE_LEN).trim();
+    descHTML = `<p class="desc" id="${descId}" data-full="${esc(descText)}" data-short="${esc(shortText)}" data-expanded="0">${esc(shortText)}&hellip;</p>
+      <button class="desc-toggle" onclick="toggleDesc('${descId}')">Read more</button>`;
+  } else {
+    descHTML = `<p class="desc">${esc(descText)}</p>`;
+  }
+
+  // Only show edit/remove buttons if the logged-in member is the one who posted this listing.
+  // This is a display convenience only — the backend independently re-checks
+  // ownership by e-mail before it will actually apply an edit or removal.
+  const loggedInEmail = (localStorage.getItem('aha_username') || '').trim().toLowerCase();
+  const loggedInName  = (localStorage.getItem('aha_name') || '').trim().toLowerCase();
+  const isOwner = l.poster_email
+    ? (loggedInEmail && l.poster_email === loggedInEmail)
+    : (loggedInName && l.name.trim().toLowerCase() === loggedInName);
+  const actionBtns = isOwner
+    ? `<div class="card-actions">
+        <button class="edit-link" onclick="startEditListing(${l._id})">Edit this listing</button>
+        <button class="remove-link" onclick="openRemovalModal(${l._id})">Request removal</button>
+      </div>`
+    : '';
+  return `
+    <div class="listing-card">
+      <div style="margin-bottom:0.1rem;">
+        <span class="tag ${tagClass}">${esc(l.category)}</span>${typeBadge}
+      </div>
+      <h3>${esc(l.title)}</h3>
+      ${price}
+      ${descHTML}
+      ${date}
+      <div class="contact">
+        <div class="contact-name">👤 ${esc(l.name)}</div>
+        ${contactLines}
+        ${actionBtns}
+      </div>
+    </div>`;
+}
+
+function toggleDesc(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const btn = el.nextElementSibling;
+  const expanded = el.dataset.expanded === '1';
+  if (expanded) {
+    el.innerHTML = esc(el.dataset.short) + '&hellip;';
+    el.dataset.expanded = '0';
+    if (btn) btn.textContent = 'Read more';
+  } else {
+    el.innerHTML = esc(el.dataset.full).replace(/\n/g, '<br>');
+    el.dataset.expanded = '1';
+    if (btn) btn.textContent = 'Show less';
+  }
+}
+
+const TABLE_DESC_TRUNCATE_LEN = 70;
+
+function tableHTML(listings, opts) {
+  opts = opts || {};
+  const showCategory = !!opts.showCategory;
+  const idPrefix = opts.idPrefix || 'tbl';
+  const sortMode = opts.sortMode || '';
+  const grouped = sortMode === 'az';
+
+  // A listing with multiple types gets one row per type (duplicated across
+  // the other columns) so each type is independently scannable. When the
+  // active sort is alphabetical, each exploded row is repositioned by its
+  // OWN type rather than inheriting the listing's combined-type sort key —
+  // otherwise e.g. a "Plants & Seedlings; Produce" listing would drag its
+  // Produce row out of order, stuck next to Plants & Seedlings instead of
+  // sitting with the other Produce rows.
+  let pairs = [];
+  listings.forEach(l => {
+    const types = splitTypes(l.product_type);
+    (types.length ? types : ['']).forEach(type => pairs.push({ l, type }));
+  });
+
+  if (sortMode === 'az') {
+    pairs.sort((a, b) => {
+      const aWanted = a.l.category === 'Wanted' ? 1 : 0;
+      const bWanted = b.l.category === 'Wanted' ? 1 : 0;
+      if (aWanted !== bWanted) return aWanted - bWanted;
+      const typeCmp = a.type.localeCompare(b.type);
+      if (typeCmp !== 0) return typeCmp;
+      return a.l.title.localeCompare(b.l.title);
+    });
+  }
+
+  function rowHTML(pair, idx, groupId) {
+    const l = pair.l, type = pair.type;
+
+    const methods = String(l.contact_method || 'phone').split(',').map(s => s.trim()).filter(Boolean);
+    const values  = String(l.contact || '').split('|').map(s => s.trim());
+    const contactText = (methods.length ? methods : ['phone']).map((method, i) => {
+      const raw = values[i] || '';
+      return method === 'phone' ? formatPhone(raw) : raw;
+    }).join(' / ');
+
+    // Description — never cut off: short text shows as-is, long text
+    // truncates behind a "more" toggle (same idea as the card view's Read
+    // more, just compact enough for a table cell). The id uses the pair's
+    // position since one listing can now render multiple rows.
+    const descFull = l.description || '';
+    const descId = 'tdesc-' + idPrefix + '-' + l._id + '-' + idx;
+    let descCell;
+    if (descFull.length > TABLE_DESC_TRUNCATE_LEN) {
+      const descShort = descFull.slice(0, TABLE_DESC_TRUNCATE_LEN).trim();
+      descCell = `<td class="desc-cell"><span id="${descId}" data-full="${esc(descFull)}" data-short="${esc(descShort)}" data-expanded="0">${esc(descShort)}&hellip;</span> <button class="desc-toggle-table" onclick="toggleTableDesc('${descId}')">more</button></td>`;
+    } else {
+      descCell = `<td class="desc-cell">${esc(descFull)}</td>`;
+    }
+
+    const loggedInEmail = (localStorage.getItem('aha_username') || '').trim().toLowerCase();
+    const loggedInName  = (localStorage.getItem('aha_name') || '').trim().toLowerCase();
+    const isOwner = l.poster_email
+      ? (loggedInEmail && l.poster_email === loggedInEmail)
+      : (loggedInName && l.name.trim().toLowerCase() === loggedInName);
+    const actions = isOwner
+      ? `<button class="edit-link" onclick="startEditListing(${l._id})">Edit</button>`
+        + `<button class="remove-link" onclick="openRemovalModal(${l._id})">Remove</button>`
+      : '';
+
+    const categoryCell = showCategory
+      ? `<td class="cat-cell"><span class="tag ${TAG_CLASS[l.category] || 'tag-sale'}">${esc(l.category)}</span></td>`
+      : '';
+
+    const groupAttrs = groupId ? ` class="group-row" data-group="${groupId}" style="display:none;"` : '';
+
+    return `<tr${groupAttrs}>
+      ${categoryCell}
+      <td>${esc(type)}</td>
+      <td>${esc(l.title)}${l.edited ? ' <span class="edited-tag">✏️ UPDATED</span>' : ''}</td>
+      <td>${esc(l.price)}</td>
+      ${descCell}
+      <td>${esc(l.name)}</td>
+      <td>${esc(contactText)}</td>
+      <td>${esc(l.date)}</td>
+      <td class="table-actions">${actions}</td>
+    </tr>`;
+  }
+
+  const colCount = (showCategory ? 1 : 0) + 8;
+  let rows;
+
+  if (grouped) {
+    // Collapsed-by-default groups, one per contiguous type — only makes
+    // sense when sorted alphabetically, since that's the only mode where
+    // same-type rows actually sit next to each other.
+    const groups = [];
+    pairs.forEach(pair => {
+      const last = groups[groups.length - 1];
+      if (last && last.type === pair.type) last.items.push(pair);
+      else groups.push({ type: pair.type, items: [pair] });
+    });
+
+    rows = groups.map((g, gi) => {
+      const groupId = idPrefix + '-g' + gi;
+      const label = g.type || 'No type specified';
+      const header = `<tr class="group-header" data-group-id="${groupId}" onclick="toggleTableGroup('${groupId}')">
+        <td colspan="${colCount}"><span class="group-arrow">▸</span> ${esc(label)} <span class="group-count">(${g.items.length})</span></td>
+      </tr>`;
+      const body = g.items.map((pair, idx) => rowHTML(pair, idx, groupId)).join('');
+      return header + body;
+    }).join('');
+  } else {
+    rows = pairs.map((pair, idx) => rowHTML(pair, idx, null)).join('');
+  }
+
+  const categoryHeader = showCategory ? '<th>Category</th>' : '';
+
+  return `<div class="table-wrap">
+    <table class="listings-table">
+      <thead><tr>
+        ${categoryHeader}<th>Type</th><th>Title</th><th>Price</th><th>Description</th>
+        <th>Posted By</th><th>Contact</th><th>Posted</th><th></th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function toggleTableDesc(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const btn = el.nextElementSibling;
+  const expanded = el.dataset.expanded === '1';
+  if (expanded) {
+    el.innerHTML = esc(el.dataset.short) + '&hellip;';
+    el.dataset.expanded = '0';
+    if (btn) btn.textContent = 'more';
+  } else {
+    el.innerHTML = esc(el.dataset.full).replace(/\n/g, '<br>');
+    el.dataset.expanded = '1';
+    if (btn) btn.textContent = 'less';
+  }
+}
+
+function updateSearchClear(sectionId) {
+  const input = document.getElementById('search-' + sectionId);
+  const clearBtn = document.getElementById('search-clear-' + sectionId);
+  if (!input || !clearBtn) return;
+  clearBtn.style.display = input.value ? 'block' : 'none';
+}
+
+function clearSearch(sectionId) {
+  const input = document.getElementById('search-' + sectionId);
+  if (!input) return;
+  input.value = '';
+  updateSearchClear(sectionId);
+  if (sectionId === 'all') renderAllTable(); else renderSection(sectionId);
+  input.focus();
+}
+
+function toggleTableGroup(groupId) {
+  const header = document.querySelector('.group-header[data-group-id="' + groupId + '"]');
+  const rows = document.querySelectorAll('.group-row[data-group="' + groupId + '"]');
+  const expanded = header && header.classList.contains('expanded');
+  rows.forEach(r => { r.style.display = expanded ? 'none' : ''; });
+  if (header) {
+    header.classList.toggle('expanded', !expanded);
+    const arrow = header.querySelector('.group-arrow');
+    if (arrow) arrow.textContent = expanded ? '▸' : '▾';
+  }
+}
+
+function renderBulletin() {
+  const container = document.getElementById('bulletin-container');
+  if (!container) return;
+
+  if (!allBulletin.length) {
+    container.innerHTML = `<div class="state-box"><span class="icon">📌</span>No announcements yet.</div>`;
+    return;
+  }
+
+  // Pinned first, then rest
+  const sorted = [
+    ...allBulletin.filter(b => b.pinned),
+    ...allBulletin.filter(b => !b.pinned)
+  ];
+
+  container.innerHTML = sorted.map(b => `
+    <div class="bulletin-post ${b.pinned ? 'pinned' : ''}">
+      <div class="bp-meta">${b.pinned ? '📌 Pinned' : '📢'} ${b.date ? '· ' + esc(b.date) : ''}</div>
+      <p><strong>${esc(b.title)}</strong></p>
+      <p style="margin-top:0.4rem;">${esc(b.content)}</p>
+    </div>`).join('');
+}
+
+// ── State helpers ──
+function loadingHTML() {
+  return `<div class="state-box" style="grid-column:1/-1;"><span class="icon">⏳</span>Loading listings…</div>`;
+}
+
+function showLoading() {
+  ['for-sale','wanted','services'].forEach(s => {
+    const g = document.getElementById('grid-' + s);
+    if (g) g.innerHTML = loadingHTML();
+  });
+}
+
+function showSetupMessage() {
+  const msg = `<div class="state-box" style="grid-column:1/-1;">
+    <span class="icon">⚙️</span>
+    <strong>Google Sheet not connected yet.</strong><br>
+    Set SHEETS_ID and SCRIPT_URL near the top of this file's script, then redeploy the site.
+  </div>`;
+  ['for-sale','wanted','services'].forEach(s => {
+    const g = document.getElementById('grid-' + s);
+    if (g) g.innerHTML = msg;
+  });
+}
+
+function showFetchError() {
+  const msg = `<div class="state-box" style="grid-column:1/-1;">
+    <span class="icon">⚠️</span>
+    <strong>Could not load listings.</strong><br>
+    Make sure the Google Sheet is shared as "Anyone with the link can view" and the Sheet ID is correct.<br>
+    <a href="#" onclick="loadData(); return false;">Try again</a>
+  </div>`;
+  ['for-sale','wanted','services'].forEach(s => {
+    const g = document.getElementById('grid-' + s);
+    if (g) g.innerHTML = msg;
+  });
+}
+
+// ══════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════
+function showSection(id, btn) {
+  // Gate the Post tab for non-members
+  if (id === 'post' && localStorage.getItem('aha_tier') !== 'Member') {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-post').classList.add('active');
+    if (btn) btn.classList.add('active');
+    document.getElementById('post-member-notice').style.display = 'block';
+    document.getElementById('post-form-wrap').style.display = 'none';
+    return;
+  }
+  document.getElementById('post-member-notice').style.display = 'none';
+  document.getElementById('post-form-wrap').style.display = 'block';
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  // Reset type filter to "All types" on every tab switch, then re-render
+  var typeEl = document.getElementById('type-' + id);
+  if (typeEl) {
+    typeEl.value = '';
+    if (id === 'all') renderAllTable(); else renderSection(id);
+  }
+  // Reset post form state whenever the post section is opened
+  if (id === 'post') { resetPostForm(); }
+}
+
+// ══════════════════════════════════════════════
+//  FORM SUBMIT
+// ══════════════════════════════════════════════
+function handleSubmit(e) {
+  e.preventDefault();
+  var form = e.target;
+  var btn  = form.querySelector('.submit-btn');
+  var msg  = document.getElementById('submit-processing-msg');
+  var errEl = document.getElementById('contact-error');
+
+  var contact = packContactFields();
+  if (!contact.valid) {
+    if (errEl) errEl.style.display = 'block';
+    return;
+  }
+  if (errEl) errEl.style.display = 'none';
+
+  var wasEditing = !!_editingOriginal;
+
+  btn.textContent = wasEditing ? 'Saving…' : 'Submitting…';
+  btn.classList.add('processing');
+  btn.disabled = true;
+  if (msg) msg.textContent = wasEditing ? 'Saving your updated listing — just a moment…' : 'Sending your listing — just a moment…';
+
+  var descriptionVal = form.querySelector('[name="description"]').value;
+  if (wasEditing) descriptionVal = EDITED_MARKER + descriptionVal;
+
+  var paramsObj = {
+    action:               wasEditing ? 'update_listing' : 'add_listing',
+    email:                localStorage.getItem('aha_username') || '',
+    'listing-category':   form.querySelector('[name="category"]').value,
+    'listing-product-type': (document.getElementById('field-product-type') || {value:''}).value,
+    'listing-title':      form.querySelector('[name="title"]').value,
+    'submitted-by':       form.querySelector('[name="poster-name"]').value,
+    'listing-contact-method': contact.method,
+    'listing-contact':    contact.value,
+    'listing-price':      form.querySelector('[name="price"]').value,
+    'listing-description':descriptionVal
+  };
+  if (wasEditing) {
+    // Identifies which sheet row to overwrite — the id is primary, title+poster
+    // is the backend's fallback for rows created before the id column existed.
+    paramsObj['listing-id']  = _editingOriginal.id || '';
+    paramsObj['orig-title']  = _editingOriginal.title || '';
+    paramsObj['orig-poster'] = _editingOriginal.name || '';
+  }
+  var params = new URLSearchParams(paramsObj);
+
+  fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: params })
+    .then(() => {
+      form.style.display = 'none';
+      if (msg) msg.textContent = '';
+      var successMsg = document.querySelector('#submit-success p');
+      if (successMsg) {
+        successMsg.textContent = wasEditing
+          ? 'Listing updated!'
+          : 'Listing submitted! It has been added to the Trading Post.';
+      }
+      document.getElementById('submit-success').style.display = 'block';
+      clearEditState();
+      loadData(); // refresh listings so the update appears immediately
+    })
+    .catch(() => {
+      btn.textContent = wasEditing ? 'Save Changes' : 'Send to Administrator';
+      btn.classList.remove('processing');
+      btn.disabled = false;
+      if (msg) msg.textContent = '';
+      alert('There was a problem submitting. Please try again or contact the administrator.');
+    });
+}
+
+// ── Product type checkbox lists ──
+const PRODUCT_TYPES = ['Cultures & Starters','Dairy','Eggs & Poultry','Herbs & Medicinals',
+  'Honey & Bee Products','Meat & Livestock','Plants & Seedlings','Preserved Foods',
+  'Produce','Seeds','Tools & Equipment'];
+const SERVICE_TYPES = ['Animal Care','Farm & Garden','Trades & Repair'];
+const TYPE_DELIM = '; ';
+
+// Editing re-submits a listing as a new row (see handleSubmit/startEditListing).
+// This marker is prepended to the description so the new row can be
+// recognized as an edit and flagged in the UI — no extra sheet column needed,
+// and it's plainly visible to the admin scanning the raw sheet too.
+const EDITED_MARKER = '[UPDATED] ';
+
+function extractEditedFlag(desc) {
+  desc = desc || '';
+  if (desc.indexOf(EDITED_MARKER) === 0) {
+    return { edited: true, text: desc.slice(EDITED_MARKER.length) };
+  }
+  return { edited: false, text: desc };
+}
+
+function splitTypes(s) {
+  return String(s || '').split(TYPE_DELIM.trim()).map(t => t.trim()).filter(Boolean);
+}
+
+function updateTypeOptions(category, preselect) {
+  var box = document.getElementById('product-type-checkboxes');
+  var hidden = document.getElementById('field-product-type');
+  var toggleBtn = document.getElementById('product-type-toggle');
+  if (!box) return;
+  preselect = preselect || [];
+
+  var types;
+  if (category === 'Services') {
+    types = SERVICE_TYPES.concat(['Other']);
+  } else if (category === 'Wanted') {
+    types = PRODUCT_TYPES.concat(SERVICE_TYPES).concat(['Other']);
+  } else if (category === 'For Sale') {
+    types = PRODUCT_TYPES.concat(['Other']);
+  } else {
+    types = [];
+  }
+
+  if (!types.length) {
+    box.innerHTML = '<span class="cb-empty">Select a category above first.</span>';
+    if (hidden) hidden.value = '';
+    var summaryEl = document.getElementById('product-type-summary');
+    if (summaryEl) summaryEl.textContent = '— Select a category above first —';
+    if (toggleBtn) toggleBtn.disabled = true;
+    toggleProductTypeDropdown(false);
+    return;
+  }
+
+  if (toggleBtn) toggleBtn.disabled = false;
+  box.innerHTML = types.map(function(t) {
+    var checked = preselect.indexOf(t) !== -1 ? ' checked' : '';
+    return '<label><input type="checkbox" value="' + esc(t) + '" onchange="syncProductTypes()"' + checked + '> ' + esc(t) + '</label>';
+  }).join('');
+
+  syncProductTypes();
+}
+
+function syncProductTypes() {
+  var box = document.getElementById('product-type-checkboxes');
+  var hidden = document.getElementById('field-product-type');
+  var summary = document.getElementById('product-type-summary');
+  if (!box || !hidden) return;
+  var checked = Array.prototype.slice.call(box.querySelectorAll('input[type="checkbox"]:checked'))
+    .map(function(cb) { return cb.value; });
+  hidden.value = checked.join(TYPE_DELIM);
+  if (summary) {
+    summary.textContent = checked.length ? checked.join(', ') : '— Select type(s) —';
+  }
+}
+
+function toggleProductTypeDropdown(forceOpen) {
+  var dd = document.getElementById('product-type-dropdown');
+  var toggleBtn = document.getElementById('product-type-toggle');
+  if (!dd || (toggleBtn && toggleBtn.disabled)) return;
+  var open = typeof forceOpen === 'boolean' ? forceOpen : !dd.classList.contains('open');
+  dd.classList.toggle('open', open);
+}
+
+// Close the type dropdown when clicking anywhere outside it
+document.addEventListener('click', function(e) {
+  var dd = document.getElementById('product-type-dropdown');
+  if (dd && dd.classList.contains('open') && !dd.contains(e.target)) {
+    dd.classList.remove('open');
+  }
+});
+
+function resetContactFields() {
+  ['contact-phone-input','contact-email-input','contact-other-input'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  var err = document.getElementById('contact-error');
+  if (err) err.style.display = 'none';
+}
+
+// Packs the three optional contact inputs into the same two fields the
+// backend has always written ("contact-method" / "contact") so no Apps
+// Script changes are needed — multiple methods are comma/pipe delimited.
+function packContactFields() {
+  var phone = (document.getElementById('contact-phone-input').value || '').trim();
+  var email = (document.getElementById('contact-email-input').value || '').trim();
+  var other = (document.getElementById('contact-other-input').value || '').trim();
+  var methods = [], values = [];
+  if (phone) { methods.push('phone'); values.push(phone); }
+  if (email) { methods.push('email'); values.push(email); }
+  if (other) { methods.push('other'); values.push(other); }
+  return { method: methods.join(','), value: values.join('|'), valid: methods.length > 0 };
+}
+
+function resetPostForm() {
+  var form = document.querySelector('[name="trading-post-listing"]');
+  if (form) {
+    form.reset();
+    // Clear the product-type checkbox group and its hidden mirror
+    updateTypeOptions('');
+    // Reset contact fields back to the default single-phone layout
+    resetContactFields();
+    // Re-populate the read-only name field from session
+    var nameField = form.querySelector('[name="poster-name"]');
+    if (nameField) nameField.value = localStorage.getItem('aha_name') || '';
+    var btn = form.querySelector('.submit-btn');
+    if (btn) { btn.textContent = 'Send to Administrator'; btn.classList.remove('processing'); btn.disabled = false; }
+    form.style.display = '';
+  }
+  document.getElementById('submit-success').style.display = 'none';
+  clearEditState();
+}
+
+// ══════════════════════════════════════════════
+//  UTILITIES
+// ══════════════════════════════════════════════
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Format a string as NXX-NXX-XXXX if it contains exactly 10 digits; otherwise return as-is.
+function formatPhone(s) {
+  var digits = String(s).replace(/\D/g, '');
+  if (digits.length === 10) {
+    return digits.slice(0,3) + '-' + digits.slice(3,6) + '-' + digits.slice(6);
+  }
+  if (digits.length === 11 && digits[0] === '1') {
+    return digits.slice(1,4) + '-' + digits.slice(4,7) + '-' + digits.slice(7);
+  }
+  return s;
+}
+
+
+
+// ══════════════════════════════════════════════
+//  REMOVAL REQUEST MODAL
+// ══════════════════════════════════════════════
+let _pendingTitle  = '';
+let _pendingPoster = '';
+let _pendingId     = '';
+
+// Takes the listing's internal index rather than its title/name text —
+// looking the listing up here (instead of splicing its title/poster
+// straight into an onclick="..." attribute) avoids a stored-XSS hole
+// where a listing title like `x'); alert(1); //` could break out of the
+// inline handler and run as script in every visitor's browser.
+function openRemovalModal(internalId) {
+  const l = allListings.find(x => x._id === internalId);
+  if (!l) return;
+  _pendingTitle  = l.title;
+  _pendingPoster = l.name;
+  _pendingId     = l.id || '';
+  document.getElementById('modal-listing-info').textContent = '"' + l.title + '" posted by ' + l.name;
+  document.getElementById('modal-ask').style.display  = 'block';
+  document.getElementById('modal-done').style.display = 'none';
+  document.getElementById('removal-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('removal-modal').classList.remove('open');
+}
+
+function closeMemberWelcomeModal() {
+  document.getElementById('member-welcome-modal').classList.remove('open');
+}
+
+function submitRemovalRequest() {
+  const requester = localStorage.getItem('aha_name') || 'Unknown member';
+
+  var params = new URLSearchParams({
+    action:           'removal_request',
+    email:            localStorage.getItem('aha_username') || '',
+    'listing-title':  _pendingTitle,
+    'listing-poster': _pendingPoster,
+    'listing-id':     _pendingId,
+    'requested-by':   requester
+  });
+
+  fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: params })
+    .then(() => {
+      document.getElementById('modal-ask').style.display  = 'none';
+      document.getElementById('modal-done').style.display = 'block';
+      loadData(); // refresh so the now-hidden listing disappears immediately
+    })
+    .catch(() => {
+      alert('Could not send the request. Please contact the administrator directly.');
+      closeModal();
+    });
+}
+
+// Close modal when clicking backdrop
+// ══════════════════════════════════════════════
+//  EDIT LISTING
+// ══════════════════════════════════════════════
+// No backend "update row" support exists, so editing pre-fills the post
+// form with the listing's current data; saving submits it as a fresh
+// listing (add_listing) and auto-requests removal of the original —
+// reusing the same two actions the backend already handles.
+let _editingOriginal = null;
+
+function startEditListing(id) {
+  const l = allListings.find(x => x._id === id);
+  if (!l) return;
+
+  showSection('post', document.getElementById('nav-post-btn'));
+
+  const form = document.querySelector('[name="trading-post-listing"]');
+  form.querySelector('[name="category"]').value = l.category;
+  updateTypeOptions(l.category, splitTypes(l.product_type));
+  form.querySelector('[name="title"]').value = l.title;
+  form.querySelector('[name="price"]').value = l.price;
+  form.querySelector('[name="description"]').value = l.description;
+
+  const methods = String(l.contact_method || 'phone').split(',').map(s => s.trim());
+  const values  = String(l.contact || '').split('|').map(s => s.trim());
+  methods.forEach((method, i) => {
+    const val = values[i] || '';
+    if (method === 'email') document.getElementById('contact-email-input').value = val;
+    else if (method === 'other') document.getElementById('contact-other-input').value = val;
+    else document.getElementById('contact-phone-input').value = val;
+  });
+
+  _editingOriginal = { title: l.title, name: l.name, id: l.id || '' };
+
+  const btn = document.getElementById('post-submit-btn');
+  if (btn) btn.textContent = 'Save Changes';
+  const intro = document.querySelector('.form-card .form-intro');
+  if (intro) intro.textContent = 'Editing "' + l.title + '". Saving will update this listing in place — no need to post it again.';
+}
+
+function clearEditState() {
+  _editingOriginal = null;
+  const btn = document.getElementById('post-submit-btn');
+  if (btn) btn.textContent = 'Send to Administrator';
+  const intro = document.querySelector('.form-card .form-intro');
+  if (intro) intro.textContent = 'Fill out the form below. Your listing will be added to the Trading Post immediately.';
+}
+
+document.getElementById('removal-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+init();
+</script>
+
+<script>
+(function() {
+  var menu = document.getElementById('nav-menu');
+
+  // Hamburger toggle — only opens/closes the top-level menu
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    // Close any open dropdowns when closing the menu
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+
+  // Dropdown arrow — toggles the dropdown on all screen sizes
+  window.toggleDropdown = function(e, id) {
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    if (!target) return;
+    // Close siblings
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+
+  // Close everything when a real destination link is clicked
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+
+  // Close when tapping outside the header
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>

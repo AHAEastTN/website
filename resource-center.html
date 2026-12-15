@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentations &amp; Resources | Appalachian Homesteaders Association | Rogersville, TN</title>
+<meta name="description" content="Past presentations, handouts, and educational resources from the Appalachian Homesteaders Association in Hawkins County, Tennessee. Free to access.">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="US-TN">
+<meta name="geo.placename" content="Rogersville, Hawkins County, Tennessee">
+<link rel="canonical" href="https://ahaeasttn.org/resource-center.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Appalachian Homesteaders Association">
+<meta property="og:title" content="Presentations &amp; Resources | AHA">
+<meta property="og:description" content="Past presentations, handouts, and materials from AHA monthly meetings in Rogersville, TN.">
+<meta property="og:url" content="https://ahaeasttn.org/resource-center.html">
+<meta property="og:image" content="https://ahaeasttn.org/aha-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── Dropdown nav ── */
+.nav-item-dropdown { position: relative; }
+.nav-item-dropdown .dd-row { display: flex; align-items: stretch; }
+.nav-item-dropdown .dd-row > a { flex: 1; display: flex; align-items: center; }
+.dropdown-arrow { font-size: 0.6rem; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; cursor: pointer; padding: 9px 12px; font-family: inherit; }
+.nav-item-dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+.dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--primary-dk); border: 1px solid rgba(255,255,255,0.15); border-radius: 0 0 var(--radius) var(--radius); min-width: 210px; z-index: 200; box-shadow: var(--shadow-lg); }
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu { display: block; }
+}
+.dropdown-menu a { display: block; padding: 9px 18px; font-size: 0.82rem; color: rgba(255,255,255,0.75) !important; text-decoration: none; transition: all 0.12s; white-space: normal; line-height: 1.35; }
+.dropdown-menu a:hover { background: rgba(255,255,255,0.08); color: #fff !important; }
+.dropdown-menu a.active { color: var(--accent) !important; }
+@media (max-width: 768px) {
+  .dropdown-menu { position: static; border: none; background: rgba(0,0,0,0.15); border-radius: 0; padding: 0; display: none; }
+  .nav-item-dropdown.mobile-open .dropdown-menu { display: block; }
+  .dropdown-menu a { padding: 8px 28px; font-size: 0.82rem; }
+  .dropdown-arrow { min-width: 44px; min-height: 44px; }
+}
+
+/* ── Search bar ── */
+.search-wrap { background: var(--white); border-bottom: 1px solid var(--border); padding: 20px 24px; position: sticky; top: 70px; z-index: 50; }
+@media (max-width: 768px) { .search-wrap { top: 0; } }
+.search-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.search-input-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-input-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-light); pointer-events: none; }
+#rc-search { width: 100%; font-family: var(--font-ui); font-size: 0.9rem; padding: 9px 12px 9px 36px; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); transition: border-color 0.2s; }
+#rc-search:focus { outline: none; border-color: var(--primary); }
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-pill { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; border: 2px solid var(--border); background: var(--white); color: var(--text-light); cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+.filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+.filter-pill.active { background: var(--primary); border-color: var(--primary); color: var(--white); }
+#rc-sort { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 6px 12px; border-radius: 20px; border: 2px solid var(--border); background: var(--white); color: var(--text-light); cursor: pointer; }
+#rc-sort:hover { border-color: var(--primary); color: var(--primary); }
+#rc-count { font-family: var(--font-ui); font-size: 0.78rem; color: var(--text-light); white-space: nowrap; }
+
+/* ── Resource grid ── */
+.rc-section { padding: 48px 0 72px; }
+.rc-grid { display: grid; gap: 16px; }
+.rc-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 22px 26px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; box-shadow: var(--shadow); transition: box-shadow 0.2s, transform 0.2s; }
+.rc-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.rc-card.hidden { display: none; }
+.rc-card-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.rc-date { font-family: var(--font-ui); font-size: 0.72rem; color: var(--text-light); }
+.rc-tag { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; background: var(--bg-alt); color: var(--accent-dk); border: 1px solid var(--border); }
+.rc-card h3 { font-family: var(--font-display); font-size: 1.05rem; color: var(--primary-dk); margin-bottom: 5px; line-height: 1.35; }
+.rc-presenter { font-family: var(--font-ui); font-size: 0.78rem; color: var(--text-light); margin-bottom: 10px; }
+.rc-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+.rc-files { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.rc-no-results { text-align: center; padding: 56px 24px; color: var(--text-light); font-family: var(--font-ui); font-size: 0.95rem; display: none; }
+.rc-no-results.visible { display: block; }
+</style>
+<style>
+.site-header::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #D4B26A;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="aha_logo.jpeg" alt="AHA Logo">
+      <div class="nav-logo-text">
+        <span class="name">Appalachian Homesteaders</span>
+        <span class="sub">Association &mdash; Rogersville, TN</span>
+      </div>
+    </a>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-item-dropdown" id="dd-calendar">
+        <div class="dd-row">
+        <a href="events.html">Calendar</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-calendar')" aria-expanded="false" aria-label="Show Calendar submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="events.html">AHA Events</a>
+          <a href="calendar.html">Community Calendar</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-growing">
+        <div class="dd-row">
+        <a href="planting-calendar.html">Growing</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-growing')" aria-expanded="false" aria-label="Show Growing submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="this-week.html">This Week in Hawkins County</a>
+          <a href="planting-calendar.html">Planting Calendar</a>
+          <a href="growing-in-hawkins-county.html">Variety Guide</a>
+          <a href="pest-management.html">Pest Management</a>
+        </div>
+      </li>
+      <li class="nav-item-dropdown" id="dd-resources">
+        <div class="dd-row">
+        <a href="resource-center.html">Resources</a>
+        <button type="button" class="dropdown-arrow" onclick="toggleDropdown(event,'dd-resources')" aria-expanded="false" aria-label="Show Resources submenu">&#9660;</button>
+      </div>
+        <div class="dropdown-menu">
+          <a href="resource-center.html" class="active">Presentations &amp; Resources</a>
+          <a href="resources.html">Local Directory</a>
+          <a href="blog.html">Blog</a>
+        </div>
+      </li>
+      <li><a href="trading-post.html">Trading Post</a></li>
+      <li><a href="contact.html" class="join-btn">Join / Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Presentations <em>&amp; Resources</em></h1>
+    <p>Handouts, slides, and reference materials from AHA monthly meetings &mdash; free for the whole community. Search by topic or filter by category below.</p>
+  </div>
+</section>
+
+<!-- ── SEARCH & FILTER ─────────────────────────────────────────── -->
+<div class="search-wrap">
+  <div class="search-inner">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="rc-search" placeholder="Search presentations&hellip;" autocomplete="off">
+    </div>
+    <div class="filter-pills" id="rc-filters">
+      <button class="filter-pill active" data-cat="all">All</button>
+      <button class="filter-pill" data-cat="Food &amp; Preservation">Food &amp; Preservation</button>
+      <button class="filter-pill" data-cat="Gardening">Gardening</button>
+      <button class="filter-pill" data-cat="Homestead Skills">Homestead Skills</button>
+      <button class="filter-pill" data-cat="Land &amp; Livestock">Land &amp; Livestock</button>
+      <button class="filter-pill" data-cat="Health &amp; Wellness">Health &amp; Wellness</button>
+      <button class="filter-pill" data-cat="General">General</button>
+    </div>
+    <select id="rc-sort">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+    </select>
+    <span id="rc-count"></span>
+  </div>
+</div>
+
+<!-- ── RESOURCE GRID ───────────────────────────────────────────── -->
+<section class="rc-section">
+  <div class="container">
+    <div class="rc-grid" id="rc-grid"></div>
+    <div class="rc-no-results" id="rc-no-results">No presentations match your search. Try a different term or clear the filter.</div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="container">
+    <h2>Want to Present at an AHA Meeting?</h2>
+    <p>AHA welcomes member-led presentations on homesteading, food production, traditional skills, and related topics. Monthly meetings are held the second Tuesday at the Rogersville SDA Church Fellowship Hall.</p>
+    <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Appalachian Homesteaders Association</h4>
+      <p>A 501(c)(3) nonprofit serving homesteaders, gardeners, and traditional skills practitioners across Hawkins County, Rogersville, and East Tennessee.</p>
+      <p style="margin-top:14px;"><a href="mailto:info@ahaeasttn.org" style="color:rgba(255,255,255,0.6);">info@ahaeasttn.org</a></p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About AHA</a></li>
+        <li><a href="events.html">Upcoming Events</a></li>
+        <li><a href="calendar.html">Community Calendar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="planting-calendar.html">Planting Calendar</a></li>
+        <li><a href="growing-in-hawkins-county.html">Variety Guide</a></li>
+        <li><a href="resources.html">Local Directory</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+        <li><a href="contact.html">Join / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://www.facebook.com/share/g/18U5R7xsMt/" target="_blank">Facebook Group</a></li>
+        <li><a href="trading-post.html">Trading Post</a></li>
+      </ul>
+      <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:4px;">
+        <p style="font-size:0.78rem;">Monthly meetings &mdash; second Tuesday.<br>Doors 6:00 PM, club announcements 6:45 PM, presentation 7:00 PM. All are welcome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Appalachian Homesteaders Association &middot; 501(c)(3) Nonprofit &middot; Rogersville, Tennessee &middot; <a href="privacy-policy.html" style="color:rgba(255,255,255,0.45);">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.35);">Website hosting generously provided by <a href="https://www.interserver.net" target="_blank" style="color:rgba(255,255,255,0.45);text-decoration:underline;">InterServer</a></p>
+  </div>
+</footer>
+
+<script>
+// ── PRESENTATION DATA ─────────────────────────────────────────────
+// To add a new presentation: copy a block, fill in the fields, add to the array.
+// date: YYYY-MM format. category must match one of the filter buttons exactly.
+// files: array of { label, url } objects.
+// Presentations and blog posts are edited in data/resources.json (via Pages CMS).
+var PRESENTATIONS = [];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+// ── RENDER ────────────────────────────────────────────────────────
+function formatDate(d) {
+  var parts = d.split('-');
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return months[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
+}
+
+function renderCard(p) {
+  var files = (p.files || []).map(function(f) {
+    return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" class="file-link">&#128196; ' + esc(f.label) + '</a>';
+  }).join('');
+  var low = function(v) { return esc(String(v || '').toLowerCase().replace(/&/g, 'and')); };
+  return '<div class="rc-card" data-title="' + low(p.title) + '" data-presenter="' + low(p.presenter) + '" data-desc="' + low(p.description) + '" data-cat="' + esc(p.category) + '">' +
+    '<div>' +
+      '<div class="rc-card-meta">' +
+        '<span class="rc-date">' + formatDate(p.date) + '</span>' +
+        (p.category ? '<span class="rc-tag">' + esc(p.category) + '</span>' : '') +
+      '</div>' +
+      '<h3>' + esc(p.title) + '</h3>' +
+      (p.presenter ? '<div class="rc-presenter">Presented by ' + esc(p.presenter) + '</div>' : '') +
+      '<p class="rc-desc">' + esc(p.description) + '</p>' +
+    '</div>' +
+    '<div class="rc-files">' + files + '</div>' +
+  '</div>';
+}
+
+// Exclude blog posts, which live on blog.html
+var RC_ITEMS = [];
+
+var grid = document.getElementById('rc-grid');
+
+// ── SORT ─────────────────────────────────────────────────────────
+var currentSort = 'newest';
+
+function renderGrid() {
+  var sorted = RC_ITEMS.slice().sort(function(a, b) {
+    return currentSort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
+  });
+  grid.innerHTML = sorted.map(renderCard).join('');
+  applyFilters();
+}
+
+// ── FILTER & SEARCH ───────────────────────────────────────────────
+var currentCat = 'all';
+var currentSearch = '';
+
+function applyFilters() {
+  var cards = grid.querySelectorAll('.rc-card');
+  var visible = 0;
+  cards.forEach(function(card) {
+    var catMatch = currentCat === 'all' || card.dataset.cat === currentCat;
+    var q = currentSearch.toLowerCase().replace(/&/g, 'and');
+    var textMatch = !q ||
+      card.dataset.title.includes(q) ||
+      card.dataset.presenter.includes(q) ||
+      card.dataset.desc.includes(q) ||
+      card.dataset.cat.toLowerCase().replace(/&/g,'and').includes(q);
+    if (catMatch && textMatch) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.getElementById('rc-count').textContent = visible + ' presentation' + (visible !== 1 ? 's' : '');
+  var noResults = document.getElementById('rc-no-results');
+  noResults.classList.toggle('visible', visible === 0);
+}
+
+// Filter pills
+document.getElementById('rc-filters').addEventListener('click', function(e) {
+  var pill = e.target.closest('.filter-pill');
+  if (!pill) return;
+  document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+  pill.classList.add('active');
+  currentCat = pill.dataset.cat;
+  applyFilters();
+});
+
+// Search
+document.getElementById('rc-search').addEventListener('input', function() {
+  currentSearch = this.value;
+  applyFilters();
+});
+
+// Sort
+document.getElementById('rc-sort').addEventListener('change', function() {
+  currentSort = this.value;
+  renderGrid();
+});
+
+// Initial render, once the data file has loaded
+fetch('data/resources.json', { cache: 'no-cache' })
+  .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d) {
+    PRESENTATIONS = d;
+    RC_ITEMS = d.filter(function(p) { return p.type !== 'blog'; });
+    renderGrid();
+  })
+  .catch(function() { document.getElementById('rc-count').textContent = 'Presentations could not load right now.'; });
+
+// ── NAV HELPERS ───────────────────────────────────────────────────
+function toggleMobileNav() {
+  document.getElementById('nav-menu').classList.toggle('open');
+}
+function toggleDropdown(e, id) {
+  if (window.innerWidth > 768) return;
+  e.preventDefault();
+  document.getElementById(id).classList.toggle('mobile-open');
+}
+
+// Close mobile menu when a real nav link is clicked
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#nav-menu a[href]:not([href="#"])').forEach(function(link) {
+    link.addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.remove('open');
+    });
+  });
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      document.getElementById('nav-menu').classList.remove('open');
+      document.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+});
+</script>
+<script>
+(function() {
+  var menu = document.getElementById('nav-menu');
+
+  // Hamburger toggle — only opens/closes the top-level menu
+  window.toggleMobileNav = function() {
+    menu.classList.toggle('open');
+    // Close any open dropdowns when closing the menu
+    if (!menu.classList.contains('open')) {
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  };
+
+  // Dropdown arrow — only fires on mobile; toggles that one dropdown
+  window.toggleDropdown = function(e, id) {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var target = document.getElementById(id);
+    // Close siblings
+    menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+      if (dd.id !== id) {
+        dd.classList.remove('mobile-open');
+        var arrow = dd.querySelector('.dropdown-arrow');
+        if (arrow) arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    target.classList.toggle('mobile-open');
+    if (e.currentTarget) { e.currentTarget.setAttribute('aria-expanded', target.classList.contains('mobile-open') ? 'true' : 'false'); }
+  };
+
+  // Close everything when a real destination link is clicked
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.getAttribute('href') !== '#' && menu.contains(link)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+
+  // Close when tapping outside the header
+  document.addEventListener('click', function(e) {
+    var header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
+      menu.classList.remove('open');
+      menu.querySelectorAll('.nav-item-dropdown').forEach(function(dd) {
+        dd.classList.remove('mobile-open');
+      });
+    }
+  });
+})();
+</script>
+<script src="announcements.js"></script>
+</body>
+</html>
