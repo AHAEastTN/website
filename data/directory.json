@@ -1,0 +1,114 @@
+[
+  {
+    "category": "community",
+    "name": "Appalachian Homesteaders Association (AHA)",
+    "badge": "Website",
+    "description": "That's us! AHA connects neighbors in Hawkins County through homesteading, traditional skills, and local food resilience. Through workshops, gatherings, and trade, AHA helps build a stronger, more self-sufficient community.",
+    "url": "https://ahaeasttn.org",
+    "linkText": "Go to our homepage"
+  },
+  {
+    "category": "community",
+    "name": "Heritage Beekeepers of Hawkins County",
+    "badge": "Facebook",
+    "description": "Local beekeeping club serving Hawkins County. Whether you're a new beekeeper or a seasoned apiarist, this group offers community support, local knowledge, and connection to fellow beekeepers in the area.",
+    "url": "https://www.facebook.com/HeritageBeekeepers",
+    "linkText": "Find them on Facebook"
+  },
+  {
+    "category": "community",
+    "name": "Women Homesteaders Appalachia Tennessee (WHAT)",
+    "badge": "Facebook",
+    "description": "A community for women in Hawkins County who are interested in homesteading, self-sufficiency, and building meaningful connections with like-minded local women.",
+    "url": "https://www.facebook.com/share/g/18oWn5BNJz/",
+    "linkText": "Find them on Facebook"
+  },
+  {
+    "category": "gardening",
+    "name": "Couch Farms Produce & Greenhouse",
+    "badge": "Facebook",
+    "description": "A local family farm and greenhouse offering produce and plants. Check their Facebook page for what's in season, availability, and local pickup or market opportunities.",
+    "url": "https://www.facebook.com/p/Couch-Farms-Produce-and-Greenhouse-61574840474636/",
+    "linkText": "Find them on Facebook"
+  },
+  {
+    "category": "gardening",
+    "name": "La Follette's Greenhouse",
+    "badge": "Website",
+    "description": "A local greenhouse with an established web presence. Browse their offerings for seasonal plants, garden starts, and supplies suited to East Tennessee's growing conditions.",
+    "url": "https://www.lafollettesgreenhouse.com",
+    "linkText": "Visit lafollettesgreenhouse.com"
+  },
+  {
+    "category": "gardening",
+    "name": "Martin's Greenhouse & Outdoor Living",
+    "badge": "Facebook",
+    "description": "A local greenhouse serving the East Tennessee area. Follow their Facebook page for seasonal plant availability, landscaping products, and outdoor living items — great for expanding your garden or homestead plantings.",
+    "url": "https://www.facebook.com/martinsoutdoorliving/",
+    "linkText": "Find them on Facebook"
+  },
+  {
+    "category": "extension",
+    "name": "Shambhala Collective",
+    "badge": "Website",
+    "description": "Shambhala Collective is a regenerative homestead and educational community in East Tennessee, where permaculture, self-sufficiency, and shared purpose come together to inspire a more resilient way of life.",
+    "url": "https://shambhalacollective.com",
+    "linkText": "Visit https://shambhalacollective.com"
+  },
+  {
+    "category": "extension",
+    "name": "UT Extension — Hawkins County",
+    "badge": "University",
+    "description": "The University of Tennessee Extension office serving Hawkins County. Offers research-based education on agriculture, horticulture, family and consumer sciences, and 4-H youth programs. A tremendous free resource for homesteaders.",
+    "url": "https://hawkins.tennessee.edu",
+    "linkText": "Visit hawkins.tennessee.edu"
+  },
+  {
+    "category": "extension",
+    "name": "UT Master Gardener Program",
+    "badge": "University",
+    "description": "The University of Tennessee's Master Gardener program trains volunteers to extend research-based horticultural knowledge to their communities. Find local Master Gardener contacts, resources, and programs across Tennessee.",
+    "url": "https://mastergardener.tennessee.edu",
+    "linkText": "Visit mastergardener.tennessee.edu"
+  },
+  {
+    "category": "farm-supply",
+    "name": "Dodson Creek Farm Supply",
+    "badge": "Website",
+    "description": "A local farm supply store serving the needs of East Tennessee homesteaders and farmers. Check their website for products, hours, and availability for everything from livestock supplies to garden essentials.",
+    "url": "https://dodsoncreekfarmsupply.com",
+    "linkText": "Visit dodsoncreekfarmsupply.com"
+  },
+  {
+    "category": "farm-supply",
+    "name": "Hawkins County Farmers Co-op",
+    "badge": "Website",
+    "description": "Your local farmers cooperative serving Hawkins County. Feed, seed, fertilizer, hardware, and farm supplies — the co-op model means you're supporting your neighbors while getting what your homestead needs.",
+    "url": "https://www.hawkinscoop.com",
+    "linkText": "Visit hawkinscoop.com"
+  },
+  {
+    "category": "food",
+    "name": "Amis Mill Trading Post",
+    "badge": "Facebook",
+    "description": "A local trading post with roots in the historic Amis Mill area. Follow their Facebook page for current inventory, locally grown and made goods, and community trading opportunities in Hawkins County.",
+    "url": "https://www.facebook.com/p/Amis-Mill-Trading-Post-100091331566650/",
+    "linkText": "Find them on Facebook"
+  },
+  {
+    "category": "food",
+    "name": "East Tennessee Food Hub",
+    "badge": "Website",
+    "description": "A regional food hub connecting East Tennessee farmers and producers with buyers and consumers. If you're looking to sell your homestead's surplus or source locally grown products, the food hub is a valuable regional resource.",
+    "url": "https://easttennesseefoodhub.my.canva.site/",
+    "linkText": "Visit their website"
+  },
+  {
+    "category": "food",
+    "name": "HalleluYah Farms at Three Bulls Farm",
+    "badge": "Facebook",
+    "description": "A local East Tennessee farm with an active Facebook presence. Follow along for farm updates, locally grown produce availability, and a look at working homestead life in our region.",
+    "url": "https://www.facebook.com/halleluyahfarmstn",
+    "linkText": "Follow on Facebook"
+  }
+]

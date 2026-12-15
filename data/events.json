@@ -1,0 +1,75 @@
+[
+  {
+    "date": "2026-05-12",
+    "title": "Fermentation",
+    "location": "Holston Connect, 1200 W. Main St, Rogersville, TN",
+    "time": "Doors 6:00 PM · Presentation 7:00 PM",
+    "description": "Explore the ancient art of fermentation as a tool for food preservation and gut health. We will cover everything from sauerkraut and kimchi to kombucha and kefir, with hands-on demonstrations and take-home tips. Presented by Devon & Kris.",
+    "tag": "Free"
+  },
+  {
+    "date": "2026-06-09",
+    "title": "Healthy Honey & Pollinators",
+    "location": "Holston Connect, 1200 W. Main St, Rogersville, TN",
+    "time": "Doors 6:00 PM · Presentation 7:00 PM",
+    "description": "Learn about the vital role pollinators play in our food system and how to support them on your homestead. We will also cover the basics of beekeeping, raw honey harvesting, and the health benefits of local honey. Presented by Bill Lavalette, Ravenshire Farms..",
+    "tag": "Free"
+  },
+  {
+    "date": "2026-07-14",
+    "title": "Potluck & Foraging at Amis Mill",
+    "location": "Amis Mill, Rogersville, TN",
+    "time": "Foraging starts at 5:30 PM followed by Potluck",
+    "description": "Join us for a special outdoor gathering at historic Amis Mill! Bring a dish to share and join a guided foraging walk to identify edible and medicinal plants growing wild in the Appalachian landscape around us. Presented by Devon & Kris.",
+    "tag": "Free"
+  },
+  {
+    "date": "2026-08-11",
+    "title": "Food Forests",
+    "location": "The Marketplace - 110 N. Brownlow St, Rogersville, TN",
+    "time": "Doors 6:00 PM · Presentation 7:00 PM",
+    "description": "Discover how food forests can transform ordinary land into thriving, self-sustaining ecosystems that produce food, improve soil, and support long-term resilience. Join Kerry Brown of Strong Roots Resources for an inspiring presentation on practical, nature-based growing systems for Appalachia.",
+    "tag": "Free",
+    "moreUrl": "https://drive.google.com/file/d/1PTtUk6OKTvw_0wA6GFwtoO05wtTEcUUZ/view?usp=sharing"
+  },
+  {
+    "date": "2026-09-08",
+    "title": "Silvopasture",
+    "location": "Holston Connect, 1200 W. Main St, Rogersville, TN",
+    "time": "Doors 6:00 PM · Presentation 7:00 PM",
+    "description": "Silvopasture integrates trees, forage, and livestock into a single system that benefits the land and the animals. Learn how this regenerative practice can improve soil health, provide shade and fodder, and increase the long-term productivity of your property.",
+    "tag": "Free"
+  },
+  {
+    "date": "2026-10-20",
+    "title": "JADAM Natural Farming",
+    "location": "Holston Connect, 1200 W. Main St, Rogersville, TN",
+    "time": "Doors 6:00 PM · Presentation 7:00 PM",
+    "description": "An introduction to the JADAM approach to natural farming, working with nature rather than against it. Topics include indigenous microorganism cultivation, fermented plant extracts, and reducing input costs while building soil vitality. Presented by Tim & Sophie Eng.",
+    "tag": "Free"
+  },
+  {
+    "date": "2026-11-10",
+    "title": "Natural Approaches to Longevity",
+    "location": "Holston Connect, 1200 W. Main St, Rogersville, TN",
+    "time": "Doors 6:00 PM · Presentation 7:00 PM",
+    "description": "Join AHA for a special presentation on longevity with Dr. Amanda P. Cartwright, also known as The Weed Doc.\nDr. Cartwright brings a natural, root-cause approach to wellness, with a focus on nutrition, herbs, vitamin and mineral balance, and whole-person health. Presented by Dr. Amanda Cartwright.",
+    "tag": "Free"
+  },
+  {
+    "date": "2026-12-08",
+    "title": "AHA Annual Christmas Potluck",
+    "location": "SDA Church  712 Caney Creek Rd, Rogersville, TN",
+    "time": "Doors 6:00 PM",
+    "description": "Join AHA on December 8  for our annual Christmas party, a cozy evening of holiday cheer with friends and neighbors. Bring a potluck dish to share and get ready for a fun night!   Please note the new location!",
+    "tag": "Free"
+  },
+  {
+    "date": "2027-01-12",
+    "title": "Parasite Cleanses",
+    "location": "Rogersville SDA Church, Fellowship Hall, 712 Caney Creek Road, Rogersville, TN 37857",
+    "time": "Doors 6:00 PM · Club announcements 6:45 PM · Presentation 7:00 PM",
+    "description": "Long before cleanse kits went viral, homesteaders fought parasites with wormwood, black walnut, clove, garlic, etc.   Kim Wahl will show you which of these herbs grow right here in East Tennessee and how they've traditionally been used. Skip the $100 kit: come learn the old ways and how to grow your own. Presented by Kim Wahl.",
+    "tag": "Free"
+  }
+]
