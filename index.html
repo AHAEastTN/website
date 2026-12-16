@@ -57,10 +57,9 @@
 .hero-flourish .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
 .home-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:18px;color:var(--white)}
 .home-hero h1 em{font-style:italic;color:var(--accent)}
-.home-hero h1.hero-org{margin-bottom:14px;line-height:1.02;text-shadow:0 2px 18px rgba(0,0,0,0.28)}
-.hero-org-top{display:block;font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--accent);font-size:clamp(2.1rem,5.6vw,3.6rem);letter-spacing:0.01em}
-.hero-org-bottom{display:block;font-family:var(--font-display);font-weight:700;color:var(--white);font-size:clamp(2.3rem,6.4vw,4.3rem);letter-spacing:-0.005em}
-.hero-tagline{font-family:var(--font-display);font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:400;color:rgba(255,255,255,0.9);margin:6px 0 0;letter-spacing:0.02em}
+.home-hero h1.hero-banner{margin:0 0 26px;line-height:0}
+.home-hero h1.hero-banner img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.hero-tagline{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;margin:0;color:var(--white)}
 .hero-tagline em{font-style:italic;color:var(--accent)}
 .meet-box{max-width:880px;margin:0 auto;background:var(--white);border:1px solid rgba(15,110,86,0.18);border-top:5px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:30px 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
 .meet-box h2{font-family:var(--font-display);font-size:1.7rem;color:var(--primary-dk);margin:0 0 6px}
@@ -174,9 +173,8 @@
 
 <section class="home-hero">
   <div class="hero-inner">
-    <img src="aha_banner.jpeg" alt="Appalachian Homesteaders Association community gathering" style="width:100%;display:block;max-height:340px;object-fit:cover;border-radius:4px;margin-bottom:24px;">
-    <h1 class="hero-org"><span class="hero-org-top">Appalachian</span><span class="hero-org-bottom">Homesteaders Association</span></h1>
-    <p class="hero-tagline">Rooted in the Hills, <em>Growing Together</em></p>
+    <h1 class="hero-banner"><img src="aha_banner.jpeg" alt="Appalachian Homesteaders Association" width="1800" height="600"></h1>
+    <p class="hero-tagline">Rooted in the Hills,<br><em>Growing Together</em></p>
     <div class="hero-flourish" aria-hidden="true">
       <svg viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M0,6 L58,6 M72,6 L130,6" stroke="currentColor" stroke-width="1" fill="none"/></svg>
       <span class="dot"></span>
